@@ -40,6 +40,8 @@ jobs:
         run: npm ci
 
       - name: Build static site
+        env:
+          PUBLIC_TURNSTILE_SITE_KEY: ${{ secrets.TURNSTILE_SITE_KEY }}
         run: npm run build
 
       - name: Ensure R2 buckets exist

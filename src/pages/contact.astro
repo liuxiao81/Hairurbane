@@ -3,6 +3,8 @@ import Layout from '~/layouts/HairLayout.astro';
 import { PRODUCTS } from '~/data/hair/products';
 import { SITE } from '~/data/hair/site';
 
+const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
+
 const jsonLd = [
   { '@type': 'ContactPage', name: 'Contact HAIR URBANE', description: 'Contact HAIR URBANE for product selection, customization, orders and after-sales support.', url: 'https://hairurbane.com/contact/' },
   { '@type': 'BreadcrumbList', itemListElement: [
@@ -56,7 +58,7 @@ const jsonLd = [
 
       <div class="card p-6 sm:p-8">
         <h2 class="font-display text-3xl">Send an inquiry</h2>
-        <p class="mt-2 text-sm text-muted">Fill in the form and your email app will open with a pre-written message to {SITE.email}.</p>
+        <p class="mt-2 text-sm text-muted">Fill in the form and our team will reply by email. You can also email or WhatsApp us directly.</p>
         <form id="inquiry-form" action={`mailto:${SITE.email}`} method="post" enctype="text/plain" class="mt-6 grid gap-4 sm:grid-cols-2">
           <label class="block text-sm">
             <span class="font-semibold">Full name *</span>
@@ -87,15 +89,17 @@ const jsonLd = [
               {PRODUCTS.map((p) => <option value={p.name}>{p.name}</option>)}
             </select>
           </label>
+          <input type="text" name="email_confirm" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
           <label class="block text-sm sm:col-span-2">
             <span class="font-semibold">Message *</span>
             <textarea required name="message" rows="5" class="mt-1.5 w-full rounded-xl border border-line bg-cream/60 px-4 py-3 text-sm outline-none transition focus:border-copper focus:bg-white" placeholder="Tell us your base size, preferred hair color, density, hairstyle, quantity or any questions."></textarea>
           </label>
           <div class="sm:col-span-2 flex flex-wrap gap-3">
-            <button type="submit" class="hair-btn-primary">Compose Email</button>
+            <button type="submit" class="hair-btn-primary">Send Inquiry</button>
             <a href={SITE.whatsappUrl} target="_blank" rel="noopener" class="hair-btn-outline">Or Chat on WhatsApp</a>
           </div>
           <p id="form-status" class="text-sm font-medium text-copper-dark sm:col-span-2" role="status"></p>
+          {turnstileSiteKey && <div class="cf-turnstile sm:col-span-2" data-sitekey={turnstileSiteKey} data-theme="light"></div>}
         </form>
       </div>
     </div>
@@ -130,24 +134,62 @@ const jsonLd = [
       }
     }
     if (!form) return;
-    form.addEventListener('submit', (e) => {
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const data = new FormData(form);
+      const fullName = String(data.get('name') || '').trim();
+      const nameParts = fullName.split(/\s+/).filter(Boolean);
+      const firstName = nameParts.shift() || fullName;
+      const lastName = nameParts.join(' ') || '.';
       const subjectBase = String(data.get('subject') || 'Product inquiry');
       const product = String(data.get('product') || '');
+      const message = String(data.get('message') || '');
       const subject = product ? `${subjectBase} — ${product}` : subjectBase;
-      const lines = [
-        `Name: ${data.get('name') || ''}`,
-        `Email: ${data.get('email') || ''}`,
-        `Country: ${data.get('country') || ''}`,
-        `Interested in: ${subjectBase}`,
-        `Product: ${product || 'Not sure yet'}`,
-        '',
-        String(data.get('message') || ''),
-      ];
-      const href = `mailto:info@hairurbane.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
-      if (status) status.textContent = 'Opening your email app with the message… If nothing happens, please email info@hairurbane.com directly.';
-      window.location.href = href;
+      let inquiryType = 'retail';
+      if (/wholesale|salon/i.test(subjectBase)) inquiryType = 'wholesale';
+      else if (/custom/i.test(subjectBase)) inquiryType = 'oem';
+      else if (/after-sales|status/i.test(subjectBase)) inquiryType = 'support';
+
+      data.set('firstName', firstName);
+      data.set('lastName', lastName);
+      data.set('email', String(data.get('email') || '').trim());
+      data.set('country', String(data.get('country') || '').trim());
+      data.set('inquiryType', inquiryType);
+      data.set('productInterest', product || subjectBase);
+      data.set('subject', subject);
+      data.set('message', message);
+      data.set('locale', document.documentElement.lang || 'en');
+      data.set('landingPath', window.location.pathname + window.location.search);
+      try {
+        const sid = localStorage.getItem('fb_analytics_session');
+        if (sid) data.set('analyticsSessionId', sid);
+      } catch {}
+
+      const submitBtn = form.querySelector('button[type="submit"]');
+      if (submitBtn) submitBtn.disabled = true;
+      if (status) status.textContent = 'Sending your inquiry…';
+      try {
+        const res = await fetch('/api/contact', { method: 'POST', body: data });
+        const result = await res.json().catch(() => ({}));
+        if (res.ok && result.success) {
+          if (status) {
+            status.textContent = result.rfqNumber
+              ? `Thank you — your inquiry has been received (Reference ${result.rfqNumber}). We will reply by email soon.`
+              : 'Thank you — your inquiry has been received. We will reply by email soon.';
+          }
+          form.reset();
+          if (window.turnstile) window.turnstile.reset();
+        } else {
+          if (status) status.textContent = result.error || 'Could not send your inquiry. Please email info@hairurbane.com or use WhatsApp.';
+          if (window.turnstile) window.turnstile.reset();
+        }
+      } catch {
+        if (status) status.textContent = 'Network error — please email info@hairurbane.com or use WhatsApp.';
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+      }
     });
   })();
 </script>
+
+<script is:inline async defer src="https://challenges.cloudflare.com/turnstile/v0/api.js"></script>
