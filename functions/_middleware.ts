@@ -111,7 +111,7 @@ const ACCEPT_LANG_MAP: Record<string, string> = {
   in: 'id',
 };
 
-const ASSETS_BASE = 'https://assets.hairurbane.com';
+const ASSETS_BASE = '';
 const I18N_EXCLUDED = [
   '/api',
   '/keystatic',
@@ -179,9 +179,6 @@ export const onRequest: (...args: any[]) => any = async (context) => {
   const url = new URL(request.url);
   const pathname = url.pathname;
 
-  if (shouldRedirectToR2(pathname)) {
-    return setSecurityHeaders(Response.redirect(ASSETS_BASE + pathname, 301));
-  }
 
   if (shouldSkipI18n(pathname)) {
     return setSecurityHeaders(await next());
