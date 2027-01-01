@@ -1,4 +1,4 @@
-﻿# HAIR URBANE Website
+# HAIR URBANE Website
 
 Official website for **HAIR URBANE** — premium men's human hair systems, hairpieces and related accessories.
 
@@ -11,7 +11,7 @@ Official website for **HAIR URBANE** — premium men's human hair systems, hairp
 This project is built on the Felizbay 3.0 website architecture (Astro 7 static site generation + Cloudflare edge stack), adapted for HAIR URBANE:
 
 - **Static site:** Astro 7 SSG, Tailwind CSS v4, AstroWind-style layouts/widgets, custom HAIR URBANE theme.
-- **Multilingual:** 37-language routing under `src/i18n/`, localized UI dictionaries, language switcher, hreflang alternates and `/{{lang}}/…` route wrappers. Navigation/footer UI is localized; Hairurbane page copy currently falls back to English where translations are not yet supplied.
+- **Multilingual:** 37-language routing under `src/i18n/`, localized UI dictionaries, language switcher, hreflang alternates and `/{{lang}}/…` route wrappers. All shared navigation, footer and UI strings are translated across the 37 languages; Hairurbane long-form page copy currently serves English content with localized chrome.
 - **Content:** `src/data/hair/` is the single source of truth — 17 men's hair systems in 4 collections (Hybrid, Mono, Lace, Skin/Poly), 64-shade color chart, FAQ groups, and 4 beginner guides. Images live under `public/images/products/` and `public/images/colors/` (WebP).
 - **Cloudflare Workers:** six workers retained from the architecture — `contact-worker`, `commerce-worker`, `ai-worker`, `admin-worker`, `news-worker`, `automation-worker` — with shared modules, D1 migrations (`migrations/`) and R2/Vectorize bindings configured in `wrangler.toml` / `workers/*/wrangler.toml`.
 - **Admin / CMS:** Keystatic configuration (`keystatic.config.ts`) and admin pages (`/admin/`, `/keystatic/…`), GitHub-backed content editing and CRM/marketing views.
