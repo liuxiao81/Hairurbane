@@ -1,4 +1,5 @@
 import { PRODUCTS, COLLECTIONS, getCollection } from '../../src/data/hair/products';
+import { FAQ_FLAT } from '../../src/data/hair/faq';
 
 export interface Env {
   AI: AiLike;
@@ -735,6 +736,48 @@ async function keywordFallback(question: string, locale: string, env: Env): Prom
   scored.sort((a, b) => b.score - a.score);
   const top = scored.slice(0, 3);
   if (top.length === 0) {
+    const questionText = question.toLowerCase();
+    const faqScored = FAQ_FLAT.map((item) => {
+      const haystack = (item.q + ' ' + item.a.join(' ')).toLowerCase();
+      let score = 0;
+      if (item.q.toLowerCase() === questionText) score += 20;
+      for (const token of tokens) {
+        if (token.length > 2 && haystack.includes(token)) score += 2;
+        if (item.q.toLowerCase().includes(token)) score += 2;
+      }
+      return { item, score };
+    })
+      .filter((entry) => entry.score > 0)
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 3);
+    if (faqScored.length > 0) {
+      return {
+        answer: faqScored[0].item.a.join(' '),
+        matches: [],
+        sources: faqScored.map((entry) => ({ title: entry.item.q, url: '/faq/' })),
+        mode: 'faq',
+      };
+    }
+    const productScored = PRODUCTS.map((product) => {
+      const haystack = (product.name + ' ' + product.summary + ' ' + product.baseDesign + ' ' + product.collection).toLowerCase();
+      let score = 0;
+      if (haystack.includes(questionText)) score += 10;
+      for (const token of tokens) if (token.length > 2 && haystack.includes(token)) score += 1;
+      return { product, score };
+    })
+      .filter((entry) => entry.score > 0)
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 3);
+    if (productScored.length > 0) {
+      return {
+        answer: productScored
+          .map((entry) => `${entry.product.name}: ${entry.product.summary} Read more: /products/${entry.product.slug}/`)
+          .join('\n\n'),
+        matches: [],
+        sources: productScored.map((entry) => ({ title: entry.product.name, url: `/products/${entry.product.slug}/` })),
+        mode: 'keyword',
+      };
+    }
     return { answer: NONE_ANSWER, matches: [], sources: [], mode: 'none' };
   }
   const answer =
