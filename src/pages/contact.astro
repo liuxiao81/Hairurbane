@@ -1,0 +1,153 @@
+---
+import Layout from '~/layouts/HairLayout.astro';
+import { PRODUCTS } from '~/data/hair/products';
+import { SITE } from '~/data/hair/site';
+
+const jsonLd = [
+  { '@type': 'ContactPage', name: 'Contact HAIR URBANE', description: 'Contact HAIR URBANE for product selection, customization, orders and after-sales support.', url: 'https://hairurbane.com/contact/' },
+  { '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://hairurbane.com/' },
+    { '@type': 'ListItem', position: 2, name: 'Contact', item: 'https://hairurbane.com/contact/' },
+  ] },
+];
+---
+
+<Layout title="Contact Us" description="Contact HAIR URBANE by email or WhatsApp for men's hair system advice, custom orders, quotes and wholesale inquiries." jsonLd={jsonLd}>
+  <section class="border-b border-line bg-cream-dark/50">
+    <div class="container-x py-14 lg:py-20">
+      <nav class="flex items-center gap-2 text-xs text-muted" aria-label="Breadcrumb">
+        <a class="hover:text-copper-dark" href="/">Home</a><span>/</span><span class="text-ink">Contact</span>
+      </nav>
+      <p class="eyebrow mt-6">Get in touch</p>
+      <h1 class="mt-2 max-w-3xl font-display text-5xl leading-[1.05] sm:text-6xl">Let's find your perfect hair system</h1>
+      <p class="mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
+        We're happy to help with product selection, customization, order inquiries, and after-sales support.
+        Send us a message and our team will reply as soon as possible.
+      </p>
+    </div>
+  </section>
+
+  <section class="container-x py-14">
+    <div class="grid gap-10 lg:grid-cols-[0.9fr_1.1fr]">
+      <div class="space-y-4">
+        <div class="card p-6">
+          <p class="eyebrow">Email</p>
+          <a href={`mailto:${SITE.email}`} class="mt-2 block font-display text-2xl break-all hover:text-copper-dark">{SITE.email}</a>
+          <p class="mt-1 text-sm text-muted">Best for quotes, custom orders and detailed inquiries.</p>
+        </div>
+        <div class="card p-6">
+          <p class="eyebrow">WhatsApp</p>
+          <a href={SITE.whatsappUrl} target="_blank" rel="noopener" class="mt-2 block font-display text-2xl hover:text-copper-dark">{SITE.whatsapp}</a>
+          <p class="mt-1 text-sm text-muted">Fast questions, color matching and order updates.</p>
+        </div>
+        <div class="card p-6">
+          <p class="eyebrow">Company</p>
+          <p class="mt-2 font-semibold">{SITE.legalName}</p>
+          <div class="mt-3">
+            <p class="text-xs font-semibold uppercase tracking-[0.16em] text-muted">Office Address</p>
+            <p class="mt-1 text-sm leading-relaxed">{SITE.officeAddress}</p>
+          </div>
+          <div class="mt-4">
+            <p class="text-xs font-semibold uppercase tracking-[0.16em] text-muted">Factory Address</p>
+            <p class="mt-1 text-sm leading-relaxed">{SITE.factoryAddress}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card p-6 sm:p-8">
+        <h2 class="font-display text-3xl">Send an inquiry</h2>
+        <p class="mt-2 text-sm text-muted">Fill in the form and your email app will open with a pre-written message to {SITE.email}.</p>
+        <form id="inquiry-form" action={`mailto:${SITE.email}`} method="post" enctype="text/plain" class="mt-6 grid gap-4 sm:grid-cols-2">
+          <label class="block text-sm">
+            <span class="font-semibold">Full name *</span>
+            <input required name="name" type="text" autocomplete="name" class="mt-1.5 w-full rounded-xl border border-line bg-cream/60 px-4 py-3 text-sm outline-none transition focus:border-copper focus:bg-white" placeholder="Your name" />
+          </label>
+          <label class="block text-sm">
+            <span class="font-semibold">Email *</span>
+            <input required name="email" type="email" autocomplete="email" class="mt-1.5 w-full rounded-xl border border-line bg-cream/60 px-4 py-3 text-sm outline-none transition focus:border-copper focus:bg-white" placeholder="you@example.com" />
+          </label>
+          <label class="block text-sm">
+            <span class="font-semibold">Country</span>
+            <input name="country" type="text" autocomplete="country-name" class="mt-1.5 w-full rounded-xl border border-line bg-cream/60 px-4 py-3 text-sm outline-none transition focus:border-copper focus:bg-white" placeholder="United States" />
+          </label>
+          <label class="block text-sm">
+            <span class="font-semibold">I'm interested in</span>
+            <select name="subject" class="mt-1.5 w-full rounded-xl border border-line bg-cream/60 px-4 py-3 text-sm outline-none transition focus:border-copper focus:bg-white">
+              <option>Product advice &amp; quote</option>
+              <option>Custom order</option>
+              <option>Hair color matching</option>
+              <option>Salon / wholesale inquiry</option>
+              <option>Order status / after-sales</option>
+            </select>
+          </label>
+          <label class="block text-sm sm:col-span-2">
+            <span class="font-semibold">Product of interest</span>
+            <select name="product" id="product-select" class="mt-1.5 w-full rounded-xl border border-line bg-cream/60 px-4 py-3 text-sm outline-none transition focus:border-copper focus:bg-white">
+              <option value="">Not sure yet — please advise</option>
+              {PRODUCTS.map((p) => <option value={p.name}>{p.name}</option>)}
+            </select>
+          </label>
+          <label class="block text-sm sm:col-span-2">
+            <span class="font-semibold">Message *</span>
+            <textarea required name="message" rows="5" class="mt-1.5 w-full rounded-xl border border-line bg-cream/60 px-4 py-3 text-sm outline-none transition focus:border-copper focus:bg-white" placeholder="Tell us your base size, preferred hair color, density, hairstyle, quantity or any questions."></textarea>
+          </label>
+          <div class="sm:col-span-2 flex flex-wrap gap-3">
+            <button type="submit" class="hair-btn-primary">Compose Email</button>
+            <a href={SITE.whatsappUrl} target="_blank" rel="noopener" class="hair-btn-outline">Or Chat on WhatsApp</a>
+          </div>
+          <p id="form-status" class="text-sm font-medium text-copper-dark sm:col-span-2" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script is:inline>
+  (() => {
+    const params = new URLSearchParams(window.location.search);
+    const productParam = params.get('product');
+    const subjectParam = params.get('subject');
+    const select = document.getElementById('product-select');
+    const form = document.getElementById('inquiry-form');
+    const status = document.getElementById('form-status');
+    if (select && productParam) {
+      for (const opt of select.options) {
+        if (opt.value === productParam || opt.textContent.trim() === productParam) {
+          select.value = opt.value;
+          break;
+        }
+      }
+    }
+    if (form && subjectParam) {
+      const subjectSelect = form.querySelector('select[name="subject"]');
+      if (subjectSelect) {
+        for (const opt of subjectSelect.options) {
+          if (opt.textContent.toLowerCase().includes(subjectParam.toLowerCase().split(' ')[0].toLowerCase())) {
+            subjectSelect.value = opt.value;
+            break;
+          }
+        }
+      }
+    }
+    if (!form) return;
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      const subjectBase = String(data.get('subject') || 'Product inquiry');
+      const product = String(data.get('product') || '');
+      const subject = product ? `${subjectBase} — ${product}` : subjectBase;
+      const lines = [
+        `Name: ${data.get('name') || ''}`,
+        `Email: ${data.get('email') || ''}`,
+        `Country: ${data.get('country') || ''}`,
+        `Interested in: ${subjectBase}`,
+        `Product: ${product || 'Not sure yet'}`,
+        '',
+        String(data.get('message') || ''),
+      ];
+      const href = `mailto:info@hairurbane.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
+      if (status) status.textContent = 'Opening your email app with the message… If nothing happens, please email info@hairurbane.com directly.';
+      window.location.href = href;
+    });
+  })();
+</script>

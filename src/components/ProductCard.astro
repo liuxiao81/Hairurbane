@@ -1,0 +1,45 @@
+---
+import type { Product } from '~/data/hair/products';
+import { getCollection, productImages } from '~/data/hair/products';
+
+interface Props {
+  product: Product;
+  eager?: boolean;
+}
+
+const { product, eager = false } = Astro.props;
+const collection = getCollection(product.collection);
+const img = productImages(product)[0];
+---
+
+<article class="card group flex h-full flex-col overflow-hidden transition hover:-translate-y-1 hover:shadow-[0_26px_60px_-30px_rgba(23,19,16,0.55)]">
+  <a href={`/products/${product.slug}/`} class="relative block overflow-hidden bg-white">
+    <img
+      src={img}
+      alt={product.name}
+      width="1100"
+      height="1100"
+      loading={eager ? 'eager' : 'lazy'}
+      class="aspect-square w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+    />
+    <span class="absolute left-4 top-4 rounded-full bg-cream/95 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-copper-dark">{collection.shortName}</span>
+  </a>
+  <div class="flex flex-1 flex-col p-5">
+    <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted">{product.code}</p>
+    <h3 class="mt-1.5 font-display text-xl leading-snug">
+      <a href={`/products/${product.slug}/`} class="transition hover:text-copper-dark">{product.name}</a>
+    </h3>
+    <p class="mt-2 flex-1 text-sm leading-relaxed text-muted">{product.tagline}</p>
+    <div class="mt-4 flex flex-wrap gap-1.5 text-[11px] font-medium text-ink/70">
+      <span class="rounded-full bg-cream-dark px-2.5 py-1">{product.density}</span>
+      <span class="rounded-full bg-cream-dark px-2.5 py-1">{product.hairLength}</span>
+      {product.baseThickness && <span class="rounded-full bg-cream-dark px-2.5 py-1">{product.baseThickness}</span>}
+    </div>
+    <div class="mt-5 flex items-center justify-between border-t border-line pt-4">
+      <span class="text-sm font-semibold text-copper-dark">View details</span>
+      <span class="flex h-8 w-8 items-center justify-center rounded-full bg-ink text-cream transition group-hover:bg-copper-dark" aria-hidden="true">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+      </span>
+    </div>
+  </div>
+</article>

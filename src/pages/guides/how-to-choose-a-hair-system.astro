@@ -1,0 +1,71 @@
+---
+import Layout from '~/layouts/HairLayout.astro';
+const jsonLd = [
+  { '@type': 'Article', headline: 'How to Choose a Hair System', description: 'Five factors to consider when choosing a men\'s hair system: base size, base material, hair color, density, and length or texture.', url: 'https://hairurbane.com/guides/how-to-choose-a-hair-system/' },
+  { '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://hairurbane.com/' },
+    { '@type': 'ListItem', position: 2, name: 'Beginner Guide', item: 'https://hairurbane.com/guides/' },
+    { '@type': 'ListItem', position: 3, name: 'How to Choose a Hair System', item: 'https://hairurbane.com/guides/how-to-choose-a-hair-system/' },
+  ] },
+];
+---
+
+<Layout title="How to Choose a Hair System" description="Five important factors when choosing a men's hair system: base size, base material, hair color, density, and hair length and texture." jsonLd={jsonLd}>
+  <section class="border-b border-line bg-cream-dark/50">
+    <div class="container-x py-12 lg:py-16">
+      <nav class="flex flex-wrap items-center gap-2 text-xs text-muted" aria-label="Breadcrumb">
+        <a class="hover:text-copper-dark" href="/">Home</a><span>/</span>
+        <a class="hover:text-copper-dark" href="/guides/">Beginner Guide</a><span>/</span>
+        <span class="text-ink">How to Choose a Hair System</span>
+      </nav>
+      <p class="eyebrow mt-6">Guide 01</p>
+      <h1 class="mt-2 max-w-3xl font-display text-5xl leading-[1.05] sm:text-6xl">How to choose the right hair system</h1>
+      <p class="mt-4 max-w-2xl text-base leading-relaxed text-muted">We recommend considering five important factors before you order. If you're unsure, contact us before placing your order — we're happy to help.</p>
+    </div>
+  </section>
+
+  <section class="container-x grid gap-10 py-14 lg:grid-cols-[1fr_280px]">
+    <article class="prose-hair max-w-3xl">
+      <h2>1. Base size</h2>
+      <p>Make sure the system covers your desired area. Measure the length and width of the thinning or hair-loss area with a flexible measuring tape, following the natural shape of your scalp. Leave a small margin around the coverage area for a comfortable, accurate fit.</p>
+      <p>Our standard sizes range from 5"x7" and 6"x8" up to 8"x10", and several models can be cut or made to a custom size. If you are between sizes, send us your measurements and we will advise.</p>
+
+      <h2>2. Base material</h2>
+      <p>Choose according to your preferences for breathability, appearance, and maintenance:</p>
+      <ul>
+        <li><strong>Lace base</strong> — lightweight and breathable, with a soft and natural-looking appearance.</li>
+        <li><strong>Skin / poly base</strong> — smooth and thin, offering a realistic scalp-like appearance and convenient cleaning.</li>
+        <li><strong>Mono base</strong> — a mesh construction known for its strength and durability.</li>
+        <li><strong>Hybrid base</strong> — combines materials, such as a breathable lace centre with a PU or mono perimeter for secure hold.</li>
+      </ul>
+      <p>The best choice depends on your priorities and wearing habits. Read our <a href="/guides/hair-system-base-materials/">base materials guide</a> for a side-by-side comparison.</p>
+
+      <h2>3. Hair color</h2>
+      <p>Choose a color that blends naturally with your existing side and back hair. We recommend comparing hair colors under natural daylight rather than relying only on screen images, as display settings and lighting can affect color appearance.</p>
+      <p>Our systems are available in 64 natural shades, from jet black and natural black-grey blends to dark brown, ash, auburn, silver grey and platinum blonde. See the <a href="/hair-colors/">full color chart</a> or ask us for a match.</p>
+
+      <h2>4. Hair density</h2>
+      <p>Hair density refers to how much hair is ventilated into the base. A suitable density should complement your age, hairstyle, natural hair, and desired appearance. For a more natural result, we generally recommend avoiding unnecessarily high density — medium-light to medium densities (90%–130%) blend more convincingly for most men.</p>
+
+      <h2>5. Hair length and texture</h2>
+      <p>Consider your preferred hairstyle and daily styling needs. Our standard hair length is 6 inches with a 30mm natural wave, allowing a wide range of cuts from short textured styles to longer, swept-back looks. All systems use 100% Remy human hair that can generally be cut and styled similarly to natural hair.</p>
+
+      <h2>Quick checklist before ordering</h2>
+      <ul>
+        <li>Coverage area measured (length and width) with a small margin.</li>
+        <li>Base material matched to your comfort, climate and activity level.</li>
+        <li>Hair color selected in daylight alongside your own hair.</li>
+        <li>Density chosen for a natural blend rather than maximum fullness.</li>
+        <li>Hair length and wave suited to your everyday hairstyle.</li>
+      </ul>
+      <p>If any of these are unclear, send us your questions or a photo and we will help narrow down the options.</p>
+    </article>
+    <aside class="hidden lg:block">
+      <div class="sticky top-32 card p-5">
+        <p class="eyebrow">Next steps</p>
+        <a href="/products/" class="hair-btn-primary mt-4 w-full">Browse Systems</a>
+        <a href="/contact/" class="hair-btn-outline mt-2 w-full">Ask an Expert</a>
+      </div>
+    </aside>
+  </section>
+</Layout>

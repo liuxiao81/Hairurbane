@@ -1,0 +1,92 @@
+---
+import Layout from '~/layouts/HairLayout.astro';
+const jsonLd = [
+  { '@type': 'Article', headline: 'Hair System Base Materials: Lace vs Skin vs Mono vs Hybrid', description: 'Compare lace, skin/poly, mono and hybrid base materials for men\'s hair systems — breathability, realism, durability and maintenance.', url: 'https://hairurbane.com/guides/hair-system-base-materials/' },
+  { '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://hairurbane.com/' },
+    { '@type': 'ListItem', position: 2, name: 'Beginner Guide', item: 'https://hairurbane.com/guides/' },
+    { '@type': 'ListItem', position: 3, name: 'Hair System Base Materials', item: 'https://hairurbane.com/guides/hair-system-base-materials/' },
+  ] },
+];
+---
+
+<Layout title="Hair System Base Materials Explained" description="Lace, skin/poly, mono and hybrid bases compared: breathability, natural look, durability and maintenance for men's hair systems." jsonLd={jsonLd}>
+  <section class="border-b border-line bg-cream-dark/50">
+    <div class="container-x py-12 lg:py-16">
+      <nav class="flex flex-wrap items-center gap-2 text-xs text-muted" aria-label="Breadcrumb">
+        <a class="hover:text-copper-dark" href="/">Home</a><span>/</span>
+        <a class="hover:text-copper-dark" href="/guides/">Beginner Guide</a><span>/</span>
+        <span class="text-ink">Base Materials</span>
+      </nav>
+      <p class="eyebrow mt-6">Guide 03</p>
+      <h1 class="mt-2 max-w-3xl font-display text-5xl leading-[1.05] sm:text-6xl">Lace vs skin vs mono vs hybrid</h1>
+      <p class="mt-4 max-w-2xl text-base leading-relaxed text-muted">Different base materials offer different wearing experiences. The best choice depends on your priorities and wearing habits.</p>
+    </div>
+  </section>
+
+  <section class="container-x py-14">
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="card p-6">
+        <p class="eyebrow">Lace</p>
+        <h2 class="mt-2 font-display text-2xl">Breathable &amp; light</h2>
+        <p class="mt-2 text-sm leading-relaxed text-muted">Lace bases are lightweight and breathable with a soft, natural-looking appearance. Swiss lace is the most breathable; French lace is a balanced, durable choice.</p>
+        <p class="mt-4 text-xs font-semibold uppercase tracking-[0.14em] text-copper-dark">Best for: airflow, hot climates</p>
+      </div>
+      <div class="card p-6">
+        <p class="eyebrow">Skin / Poly</p>
+        <h2 class="mt-2 font-display text-2xl">Most realistic scalp</h2>
+        <p class="mt-2 text-sm leading-relaxed text-muted">Smooth and thin polyurethane offers a realistic scalp-like appearance and convenient cleaning. Thinner skin (0.03–0.06mm) is more invisible; thicker skin lasts longer.</p>
+        <p class="mt-4 text-xs font-semibold uppercase tracking-[0.14em] text-copper-dark">Best for: slicked-back styles, easy care</p>
+      </div>
+      <div class="card p-6">
+        <p class="eyebrow">Mono</p>
+        <h2 class="mt-2 font-display text-2xl">Strength &amp; durability</h2>
+        <p class="mt-2 text-sm leading-relaxed text-muted">A fine mesh construction known for strength and shape retention. Mono systems often pair a breathable mono centre with lace or poly edges.</p>
+        <p class="mt-4 text-xs font-semibold uppercase tracking-[0.14em] text-copper-dark">Best for: long-term daily wear</p>
+      </div>
+      <div class="card p-6">
+        <p class="eyebrow">Hybrid</p>
+        <h2 class="mt-2 font-display text-2xl">The balance</h2>
+        <p class="mt-2 text-sm leading-relaxed text-muted">Combines a breathable lace or silk centre with a thin-skin, poly or mono perimeter. Natural airflow plus dependable tape or glue hold.</p>
+        <p class="mt-4 text-xs font-semibold uppercase tracking-[0.14em] text-copper-dark">Best for: everyday versatility</p>
+      </div>
+    </div>
+
+    <div class="mt-12 grid gap-10 lg:grid-cols-[1fr_280px]">
+      <article class="prose-hair max-w-3xl">
+        <h2>Lace bases in detail</h2>
+        <p><strong>Swiss lace</strong> is ultra-light, soft and highly breathable. It releases heat and moisture well in hot or humid environments and is ideal if you sweat regularly or wear your system for long hours. Because it is delicate, expected lifespan is typically shorter with correct care.</p>
+        <p><strong>French lace</strong> is slightly stronger with a reinforced stitching structure. It provides high breathability with a soft, lightweight feel and is a strong all-round choice for active, everyday wear.</p>
+
+        <h2>Skin (poly) bases in detail</h2>
+        <p>Skin systems use a polyurethane base that blends with the scalp. <strong>0.03mm</strong> super thin skin is the most transparent and invisible, ideal for exposed hairlines, though it is more delicate. <strong>0.04–0.06mm</strong> thin skin balances realism with comfort. <strong>0.06–0.10mm</strong> skin adds durability, while <strong>0.10–0.12mm</strong> injection skin is the strongest for longer wear life.</p>
+        <p>Knotting matters too: V-looped hair gives the most seamless hairline, while single-knotted hair improves durability and reduces shedding.</p>
+
+        <h2>Mono bases in detail</h2>
+        <p>Fine mono mesh is known for strength and durability, making it a reliable foundation for daily wear. Many of our mono systems combine a fine mono body with a bleached lace front and a poly perimeter — strong where it needs to be, natural at the hairline.</p>
+
+        <h2>Hybrid bases in detail</h2>
+        <p>Hybrid systems pair the best of two materials. A lace or silk centre keeps the scalp cool, while a PU or mono perimeter works with tape or glue for a secure hold. Hybrids are a practical choice if you want breathability and strong attachment in one system.</p>
+
+        <h2>Which should you choose?</h2>
+        <ul>
+          <li>Want maximum airflow and live in a warm climate? Choose a full lace system.</li>
+          <li>Want the most realistic, slicked-back hairline? Choose a thin skin system.</li>
+          <li>Want durability for long-term daily wear? Choose mono or a thicker skin base.</li>
+          <li>Want a balanced all-rounder? Choose a hybrid system.</li>
+        </ul>
+      </article>
+      <aside class="hidden lg:block">
+        <div class="sticky top-32 card p-5">
+          <p class="eyebrow">Browse by base</p>
+          <div class="mt-4 flex flex-col gap-2 text-sm">
+            <a class="rounded-xl border border-line px-3 py-2 hover:border-copper" href="/collections/lace-hair-systems/">Lace Hair Systems</a>
+            <a class="rounded-xl border border-line px-3 py-2 hover:border-copper" href="/collections/skin-hair-systems/">Skin (Poly) Hair Systems</a>
+            <a class="rounded-xl border border-line px-3 py-2 hover:border-copper" href="/collections/mono-hair-systems/">Mono Hair Systems</a>
+            <a class="rounded-xl border border-line px-3 py-2 hover:border-copper" href="/collections/hybrid-hair-systems/">Hybrid Hair Systems</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+</Layout>

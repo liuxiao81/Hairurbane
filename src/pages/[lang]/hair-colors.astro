@@ -1,0 +1,8 @@
+---
+import Page from '~/pages/hair-colors.astro';
+import { languages } from '~/i18n/config';
+export function getStaticPaths() {
+  return Object.keys(languages).map((lang) => ({ params: { lang } }));
+}
+---
+<Page />

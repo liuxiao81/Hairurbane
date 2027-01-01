@@ -1,0 +1,16 @@
+---
+import Page from '~/pages/collections/[slug].astro';
+import { getStaticPaths as getBasePaths } from '~/pages/collections/[slug].astro';
+import { languages } from '~/i18n/config';
+export async function getStaticPaths() {
+  const base = await getBasePaths();
+  return base.flatMap((entry: any) =>
+    Object.keys(languages).map((lang) => ({
+      params: { lang, slug: entry.params.slug },
+      props: entry.props,
+    }))
+  );
+}
+const props = Astro.props;
+---
+<Page {...props} />

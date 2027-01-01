@@ -1,0 +1,100 @@
+---
+import Layout from '~/layouts/HairLayout.astro';
+
+const jsonLd = [
+  { '@type': 'WebPage', name: 'Salon & Wholesale Program', description: 'HAIR URBANE salon and wholesale supply for men\'s human hair systems — trade pricing, custom specifications and dependable production.', url: 'https://hairurbane.com/salon-wholesale/' },
+  { '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://hairurbane.com/' },
+    { '@type': 'ListItem', position: 2, name: 'Salon Wholesale', item: 'https://hairurbane.com/salon-wholesale/' },
+  ] },
+];
+
+const benefits = [
+  { title: 'Trade pricing', text: 'Competitive wholesale pricing rooted in real product value — hair selection, base materials, handcraft and QC are fairly reflected.' },
+  { title: 'Full customization', text: 'Stock systems or custom specifications: base size, construction, color, density, length and texture.' },
+  { title: 'Consistent supply', text: 'A dependable production process for repeat orders, so your clients get the same standard every time.' },
+  { title: '64-shade color system', text: 'Match a wide range of client hair colors, including natural grey blends and fashion shades.' },
+  { title: 'Dedicated support', text: 'A direct contact for product selection, order confirmation, production updates and after-sales support.' },
+  { title: 'Quality focus', text: 'Natural look, comfort and durability come first — quality is never compromised to hit a price.' },
+];
+---
+
+<Layout title="Salon & Wholesale Program" description="Partner with HAIR URBANE for men's hair system wholesale supply — trade pricing, custom specs, 64 natural shades and dependable production for salons, distributors and retailers." jsonLd={jsonLd}>
+  <section class="relative overflow-hidden bg-ink text-cream">
+    <div class="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-copper/25 blur-3xl"></div>
+    <div class="container-x grid items-center gap-10 py-16 lg:grid-cols-[1.05fr_0.95fr] lg:py-24">
+      <div>
+        <nav class="flex items-center gap-2 text-xs text-cream/55" aria-label="Breadcrumb">
+          <a class="hover:text-cream" href="/">Home</a><span>/</span><span class="text-cream">Salon Wholesale</span>
+        </nav>
+        <p class="eyebrow mt-6 text-copper-light">Partnerships</p>
+        <h1 class="mt-3 max-w-2xl font-display text-5xl leading-[1.05] text-cream sm:text-6xl">Salon &amp; wholesale program</h1>
+        <p class="mt-5 max-w-xl text-base leading-relaxed text-cream/70 sm:text-lg">
+          Offer your clients natural-looking, comfortable men's hair systems with dependable supply and specifications
+          tailored to your business. We work with salons, studios, distributors and retailers in international markets.
+        </p>
+        <div class="mt-7 flex flex-wrap gap-3">
+          <a href="/contact/?subject=Wholesale%20Inquiry" class="hair-btn-light">Apply for Wholesale</a>
+          <a href="/products/" class="inline-flex items-center justify-center rounded-full border border-cream/25 px-6 py-3 text-sm font-semibold text-cream transition hover:border-copper-light hover:text-copper-light">View Catalog</a>
+        </div>
+      </div>
+      <div class="mx-auto w-full max-w-md overflow-hidden rounded-[2rem] border border-cream/15 bg-white shadow-2xl">
+        <img src="/images/products/hollywood/1.webp" alt="Hollywood hybrid lace and PU hair system" width="1100" height="1100" class="aspect-square w-full object-cover" loading="eager" />
+      </div>
+    </div>
+  </section>
+
+  <section class="container-x py-16">
+    <div class="max-w-2xl">
+      <p class="eyebrow">Why partner with us</p>
+      <h2 class="mt-2 font-display text-4xl leading-tight sm:text-5xl">Quality systems, clear value, reliable supply</h2>
+    </div>
+    <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        benefits.map((b) => (
+          <div class="card p-6">
+            <h3 class="font-display text-2xl">{b.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">{b.text}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="bg-cream-dark/60 py-16">
+    <div class="container-x grid gap-10 lg:grid-cols-[1fr_0.9fr]">
+      <div>
+        <p class="eyebrow">How to apply</p>
+        <h2 class="mt-2 font-display text-4xl leading-tight sm:text-5xl">Simple wholesale onboarding</h2>
+        <ol class="mt-8 space-y-5">
+          <li class="flex gap-4">
+            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ink font-display text-sm text-cream">1</span>
+            <div><h3 class="font-semibold">Tell us about your business</h3><p class="mt-1 text-sm leading-relaxed text-muted">Share your salon, store or distribution profile, target market and the systems you are interested in.</p></div>
+          </li>
+          <li class="flex gap-4">
+            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ink font-display text-sm text-cream">2</span>
+            <div><h3 class="font-semibold">Receive pricing &amp; options</h3><p class="mt-1 text-sm leading-relaxed text-muted">We confirm wholesale pricing, available stock or custom production options and estimated timelines.</p></div>
+          </li>
+          <li class="flex gap-4">
+            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ink font-display text-sm text-cream">3</span>
+            <div><h3 class="font-semibold">Place your first order</h3><p class="mt-1 text-sm leading-relaxed text-muted">Confirm specifications and quantities, then we produce, inspect and ship with tracking.</p></div>
+          </li>
+          <li class="flex gap-4">
+            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ink font-display text-sm text-cream">4</span>
+            <div><h3 class="font-semibold">Ongoing supply</h3><p class="mt-1 text-sm leading-relaxed text-muted">Re-order the same specifications or add new sizes and colors as your client base grows.</p></div>
+          </li>
+        </ol>
+      </div>
+      <div class="rounded-[2rem] bg-ink p-7 text-cream sm:p-9">
+        <p class="eyebrow text-copper-light">Trade inquiry</p>
+        <h2 class="mt-2 font-display text-3xl text-cream">Ready to stock HAIR URBANE?</h2>
+        <p class="mt-3 text-sm leading-relaxed text-cream/70">Email us with your business name, country, website or social profile, and estimated monthly quantity. We will reply with wholesale details.</p>
+        <div class="mt-6 space-y-3 text-sm">
+          <p><span class="block text-xs uppercase tracking-[0.16em] text-cream/40">Email</span><a class="font-semibold hover:text-copper-light" href="mailto:info@hairurbane.com">info@hairurbane.com</a></p>
+          <p><span class="block text-xs uppercase tracking-[0.16em] text-cream/40">WhatsApp</span><a class="font-semibold hover:text-copper-light" href="https://wa.me/8618605323016" target="_blank" rel="noopener">+86 18605323016</a></p>
+        </div>
+        <a href="/contact/?subject=Wholesale%20Inquiry" class="hair-btn-light mt-7 w-full">Send Wholesale Inquiry</a>
+      </div>
+    </div>
+  </section>
+</Layout>

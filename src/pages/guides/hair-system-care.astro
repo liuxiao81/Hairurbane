@@ -1,0 +1,73 @@
+---
+import Layout from '~/layouts/HairLayout.astro';
+const jsonLd = [
+  { '@type': 'Article', headline: 'Hair System Care & Maintenance', description: 'How to wash, attach, remove, style and store a men\'s human hair system to keep it looking natural and lasting longer.', url: 'https://hairurbane.com/guides/hair-system-care/' },
+  { '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://hairurbane.com/' },
+    { '@type': 'ListItem', position: 2, name: 'Beginner Guide', item: 'https://hairurbane.com/guides/' },
+    { '@type': 'ListItem', position: 3, name: 'Hair System Care', item: 'https://hairurbane.com/guides/hair-system-care/' },
+  ] },
+];
+---
+
+<Layout title="Hair System Care & Maintenance" description="Simple care habits for your men's human hair system: gentle washing, attachment and removal, styling, storage and extending lifespan." jsonLd={jsonLd}>
+  <section class="border-b border-line bg-cream-dark/50">
+    <div class="container-x py-12 lg:py-16">
+      <nav class="flex flex-wrap items-center gap-2 text-xs text-muted" aria-label="Breadcrumb">
+        <a class="hover:text-copper-dark" href="/">Home</a><span>/</span>
+        <a class="hover:text-copper-dark" href="/guides/">Beginner Guide</a><span>/</span>
+        <span class="text-ink">Care &amp; Maintenance</span>
+      </nav>
+      <p class="eyebrow mt-6">Guide 04</p>
+      <h1 class="mt-2 max-w-3xl font-display text-5xl leading-[1.05] sm:text-6xl">Hair system care &amp; maintenance</h1>
+      <p class="mt-4 max-w-2xl text-base leading-relaxed text-muted">With proper care, you can help maintain your system's appearance and extend its usable life. Always follow the care instructions for your specific product.</p>
+    </div>
+  </section>
+
+  <section class="container-x grid gap-10 py-14 lg:grid-cols-[1fr_280px]">
+    <article class="prose-hair max-w-3xl">
+      <h2>Washing your hair system</h2>
+      <ul>
+        <li>Gently detangle the hair before washing.</li>
+        <li>Use lukewarm or cool water — avoid hot water.</li>
+        <li>Apply a mild shampoo suitable for human hair systems.</li>
+        <li>Avoid excessive rubbing, twisting, or pulling.</li>
+        <li>Rinse gently and apply suitable conditioner when appropriate.</li>
+        <li>Pat dry gently and allow the hair to dry naturally when possible.</li>
+      </ul>
+
+      <h2>Attaching and removing</h2>
+      <p>Hair systems can generally be attached using hair system tape or liquid adhesive, depending on the base construction and your preference. Before application, clean and dry the scalp, prepare the hair system and attachment area, apply compatible tape or adhesive according to its instructions, position the system carefully, then secure it and allow the adhesive to set as directed.</p>
+      <p>If you're a first-time wearer, we recommend professional assistance for your initial installation. Check the attachment regularly and follow the recommended maintenance instructions for your specific adhesive and hair system.</p>
+
+      <h2>Styling, heat and color</h2>
+      <p>Human hair systems can generally be cut and styled similarly to natural hair. You can use suitable styling products and moderate heat when necessary, but excessive heat may cause dryness or damage. For the best result, have your first haircut and styling completed by a professional stylist familiar with hair systems.</p>
+      <p>Human hair systems may be suitable for certain color treatments, but chemical processing can affect hair quality and shorten lifespan. Consult a professional before coloring; bleaching and major color changes need particular care.</p>
+
+      <h2>Daily wear and lifestyle</h2>
+      <ul>
+        <li>Many systems are designed for regular daily wear.</li>
+        <li>Showering, swimming or exercise may be possible depending on your attachment method and adhesive; sweat, moisture, heat and friction affect performance, so allow sufficient bonding time before water exposure or strenuous activity.</li>
+        <li>You can sleep wearing your system — use a soft pillowcase and keep hair in a comfortable style to reduce friction and tangling.</li>
+      </ul>
+
+      <h2>Extending lifespan</h2>
+      <ul>
+        <li>Avoid excessive heat styling.</li>
+        <li>Use suitable hair care products.</li>
+        <li>Brush gently and avoid unnecessary pulling.</li>
+        <li>Keep the base clean.</li>
+        <li>Follow proper attachment and removal procedures.</li>
+        <li>Store the system carefully when not in use.</li>
+      </ul>
+      <p>A small amount of shedding may occur during normal handling and maintenance. Excessive shedding or noticeable thinning may indicate damage or improper care — handle your system gently and avoid aggressive brushing.</p>
+    </article>
+    <aside class="hidden lg:block">
+      <div class="sticky top-32 card p-5">
+        <p class="eyebrow">More help</p>
+        <a href="/faq/" class="hair-btn-primary mt-4 w-full">Read the FAQ</a>
+        <a href="/contact/" class="hair-btn-outline mt-2 w-full">Ask Support</a>
+      </div>
+    </aside>
+  </section>
+</Layout>

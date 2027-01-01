@@ -1,0 +1,39 @@
+name = "hairurbane-ai"
+main = "index.ts"
+compatibility_date = "2026-07-08"
+compatibility_flags = ["nodejs_compat"]
+
+routes = [
+  { pattern = "hairurbane.com/api/chat*", zone_name = "hairurbane.com" },
+  { pattern = "hairurbane.com/api/ask*", zone_name = "hairurbane.com" },
+  { pattern = "hairurbane.com/api/search*", zone_name = "hairurbane.com" },
+  { pattern = "hairurbane.com/api/embed*", zone_name = "hairurbane.com" },
+  { pattern = "hairurbane.com/api/reindex*", zone_name = "hairurbane.com" },
+  { pattern = "hairurbane.com/api/ai/*", zone_name = "hairurbane.com" },
+  { pattern = "hairurbane.com/api/track*", zone_name = "hairurbane.com" },
+]
+
+[triggers]
+crons = ["0 3 * * *"]
+
+[vars]
+SITE_ORIGIN = "https://hairurbane.com"
+
+[ai]
+binding = "AI"
+
+[[vectorize]]
+binding = "VECTORIZE"
+index_name = "ai-index-v2"
+
+[[r2_buckets]]
+binding = "DATA_BUCKET"
+bucket_name = "hairurbane-data"
+
+# Pool Advisor anonymous selection events (advisor_event table, migration
+# 0005) — shared with contact/admin workers.
+[[d1_databases]]
+binding = "DB"
+database_name = "hairurbane-db"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+migrations_dir = "../../migrations"

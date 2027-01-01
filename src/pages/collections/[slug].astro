@@ -1,0 +1,89 @@
+---
+import Layout from '~/layouts/HairLayout.astro';
+import ProductCard from '~/components/ProductCard.astro';
+import { COLLECTIONS, getCollection, productsByCollection, type CollectionKey } from '~/data/hair/products';
+
+export function getStaticPaths() {
+  return COLLECTIONS.map((collection) => ({
+    params: { slug: collection.slug },
+    props: { collectionKey: collection.key },
+  }));
+}
+
+interface Props {
+  collectionKey: CollectionKey;
+}
+
+const { collectionKey } = Astro.props;
+const collection = getCollection(collectionKey);
+const products = productsByCollection(collectionKey);
+const otherCollections = COLLECTIONS.filter((c) => c.key !== collectionKey);
+
+const jsonLd = [
+  {
+    '@type': 'CollectionPage',
+    name: collection.name,
+    description: collection.description,
+    url: `https://hairurbane.com/collections/${collection.slug}/`,
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://hairurbane.com/' },
+      { '@type': 'ListItem', position: 2, name: 'Hair Systems', item: 'https://hairurbane.com/products/' },
+      { '@type': 'ListItem', position: 3, name: collection.name, item: `https://hairurbane.com/collections/${collection.slug}/` },
+    ],
+  },
+];
+---
+
+<Layout title={collection.name} description={collection.description} image={collection.image} jsonLd={jsonLd}>
+  <section class="border-b border-line bg-cream-dark/50">
+    <div class="container-x grid items-center gap-10 py-12 lg:grid-cols-[1.1fr_0.9fr] lg:py-16">
+      <div>
+        <nav class="flex flex-wrap items-center gap-2 text-xs text-muted" aria-label="Breadcrumb">
+          <a class="hover:text-copper-dark" href="/">Home</a><span>/</span>
+          <a class="hover:text-copper-dark" href="/products/">Hair Systems</a><span>/</span>
+          <span class="text-ink">{collection.name}</span>
+        </nav>
+        <p class="eyebrow mt-6">Collection</p>
+        <h1 class="mt-2 font-display text-5xl leading-[1.05] sm:text-6xl">{collection.name}</h1>
+        <p class="mt-4 text-lg font-medium text-copper-dark">{collection.tagline}</p>
+        <p class="mt-4 max-w-xl text-base leading-relaxed text-muted">{collection.description}</p>
+        <div class="mt-6 flex flex-wrap gap-2 text-sm">
+          <span class="rounded-full bg-white px-3.5 py-1.5 font-medium">{products.length} systems</span>
+          <span class="rounded-full bg-white px-3.5 py-1.5 font-medium">100% Remy human hair</span>
+          <span class="rounded-full bg-white px-3.5 py-1.5 font-medium">64 colors</span>
+        </div>
+      </div>
+      <div class="mx-auto w-full max-w-md overflow-hidden rounded-[2rem] border border-line bg-white shadow-xl">
+        <img src={collection.image} alt={collection.name} width="1100" height="1100" class="aspect-square w-full object-cover" loading="eager" />
+      </div>
+    </div>
+  </section>
+
+  <section class="container-x py-14">
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {products.map((product, i) => <ProductCard product={product} eager={i < 3} />)}
+    </div>
+  </section>
+
+  <section class="border-t border-line bg-cream-dark/50 py-14">
+    <div class="container-x">
+      <h2 class="font-display text-3xl">Explore other base families</h2>
+      <div class="mt-6 grid gap-4 sm:grid-cols-3">
+        {
+          otherCollections.map((c) => (
+            <a href={`/collections/${c.slug}/`} class="card flex items-center gap-4 p-4 transition hover:-translate-y-1">
+              <img src={c.image} alt={c.name} width="160" height="160" loading="lazy" class="h-16 w-16 rounded-2xl object-cover" />
+              <div>
+                <p class="font-display text-xl">{c.name}</p>
+                <p class="text-xs text-muted">{c.tagline}</p>
+              </div>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</Layout>

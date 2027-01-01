@@ -1,0 +1,57 @@
+---
+import Layout from '~/layouts/HairLayout.astro';
+
+const sections = [
+  {
+    heading: 'Use of This Website',
+    body: [
+      'This website is provided by HAIR URBANE (Qingdao Kehong Industrial Co., Ltd.) for information about our men\'s hair systems and related services. By using the site you agree to these terms.',
+      'Product descriptions, color charts and specifications are provided for general guidance. Final specifications, pricing and availability are confirmed in writing before an order is produced.',
+    ],
+  },
+  {
+    heading: 'Intellectual Property',
+    body: [
+      'All content on this website — including text, product photographs, color charts, logos and page design — is owned by HAIR URBANE or its licensors and may not be copied or reused without permission.',
+    ],
+  },
+  {
+    heading: 'Orders and Custom Products',
+    body: [
+      'Custom hair systems are made to the specifications confirmed with you. Please review base size, base design, hair color, length, density and texture carefully before confirming production.',
+      'Order, payment, shipping and return details are confirmed individually with each customer or wholesale partner.',
+    ],
+  },
+  {
+    heading: 'Limitation of Liability',
+    body: [
+      'We aim to keep information accurate and current, but we do not warrant that every page is free of errors or omissions. To the extent permitted by law, we are not liable for indirect or consequential loss arising from use of this website.',
+    ],
+  },
+  {
+    heading: 'Governing Law',
+    body: ['These terms are governed by the laws of the People\'s Republic of China, without regard to conflict-of-law principles.'],
+  },
+  {
+    heading: 'Contact',
+    body: ['Questions about these terms can be sent to info@hairurbane.com.'],
+  },
+];
+---
+
+<Layout title="Terms of Service" description="Terms of service for the HAIR URBANE website and men's hair system orders." noindex>
+  <section class="container-x max-w-4xl py-14 lg:py-20">
+    <p class="eyebrow">Legal</p>
+    <h1 class="mt-2 font-display text-4xl leading-tight sm:text-5xl">Terms of Service</h1>
+    <p class="mt-4 text-sm text-muted">Last updated: January 2027</p>
+    <div class="prose-hair mt-8">
+      <p>Welcome to the HAIR URBANE website. Please read these terms carefully before using the site or placing an order.</p>
+      {sections.map((s) => (
+        <div>
+          <h2>{s.heading}</h2>
+          {s.body.map((p) => <p>{p}</p>)}
+        </div>
+      ))}
+    </div>
+  </section>
+</Layout>

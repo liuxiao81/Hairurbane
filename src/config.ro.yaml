@@ -1,0 +1,51 @@
+site:
+  name: HAIR URBANE
+  site: 'https://hairurbane.com'
+  base: '/'
+  trailingSlash: true
+  googleSiteVerificationId: ''
+
+# Branding — consumed by Logo.astro (header logo) and Footer.astro
+branding:
+  site_name: HAIR URBANE
+  logo_image: ''
+  logo_alt: 'HAIR URBANE logo'
+
+# Default SEO metadata
+metadata:
+  title:
+    default: "HAIR URBANE | Men's Human Hair Systems & Hairpieces"
+    template: '%s — HAIR URBANE'
+  description: "HAIR URBANE crafts premium men's human hair systems — lace, skin and hybrid bases in 64 natural shades. Hand-tied quality, fair pricing and worldwide delivery."
+  openGraph:
+    images:
+      - url: 'https://hairurbane.com/images/og-default.jpg'
+  robots:
+    index: true
+    follow: true
+  keywords:
+    - HAIR URBANE
+    - men's hair system
+    - hair replacement
+    - hairpiece
+    - lace hair system
+    - skin hair system
+    - human hair system
+    - hair system wholesale
+
+apps:
+  products:
+    isEnabled: true
+    productsPerPage: 12
+    product:
+      isEnabled: true
+      permalink: '/products/%slug%'
+      robots:
+        index: true
+        follow: true
+    list:
+      isEnabled: true
+      pathname: 'products'
+      robots:
+        index: true
+        follow: true

@@ -1,0 +1,32 @@
+name = "hairurbane-commerce"
+main = "index.ts"
+compatibility_date = "2026-07-08"
+compatibility_flags = ["nodejs_compat"]
+
+routes = [
+  { pattern = "hairurbane.com/api/cart*", zone_name = "hairurbane.com" },
+  { pattern = "hairurbane.com/api/checkout/session*", zone_name = "hairurbane.com" },
+  { pattern = "hairurbane.com/api/shipping/quote*", zone_name = "hairurbane.com" },
+  { pattern = "hairurbane.com/api/analytics/*", zone_name = "hairurbane.com" },
+  { pattern = "hairurbane.com/api/orders/*", zone_name = "hairurbane.com" },
+  { pattern = "hairurbane.com/api/webhooks/payment*", zone_name = "hairurbane.com" },
+]
+
+# Secrets (set via `wrangler secret put`, NOT here):
+#   STRIPE_SECRET_KEY        — Stripe Sandbox/live secret key
+#   STRIPE_WEBHOOK_SECRET    — signing secret for /api/webhooks/payment
+#   RESEND_API_KEY           — optional order confirmation email
+#   ORDER_FROM_EMAIL         — verified Resend sender (with ORDER_FROM_NAME)
+#   SHIPPING_RATES_JSON      — reviewed shipping rates JSON (base/per-kg by country); omit to require a manual quote
+
+[vars]
+SITE_ORIGIN = "https://hairurbane.com"
+
+# Shared cart/order database (migrations in ../../migrations, 0006+ are
+# commerce tables). The worker only reads catalog prices from
+# src/data/product-commerce.ts and never trusts client amounts.
+[[d1_databases]]
+binding = "DB"
+database_name = "hairurbane-db"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+migrations_dir = "../../migrations"

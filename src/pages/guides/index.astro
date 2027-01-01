@@ -1,0 +1,95 @@
+---
+import Layout from '~/layouts/HairLayout.astro';
+
+const guides = [
+  {
+    href: '/guides/how-to-choose-a-hair-system/',
+    title: 'How to Choose a Hair System',
+    kicker: 'The 5 decisions that matter',
+    text: 'Base size, base material, hair color, density, and length or texture — work through the five factors that shape how natural and comfortable your system feels.',
+    image: '/images/products/q6/1.webp',
+  },
+  {
+    href: '/guides/how-to-measure-your-head/',
+    title: 'How to Measure Your Head',
+    kicker: 'Accurate fit, natural blend',
+    text: 'Use a flexible tape to measure the length and width of the area you want to cover, leaving a small margin around the coverage area for a comfortable fit.',
+    image: '/images/products/australia/4.webp',
+  },
+  {
+    href: '/guides/hair-system-base-materials/',
+    title: 'Lace vs Skin vs Mono vs Hybrid',
+    kicker: 'Base materials explained',
+    text: 'Breathability, realism, durability and maintenance — compare the four base families and find the one that fits your lifestyle and priorities.',
+    image: '/images/products/french-lace/1.webp',
+  },
+  {
+    href: '/guides/hair-system-care/',
+    title: 'Hair System Care & Maintenance',
+    kicker: 'Look better, last longer',
+    text: 'Gentle washing, correct attachment and removal, smart storage and moderate styling — simple habits that protect your hair system.',
+    image: '/images/products/mirage-0608/1.webp',
+  },
+];
+
+const jsonLd = [
+  {
+    '@type': 'CollectionPage',
+    name: 'Beginner Guide to Men\'s Hair Systems',
+    description: 'Learn how to choose, measure, wear and care for a men\'s human hair system.',
+    url: 'https://hairurbane.com/guides/',
+  },
+];
+---
+
+<Layout title="Beginner Guide to Hair Systems" description="New to men's hair systems? Learn how to choose the right base, measure your head, compare lace, skin, mono and hybrid materials, and care for your system." jsonLd={jsonLd}>
+  <section class="border-b border-line bg-cream-dark/50">
+    <div class="container-x py-14 lg:py-20">
+      <nav class="flex items-center gap-2 text-xs text-muted" aria-label="Breadcrumb">
+        <a class="hover:text-copper-dark" href="/">Home</a><span>/</span><span class="text-ink">Beginner Guide</span>
+      </nav>
+      <p class="eyebrow mt-6">Beginner Guide</p>
+      <h1 class="mt-2 max-w-3xl font-display text-5xl leading-[1.05] sm:text-6xl">Start your hair system journey with confidence</h1>
+      <p class="mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
+        A modern men's hair system is designed to cover a specific area of the scalp and blend with your existing hair.
+        These guides explain the fundamentals in plain English — so you can choose, measure and care for your system with confidence.
+      </p>
+    </div>
+  </section>
+
+  <section class="container-x py-14">
+    <div class="grid gap-6 md:grid-cols-2">
+      {
+        guides.map((g, i) => (
+          <a href={g.href} class="card group grid overflow-hidden sm:grid-cols-[180px_1fr]">
+            <img src={g.image} alt={g.title} width="600" height="600" loading={i < 2 ? 'eager' : 'lazy'} class="h-full min-h-44 w-full bg-white object-cover" />
+            <div class="p-6">
+              <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-copper-dark">{g.kicker}</p>
+              <h2 class="mt-2 font-display text-2xl leading-snug transition group-hover:text-copper-dark">{g.title}</h2>
+              <p class="mt-2 text-sm leading-relaxed text-muted">{g.text}</p>
+              <p class="mt-4 text-sm font-semibold text-copper-dark">Read guide →</p>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+
+    <div class="mt-14 grid gap-5 rounded-[2rem] border border-line bg-white p-7 sm:grid-cols-3">
+      <div>
+        <p class="font-display text-2xl text-copper">01</p>
+        <h3 class="mt-2 font-display text-xl">Decide your style</h3>
+        <p class="mt-1 text-sm text-muted">Choose a hairstyle you love and the coverage area you need.</p>
+      </div>
+      <div>
+        <p class="font-display text-2xl text-copper">02</p>
+        <h3 class="mt-2 font-display text-xl">Pick your base</h3>
+        <p class="mt-1 text-sm text-muted">Balance breathability, realism, durability and maintenance.</p>
+      </div>
+      <div>
+        <p class="font-display text-2xl text-copper">03</p>
+        <h3 class="mt-2 font-display text-xl">Match your color</h3>
+        <p class="mt-1 text-sm text-muted">Compare 64 shades in daylight or ask us for a personal match.</p>
+      </div>
+    </div>
+  </section>
+</Layout>

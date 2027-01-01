@@ -1,0 +1,264 @@
+---
+import Layout from '~/layouts/HairLayout.astro';
+import ProductCard from '~/components/ProductCard.astro';
+import { COLLECTIONS, PRODUCTS, productsByCollection } from '~/data/hair/products';
+import { HAIR_COLORS, colorImage } from '~/data/hair/colors';
+import { SITE } from '~/data/hair/site';
+
+const featured = ['australia', 'mirage-0406', 'swiss-lace', 'hollywood', 'cng0204', 'bond']
+  .map((slug) => PRODUCTS.find((p) => p.slug === slug))
+  .filter((p): p is NonNullable<typeof p> => Boolean(p));
+const swatchCodes = ['1B', '2', '4', '6', '17', '18', '22R', '60R'];
+const swatches = swatchCodes.map((code) => HAIR_COLORS.find((c) => c.code === code)).filter((c): c is NonNullable<typeof c> => Boolean(c));
+
+const faqPreview = [
+  {
+    q: 'What is a men’s hair system?',
+    a: 'A non-surgical hair replacement solution made of human hair attached to a specially constructed base. It is secured to the scalp with tape, adhesive or other attachment methods to cover thinning or hair loss.',
+  },
+  {
+    q: 'Will a hair system look natural?',
+    a: 'A well-selected and properly fitted system can look very natural. The result depends on hair color, density, base material, hairline design and professional cutting and styling.',
+  },
+  {
+    q: 'What is the difference between lace, skin and mono bases?',
+    a: 'Lace is lightweight and breathable, skin/poly offers a realistic scalp appearance and easy cleaning, and mono is known for strength and durability. The best choice depends on your priorities and wearing habits.',
+  },
+  {
+    q: 'Do you offer ready-to-ship and custom hair systems?',
+    a: 'Yes. HAIR URBANE offers both ready-to-ship standard specifications and custom systems built to your base size, hair color, length, density and texture requirements.',
+  },
+];
+
+const homeJsonLd = [
+  {
+    '@type': 'FAQPage',
+    mainEntity: faqPreview.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    })),
+  },
+];
+---
+
+<Layout jsonLd={homeJsonLd}>
+  <section class="relative overflow-hidden bg-ink text-cream">
+    <div class="pointer-events-none absolute -right-40 -top-40 h-[32rem] w-[32rem] rounded-full bg-copper/25 blur-3xl"></div>
+    <div class="pointer-events-none absolute -bottom-52 left-1/3 h-[28rem] w-[28rem] rounded-full bg-copper/15 blur-3xl"></div>
+    <div class="container-x relative grid items-center gap-12 py-16 lg:grid-cols-[1.05fr_0.95fr] lg:py-24">
+      <div>
+        <p class="eyebrow text-copper-light">Men's Human Hair Systems</p>
+        <h1 class="mt-5 max-w-2xl font-display text-5xl leading-[1.05] tracking-tight text-cream sm:text-6xl lg:text-7xl">
+          Your hair. Your choice.<br /><span class="italic text-copper-light">Your style, your rules.</span>
+        </h1>
+        <p class="mt-6 max-w-xl text-base leading-relaxed text-cream/70 sm:text-lg">
+          HAIR URBANE creates men's hair systems that look natural, feel comfortable and fit seamlessly into everyday life —
+          hand-tied human hair, breathable bases and 64 shades to match your own.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="/products/" class="hair-btn-light">Explore Hair Systems</a>
+          <a href="/contact/" class="inline-flex items-center justify-center gap-2 rounded-full border border-cream/25 px-6 py-3 text-sm font-semibold text-cream transition hover:border-copper-light hover:text-copper-light">Get a Free Quote</a>
+        </div>
+        <dl class="mt-10 grid max-w-xl grid-cols-3 gap-4 border-t border-cream/15 pt-7">
+          <div>
+            <dt class="order-2 text-[11px] uppercase tracking-[0.18em] text-cream/45">Colours</dt>
+            <dd class="font-display text-3xl text-cream">64</dd>
+          </div>
+          <div>
+            <dt class="order-2 text-[11px] uppercase tracking-[0.18em] text-cream/45">Hair Systems</dt>
+            <dd class="font-display text-3xl text-cream">17</dd>
+          </div>
+          <div>
+            <dt class="order-2 text-[11px] uppercase tracking-[0.18em] text-cream/45">Human Hair</dt>
+            <dd class="font-display text-3xl text-cream">100%</dd>
+          </div>
+        </dl>
+      </div>
+      <div class="relative mx-auto w-full max-w-lg">
+        <div class="overflow-hidden rounded-[2rem] border border-cream/15 bg-white shadow-2xl">
+          <img src="/images/products/australia/1.webp" alt="Australia hybrid lace and PU men's hair system with natural hairline" width="1100" height="1100" class="aspect-square w-full object-cover" loading="eager" fetchpriority="high" />
+        </div>
+        <div class="absolute -bottom-8 -left-4 hidden w-44 overflow-hidden rounded-2xl border-4 border-ink bg-white shadow-xl sm:block">
+          <img src="/images/products/mirage-0406/1.webp" alt="Mirage 0406 super thin skin men's hair system" width="600" height="600" class="aspect-square w-full object-cover" />
+        </div>
+        <div class="absolute -right-3 top-8 rounded-2xl bg-cream px-4 py-3 text-ink shadow-xl sm:-right-6">
+          <p class="text-[10px] font-semibold uppercase tracking-[0.18em] text-copper-dark">Hand-tied</p>
+          <p class="font-display text-lg leading-tight">Natural hairline</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-b border-line bg-white/60">
+    <div class="container-x grid grid-cols-2 gap-6 py-7 text-center text-sm font-medium text-muted lg:grid-cols-4">
+      <p class="flex items-center justify-center gap-2"><span class="text-copper">✦</span> 100% Remy Human Hair</p>
+      <p class="flex items-center justify-center gap-2"><span class="text-copper">✦</span> Hand-Tied Craftsmanship</p>
+      <p class="flex items-center justify-center gap-2"><span class="text-copper">✦</span> 64 Natural Shades</p>
+      <p class="flex items-center justify-center gap-2"><span class="text-copper">✦</span> Worldwide Delivery</p>
+    </div>
+  </section>
+
+  <section class="container-x py-20">
+    <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+      <div>
+        <p class="eyebrow">Find Your Base</p>
+        <h2 class="mt-3 max-w-2xl font-display text-4xl leading-tight sm:text-5xl">Four base families. One natural result.</h2>
+      </div>
+      <a href="/guides/hair-system-base-materials/" class="text-sm font-semibold text-copper-dark underline-offset-4 hover:underline">Compare base materials →</a>
+    </div>
+    <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        COLLECTIONS.map((c) => (
+          <a href={`/collections/${c.slug}/`} class="group relative overflow-hidden rounded-3xl bg-ink text-cream">
+            <img src={c.image} alt={c.name} width="900" height="900" loading="lazy" class="aspect-[4/5] w-full object-cover opacity-90 transition duration-500 group-hover:scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-t from-ink via-ink/25 to-transparent"></div>
+            <div class="absolute inset-x-0 bottom-0 p-5">
+              <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-copper-light">{productsByCollection(c.key).length} systems</p>
+              <h3 class="mt-1 font-display text-2xl">{c.name}</h3>
+              <p class="mt-1.5 text-sm text-cream/70">{c.tagline}</p>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="bg-cream-dark/60 py-20">
+    <div class="container-x">
+      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <p class="eyebrow">Best Sellers</p>
+          <h2 class="mt-3 font-display text-4xl leading-tight sm:text-5xl">Signature hair systems</h2>
+        </div>
+        <a href="/products/" class="hair-btn-outline">View All 17 Systems</a>
+      </div>
+      <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {featured.map((product, i) => <ProductCard product={product} eager={i < 3} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="container-x py-20">
+    <div class="grid items-center gap-10 rounded-[2.5rem] border border-line bg-white p-6 sm:p-10 lg:grid-cols-2">
+      <div>
+        <p class="eyebrow">64 Natural Shades</p>
+        <h2 class="mt-3 font-display text-4xl leading-tight sm:text-5xl">A color that blends with your own hair.</h2>
+        <p class="mt-5 text-base leading-relaxed text-muted">
+          From jet black and natural black-grey blends to ash browns, auburn reds, silver grey and platinum blonde —
+          choose from our complete color chart and match your existing side and back hair.
+        </p>
+        <div class="mt-6 flex flex-wrap gap-2">
+          {swatches.map((c) => (
+            <span class="inline-flex items-center gap-2 rounded-full border border-line bg-cream px-3 py-1.5 text-xs font-semibold text-ink">
+              <img src={colorImage(c.code)} alt={`Hair color ${c.code}`} width="28" height="28" loading="lazy" class="h-7 w-7 rounded-full object-cover" />
+              {c.code}
+            </span>
+          ))}
+        </div>
+        <a href="/hair-colors/" class="hair-btn-primary mt-7">View the Full Color Chart</a>
+      </div>
+      <a href="/hair-colors/" class="block overflow-hidden rounded-3xl border border-line bg-cream">
+        <img src="/images/colors/all-64-colors.webp" alt="HAIR URBANE 64-shade hair color chart" width="1600" height="1600" loading="lazy" class="aspect-square w-full object-cover transition hover:scale-[1.02]" />
+      </a>
+    </div>
+  </section>
+
+  <section class="bg-ink py-20 text-cream">
+    <div class="container-x grid gap-12 lg:grid-cols-[0.9fr_1.1fr]">
+      <div>
+        <p class="eyebrow text-copper-light">Why HAIR URBANE</p>
+        <h2 class="mt-3 font-display text-4xl leading-tight text-cream sm:text-5xl">Confidence isn't about becoming who others expect you to be.</h2>
+        <p class="mt-5 text-base leading-relaxed text-cream/70">
+          It's about feeling comfortable being yourself. We bring together natural-looking hair, comfortable wear and versatile styles to help men rediscover the freedom to choose how they look.
+        </p>
+        <a href="/about/" class="hair-btn-light mt-8">Our Story</a>
+      </div>
+      <div class="grid gap-4 sm:grid-cols-3">
+        <div class="rounded-3xl border border-cream/12 bg-cream/5 p-6">
+          <p class="font-display text-2xl text-copper-light">01</p>
+          <h3 class="mt-3 text-lg font-semibold text-cream">Fair Pricing, Genuine Value</h3>
+          <p class="mt-2 text-sm leading-relaxed text-cream/65">Pricing is rooted in product value. Hair selection, base materials, handcraft and QC are fairly reflected — every dollar buys dependable quality.</p>
+        </div>
+        <div class="rounded-3xl border border-cream/12 bg-cream/5 p-6">
+          <p class="font-display text-2xl text-copper-light">02</p>
+          <h3 class="mt-3 text-lg font-semibold text-cream">Quality Comes First</h3>
+          <p class="mt-2 text-sm leading-relaxed text-cream/65">We compete on price without cutting corners on quality. Natural look, comfort and durability come first.</p>
+        </div>
+        <div class="rounded-3xl border border-cream/12 bg-cream/5 p-6">
+          <p class="font-display text-2xl text-copper-light">03</p>
+          <h3 class="mt-3 text-lg font-semibold text-cream">Transparent Value</h3>
+          <p class="mt-2 text-sm leading-relaxed text-cream/65">Base design, material, length, density and custom work affect cost. We lay out specs clearly so you choose based on your needs — no unnecessary brand markup.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container-x py-20">
+    <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+      <div>
+        <p class="eyebrow">Beginner Guide</p>
+        <h2 class="mt-3 font-display text-4xl leading-tight sm:text-5xl">New to hair systems? Start here.</h2>
+      </div>
+      <a href="/guides/" class="hair-btn-outline">All Guides</a>
+    </div>
+    <div class="mt-10 grid gap-6 md:grid-cols-3">
+      <a href="/guides/how-to-choose-a-hair-system/" class="card group p-7 transition hover:-translate-y-1">
+        <span class="flex h-11 w-11 items-center justify-center rounded-2xl bg-cream-dark font-display text-lg text-copper-dark">1</span>
+        <h3 class="mt-5 font-display text-2xl">How to Choose a Hair System</h3>
+        <p class="mt-2 text-sm leading-relaxed text-muted">Base size, base material, hair color, density, length and texture — the five decisions that shape your result.</p>
+        <p class="mt-5 text-sm font-semibold text-copper-dark">Read the guide →</p>
+      </a>
+      <a href="/guides/how-to-measure-your-head/" class="card group p-7 transition hover:-translate-y-1">
+        <span class="flex h-11 w-11 items-center justify-center rounded-2xl bg-cream-dark font-display text-lg text-copper-dark">2</span>
+        <h3 class="mt-5 font-display text-2xl">How to Measure Your Head</h3>
+        <p class="mt-2 text-sm leading-relaxed text-muted">Measure the length and width of the area you want to cover with a flexible tape — accurate fit, natural blend.</p>
+        <p class="mt-5 text-sm font-semibold text-copper-dark">Read the guide →</p>
+      </a>
+      <a href="/guides/hair-system-care/" class="card group p-7 transition hover:-translate-y-1">
+        <span class="flex h-11 w-11 items-center justify-center rounded-2xl bg-cream-dark font-display text-lg text-copper-dark">3</span>
+        <h3 class="mt-5 font-display text-2xl">Care &amp; Maintenance</h3>
+        <p class="mt-2 text-sm leading-relaxed text-muted">Gentle washing, correct attachment and smart storage help your hair system look better and last longer.</p>
+        <p class="mt-5 text-sm font-semibold text-copper-dark">Read the guide →</p>
+      </a>
+    </div>
+  </section>
+
+  <section class="bg-cream-dark/60 py-20">
+    <div class="container-x grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+      <div>
+        <p class="eyebrow">Questions</p>
+        <h2 class="mt-3 font-display text-4xl leading-tight sm:text-5xl">Frequently asked questions</h2>
+        <p class="mt-4 text-base leading-relaxed text-muted">Answers about choosing, wearing, caring for and ordering your hair system.</p>
+        <a href="/faq/" class="hair-btn-outline mt-6">Read All 30 FAQs</a>
+      </div>
+      <div class="space-y-3">
+        {
+          faqPreview.map((item) => (
+            <details class="group rounded-2xl border border-line bg-white px-5 py-4">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-semibold">{item.q}<span class="text-xl text-copper transition group-open:rotate-45">+</span></summary>
+              <p class="mt-3 text-sm leading-relaxed text-muted">{item.a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="container-x py-20">
+    <div class="relative overflow-hidden rounded-[2.5rem] bg-ink px-6 py-14 text-cream sm:px-12">
+      <div class="pointer-events-none absolute -right-20 -top-24 h-80 w-80 rounded-full bg-copper/30 blur-3xl"></div>
+      <div class="relative grid items-center gap-8 lg:grid-cols-[1.2fr_0.8fr]">
+        <div>
+          <p class="eyebrow text-copper-light">Ready when you are</p>
+          <h2 class="mt-3 font-display text-4xl leading-tight text-cream sm:text-5xl">Find the look you love at every stage of life.</h2>
+          <p class="mt-4 max-w-xl text-base text-cream/70">Tell us your base size, preferred color and hairstyle. Our team will recommend the right system and confirm specs before production.</p>
+        </div>
+        <div class="flex flex-col gap-3 sm:flex-row lg:flex-col">
+          <a href="/contact/" class="hair-btn-light">Request a Quote</a>
+          <a href={SITE.whatsappUrl} target="_blank" rel="noopener" class="inline-flex items-center justify-center rounded-full border border-cream/25 px-6 py-3 text-sm font-semibold text-cream transition hover:border-copper-light hover:text-copper-light">Chat on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

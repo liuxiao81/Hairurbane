@@ -1,0 +1,41 @@
+---
+import Layout from '~/layouts/HairLayout.astro';
+import JsonLd from '~/components/common/JsonLd.astro';
+import AnswerCenter from '~/components/ai/AnswerCenter.astro';
+import { FAQ_GROUPS } from '~/data/hair/faq';
+
+const metadata = {
+  title: 'AI Answer Center | HAIR URBANE',
+  description: "Ask questions about HAIR URBANE men's hair systems — base materials, choosing, measuring, wearing, care and ordering.",
+  ignoreTitleTemplate: true,
+};
+
+const categories = FAQ_GROUPS.slice(0, 4).map((group, i) => ({
+  label: group.title.replace(/^\d+\.\s*/, ''),
+  icon: ['💇', '📏', '🧢', '🧼'][i] || '💬',
+  questions: group.items.slice(0, 4).map((item) => item.q),
+}));
+---
+
+<Layout title={metadata.title} description={metadata.description}>
+  <JsonLd
+    data={{
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: 'AI Answer Center',
+      headline: 'AI Answer Center',
+      description: metadata.description,
+      author: { '@type': 'Organization', name: 'HAIR URBANE' },
+    }}
+  />
+
+  <div class="max-w-6xl mx-auto px-4 py-10">
+    <AnswerCenter
+      lang="en"
+      heroTitle="AI Answer Center"
+      heroSubtitle="Ask anything about HAIR URBANE men's hair systems — base materials, choosing, measuring, wearing, care and orders."
+      placeholder="Ask a question about hair systems..."
+      categories={categories}
+    />
+  </div>
+</Layout>

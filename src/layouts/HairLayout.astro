@@ -1,0 +1,41 @@
+---
+import PageLayout from '~/layouts/PageLayout.astro';
+import { SITE } from '~/data/hair/site';
+
+export interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  jsonLd?: Record<string, unknown>[];
+  noindex?: boolean;
+}
+
+const {
+  title = SITE.title,
+  description = SITE.description,
+  image,
+  jsonLd = [],
+  noindex = false,
+} = Astro.props;
+
+const metadata = {
+  title,
+  description,
+  ...(noindex ? { robots: { index: false, follow: true } } : {}),
+  ...(image
+    ? {
+        openGraph: {
+          type: 'website',
+          images: [{ url: image, width: 1200, height: 630 }],
+        },
+      }
+    : {}),
+};
+---
+
+<PageLayout metadata={metadata}>
+  {jsonLd.map((item) => (
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(item)} />
+  ))}
+  <slot />
+</PageLayout>

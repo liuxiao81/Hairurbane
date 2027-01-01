@@ -1,0 +1,48 @@
+---
+import Layout from '~/layouts/HairLayout.astro';
+const jsonLd = [
+  { '@type': 'WebPage', name: 'Shipping, Returns & Warranty', description: 'Shipping, tracking, customs, returns and damaged-item guidance for HAIR URBANE hair systems.', url: 'https://hairurbane.com/shipping-returns/' },
+  { '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://hairurbane.com/' },
+    { '@type': 'ListItem', position: 2, name: 'Shipping & Returns', item: 'https://hairurbane.com/shipping-returns/' },
+  ] },
+];
+---
+
+<Layout title="Shipping & Returns" description="International shipping, tracking, customs duties, return eligibility and damaged-item support for HAIR URBANE men's hair systems." jsonLd={jsonLd}>
+  <section class="border-b border-line bg-cream-dark/50">
+    <div class="container-x py-14 lg:py-16">
+      <nav class="flex items-center gap-2 text-xs text-muted" aria-label="Breadcrumb">
+        <a class="hover:text-copper-dark" href="/">Home</a><span>/</span><span class="text-ink">Shipping &amp; Returns</span>
+      </nav>
+      <p class="eyebrow mt-6">Policies</p>
+      <h1 class="mt-2 max-w-3xl font-display text-5xl leading-[1.05] sm:text-6xl">Shipping, returns &amp; support</h1>
+      <p class="mt-5 max-w-2xl text-base leading-relaxed text-muted">Clear guidance on delivery, customs, returns and what to do if something isn't right with your order.</p>
+    </div>
+  </section>
+
+  <section class="container-x py-14">
+    <div class="prose-hair max-w-3xl">
+      <h2>Shipping</h2>
+      <p>HAIR URBANE serves customers in international markets. Available shipping destinations, shipping methods, delivery estimates, and applicable charges will be displayed during checkout or confirmed by our customer support team.</p>
+      <p>Ready-to-ship systems and custom orders have different processing times. Custom production requires additional time compared with ready-to-ship products; the estimated processing time is provided during your order confirmation.</p>
+
+      <h2>Tracking</h2>
+      <p>Once your order has been shipped, tracking information will be provided through your shipping notification email when available. You can use the tracking number to check the latest delivery updates.</p>
+
+      <h2>Customs duties &amp; import taxes</h2>
+      <p>International orders may be subject to customs duties, import taxes, or other fees depending on the destination country's regulations. Any applicable charges and payment responsibilities are subject to our shipping policy and local customs requirements.</p>
+
+      <h2>Returns &amp; exchanges</h2>
+      <p>Return and exchange eligibility depends on the product type and its condition. For hygiene and product protection reasons, certain restrictions may apply to used, cut, altered, or customized hair systems. Please contact us before returning any item so we can confirm eligibility and provide return instructions.</p>
+
+      <h2>Damaged or incorrect items</h2>
+      <p>If your order arrives damaged or does not match the confirmed order specifications, please contact us as soon as possible. Include your order number, a description of the issue, and clear photos or videos so our team can review the situation and assist you.</p>
+
+      <h2>Hair system lifespan</h2>
+      <p>The lifespan of a hair system varies depending on its base material, hair quality, wearing frequency, attachment method, and maintenance routine. With proper care, you can help maintain its appearance and extend its usable life. There is no single lifespan that applies to every hair system.</p>
+
+      <p>For any question about an existing order or before placing a new one, <a href="/contact/">contact us</a> and we'll be glad to help.</p>
+    </div>
+  </section>
+</Layout>

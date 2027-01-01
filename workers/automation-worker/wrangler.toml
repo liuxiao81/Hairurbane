@@ -1,0 +1,33 @@
+name = "hairurbane-automation"
+main = "src/index.ts"
+compatibility_date = "2026-07-08"
+compatibility_flags = ["nodejs_compat"]
+
+routes = [
+  { pattern = "hairurbane.com/api/automation/*", zone_name = "hairurbane.com" },
+]
+
+[triggers]
+crons = ["0 2 * * *", "0 3 * * 1"]
+
+# Secrets (wrangler secret put): AUTOMATION_API_TOKEN (manual endpoints),
+# CLEANUP_TOKEN, GSC_CLIENT_ID, GSC_CLIENT_SECRET, GSC_REFRESH_TOKEN, GSC_SITE_URL,
+# OPENAI_API_KEY, PERPLEXITY_API_KEY, ANTHROPIC_API_KEY, GEMINI_API_KEY.
+
+[[r2_buckets]]
+binding = "DATA_BUCKET"
+bucket_name = "hairurbane-data"
+
+# D1 (created via: wrangler d1 create hairurbane-db) — shared with admin/news/contact workers
+[[d1_databases]]
+binding = "DB"
+database_name = "hairurbane-db"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+
+[vars]
+INDEXNOW_KEY = ""
+INDEXNOW_HOST = "hairurbane.com"
+INDEXNOW_KEY_LOCATION = "https://hairurbane.com/579f6d8a1e2b4c7f9a3d5e8b0c2f4a6b.txt"
+CLEANUP_TOKEN = ""
+GEO_SITE_URL = "https://hairurbane.com"
+GEO_VISIBILITY_MAX_PROMPTS = "8"

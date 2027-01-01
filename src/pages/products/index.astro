@@ -1,0 +1,89 @@
+---
+import Layout from '~/layouts/HairLayout.astro';
+import ProductCard from '~/components/ProductCard.astro';
+import { COLLECTIONS, PRODUCTS } from '~/data/hair/products';
+
+const jsonLd = [
+  {
+    '@type': 'CollectionPage',
+    name: "Men's Hair Systems",
+    description: 'Explore all 17 HAIR URBANE men\'s human hair systems across hybrid, mono, lace and skin bases.',
+    url: 'https://hairurbane.com/products/',
+  },
+  {
+    '@type': 'ItemList',
+    itemListElement: PRODUCTS.map((p, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      url: `https://hairurbane.com/products/${p.slug}/`,
+      name: p.name,
+    })),
+  },
+];
+---
+
+<Layout title="All Men's Hair Systems" description="Browse all 17 HAIR URBANE men's human hair systems — hybrid, mono, lace and skin (poly) bases, hand-tied 100% Remy human hair in 64 natural shades." jsonLd={jsonLd}>
+  <section class="border-b border-line bg-cream-dark/60">
+    <div class="container-x py-14 lg:py-20">
+      <p class="eyebrow">The Collection</p>
+      <h1 class="mt-3 max-w-3xl font-display text-5xl leading-[1.05] sm:text-6xl">Men's Human Hair Systems</h1>
+      <p class="mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
+        17 hand-tied systems across four base families — from breathable full lace to ultra-realistic thin skin.
+        Every system is made with 100% Remy human hair and can be ordered in 64 natural shades.
+      </p>
+      <div class="mt-7 flex flex-wrap gap-2">
+        {
+          COLLECTIONS.map((c) => (
+            <a href={`/collections/${c.slug}/`} class="rounded-full border border-ink/15 bg-white px-4 py-2 text-sm font-medium transition hover:border-copper hover:text-copper-dark">
+              {c.name}
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="container-x py-12">
+    <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter products by base type">
+      <button type="button" data-filter="all" class="filter-btn rounded-full bg-ink px-4 py-2 text-sm font-semibold text-cream">All ({PRODUCTS.length})</button>
+      {
+        COLLECTIONS.map((c) => (
+          <button type="button" data-filter={c.key} class="filter-btn rounded-full border border-ink/15 bg-white px-4 py-2 text-sm font-medium text-ink transition hover:border-copper">
+            {c.shortName} ({PRODUCTS.filter((p) => p.collection === c.key).length})
+          </button>
+        ))
+      }
+    </div>
+    <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3" data-product-grid>
+      {
+        PRODUCTS.map((product, i) => (
+          <div data-collection={product.collection}>
+            <ProductCard product={product} eager={i < 3} />
+          </div>
+        ))
+      }
+    </div>
+  </section>
+</Layout>
+
+<script is:inline>
+  (() => {
+    const buttons = document.querySelectorAll('[data-filter]');
+    const cards = document.querySelectorAll('[data-product-grid] [data-collection]');
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter');
+        buttons.forEach((b) => {
+          b.classList.remove('bg-ink', 'text-cream', 'font-semibold');
+          b.classList.add('border', 'border-ink/15', 'bg-white', 'text-ink');
+        });
+        btn.classList.remove('border', 'border-ink/15', 'bg-white', 'text-ink');
+        btn.classList.add('bg-ink', 'text-cream', 'font-semibold');
+        cards.forEach((card) => {
+          const show = filter === 'all' || card.getAttribute('data-collection') === filter;
+          card.classList.toggle('hidden', !show);
+        });
+      });
+    });
+  })();
+</script>

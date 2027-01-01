@@ -1,0 +1,87 @@
+{
+  "_comment": [
+    "Single Source of Truth for HAIR URBANE brand facts.",
+    "All numbers and facts on pages, llms.txt and JSON-LD render from this file."
+  ],
+  "brand": {
+    "name": "HAIR URBANE",
+    "legalName": "Qingdao Kehong Industrial Co., Ltd.",
+    "alternateName": "HAIR URBANE Men's Hair Systems",
+    "slogan": "Look Natural. Feel Confident.",
+    "description": "HAIR URBANE crafts premium men's human hair systems — lace, skin and hybrid bases in 64 natural shades. Hand-tied quality, fair pricing and worldwide delivery.",
+    "foundingYear": 2012,
+    "url": "https://hairurbane.com"
+  },
+  "office": {
+    "label": "Office — Qingdao, China",
+    "legalEntity": "Qingdao Kehong Industrial Co., Ltd.",
+    "streetAddress": "No.31 Haier Road",
+    "city": "Qingdao",
+    "province": "Shandong",
+    "country": "CN",
+    "postalCode": "266101"
+  },
+  "factory": {
+    "label": "Manufacturing — Jimo, Qingdao",
+    "areaSqm": 0,
+    "city": "Qingdao",
+    "prefecture": "Jimo District",
+    "province": "Shandong",
+    "country": "CN",
+    "postalCode": "",
+    "streetAddress": "Yuanfa Science Park, Qingwei Road, Jimo District",
+    "productionLines": 0,
+    "workforceMin": 0,
+    "workforceMax": 0,
+    "annualCapacityUnits": 0,
+    "certifiedModels": 0
+  },
+  "reach": {
+    "countriesServed": "Worldwide",
+    "regions": ["North America", "EU", "Asia-Pacific", "Middle East", "Africa"]
+  },
+  "catalog": {
+    "certifiedModels": 0,
+    "categories": ["Hybrid Hair Systems", "Mono Hair Systems", "Lace Hair Systems", "Skin (Poly) Hair Systems"],
+    "categoryCount": 4,
+    "featuredProductCount": "17 hair systems"
+  },
+  "quality": {
+    "defectFreeRate": "",
+    "defectFreeRateNote": "",
+    "pressureTest": {
+      "multiplier": "",
+      "holdHours": "",
+      "full": ""
+    },
+    "samplingStandard": "",
+    "testCoverage": ""
+  },
+  "certifications": [],
+  "commercial": {
+    "moqPools": "Contact for details",
+    "samplingLeadTimeDays": "",
+    "productionLeadTimeDays": "",
+    "warrantyPool": "",
+    "warrantyNote": ""
+  },
+  "contact": {
+    "primaryPhone": "+86 18605323016",
+    "salesUsPhone": "",
+    "email": "info@hairurbane.com",
+    "availableLanguages": ["English"]
+  },
+  "social": {
+    "linkedin": "",
+    "youtube": "",
+    "x": "",
+    "instagram": "",
+    "facebook": "",
+    "rss": ""
+  },
+  "logo": {
+    "url": "https://hairurbane.com/favicon.svg",
+    "width": 512,
+    "height": 512
+  }
+}

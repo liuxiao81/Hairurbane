@@ -1,0 +1,75 @@
+---
+import Layout from '~/layouts/HairLayout.astro';
+const jsonLd = [
+  { '@type': 'Article', headline: 'How to Measure Your Head for a Hair System', description: 'Measure the length and width of the area you want to cover with a flexible tape for an accurate hair system fit.', url: 'https://hairurbane.com/guides/how-to-measure-your-head/' },
+  { '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://hairurbane.com/' },
+    { '@type': 'ListItem', position: 2, name: 'Beginner Guide', item: 'https://hairurbane.com/guides/' },
+    { '@type': 'ListItem', position: 3, name: 'How to Measure Your Head', item: 'https://hairurbane.com/guides/how-to-measure-your-head/' },
+  ] },
+];
+---
+
+<Layout title="How to Measure Your Head for a Hair System" description="A simple guide to measuring the length and width of your coverage area for a men's hair system, with standard base sizes and fitting tips." jsonLd={jsonLd}>
+  <section class="border-b border-line bg-cream-dark/50">
+    <div class="container-x py-12 lg:py-16">
+      <nav class="flex flex-wrap items-center gap-2 text-xs text-muted" aria-label="Breadcrumb">
+        <a class="hover:text-copper-dark" href="/">Home</a><span>/</span>
+        <a class="hover:text-copper-dark" href="/guides/">Beginner Guide</a><span>/</span>
+        <span class="text-ink">How to Measure Your Head</span>
+      </nav>
+      <p class="eyebrow mt-6">Guide 02</p>
+      <h1 class="mt-2 max-w-3xl font-display text-5xl leading-[1.05] sm:text-6xl">How to measure your head for a hair system</h1>
+      <p class="mt-4 max-w-2xl text-base leading-relaxed text-muted">Measure the length and width of the area you want to cover. A flexible measuring tape and a few minutes give you a much more comfortable, natural fit.</p>
+    </div>
+  </section>
+
+  <section class="container-x grid gap-10 py-14 lg:grid-cols-[1fr_280px]">
+    <article class="prose-hair max-w-3xl">
+      <h2>What you need</h2>
+      <ul>
+        <li>A soft, flexible measuring tape (or a piece of string and a ruler).</li>
+        <li>A mirror and a helper if possible.</li>
+        <li>Something to write your measurements on.</li>
+      </ul>
+
+      <h2>Step 1 — Identify your coverage area</h2>
+      <p>Look at your hairline, crown and thinning areas. The hair system should cover the entire thinning or hair-loss area while blending with your existing side and back hair. Decide where you want the front hairline to sit and where the system should end at the back and sides.</p>
+
+      <h2>Step 2 — Measure the length</h2>
+      <p>Place the tape at the front hairline and follow the natural curve of your scalp over the top of your head to the back edge of the coverage area. Keep the tape flat against the scalp without pulling it tight.</p>
+
+      <h2>Step 3 — Measure the width</h2>
+      <p>Measure across the widest part of the coverage area, from one side to the other, again following the natural shape of the scalp. Note the measurement where the width is greatest.</p>
+
+      <h2>Step 4 — Add a small margin</h2>
+      <p>For a more accurate fit, we recommend leaving a small margin around the coverage area. A slightly larger base can be trimmed or cut to size; a base that is too small cannot be extended.</p>
+
+      <h2>Standard base sizes</h2>
+      <ul>
+        <li>5"x7" — compact coverage</li>
+        <li>6"x8" — common small-to-medium coverage</li>
+        <li>6"x9" and 7"x9" — medium coverage</li>
+        <li>7"x10" and 8"x10" — fuller coverage; several systems can be cut down</li>
+      </ul>
+      <p>All measurements are width × length in inches (1 inch = 2.54 cm). For example, 6"x8" is approximately 15 × 20 cm, and 8"x10" is approximately 20 × 25 cm.</p>
+
+      <h2>Tips for a better fit</h2>
+      <ul>
+        <li>Measure on dry, brushed hair so the natural growth direction is clear.</li>
+        <li>Keep the tape flat and follow the scalp curve — do not measure in a straight line through the air.</li>
+        <li>Measure twice and compare the numbers.</li>
+        <li>If you wear a current system you like, measure it flat and use that as a reference.</li>
+        <li>If you feel unsure, send us photos and your measurements — our team can confirm the right base size and cut.</li>
+      </ul>
+    </article>
+    <aside class="hidden lg:block">
+      <div class="sticky top-32 card p-5">
+        <p class="eyebrow">Get a fit check</p>
+        <p class="mt-2 text-sm text-muted">Send us your measurements and a photo of the coverage area. We'll recommend the right base size.</p>
+        <a href="/contact/" class="hair-btn-primary mt-4 w-full">Send Measurements</a>
+        <a href="/custom-order/" class="hair-btn-outline mt-2 w-full">Custom Sizes</a>
+      </div>
+    </aside>
+  </section>
+</Layout>
