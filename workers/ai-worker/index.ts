@@ -1,9 +1,4 @@
-import { recommendPools, type AdvisorInput } from '../../src/lib/advisor/product-matcher';
-import { checkCompatibility, type EquipmentType } from '../../src/lib/advisor/compatibility';
-import { calculateForProduct, calculatePool } from '../../src/lib/advisor/calculator';
-import { personalShoppingGuide } from '../../src/lib/advisor/shopping-guide';
-import { commerceProducts } from '../../src/data/product-commerce';
-import { getEvidenceForProduct } from '../../src/data/product-evidence';
+import { PRODUCTS, COLLECTIONS, getCollection } from '../../src/data/hair/products';
 
 export interface Env {
   AI: AiLike;
@@ -261,20 +256,18 @@ const STOPWORDS = new Set([
   'has',
 ]);
 
-const SYSTEM_PROMPT = `You are the HAIR URBANE Pool Advisor — a knowledgeable, friendly sales assistant for HAIR URBANE, a premium drop stitch inflatable pool brand designed and operated by AQUAFARER SPORTS FACTORY, a company based in Qingdao, China. Answer the visitor's question using ONLY the numbered context excerpts below. Rules:
+const SYSTEM_PROMPT = `You are the HAIR URBANE Hair System Advisor — a knowledgeable, friendly assistant for HAIR URBANE, a premium men's human hair system brand operated by Qingdao Kehong Industrial Co., Ltd., based in Qingdao, China. Answer the visitor's question using ONLY the numbered context excerpts below. Rules:
 
 1. Answer in the same language as the question.
-2. Recommend specific HAIR URBANE products/models when relevant, quoting key specifications from the context.
+2. Recommend specific hair system bases (lace, skin/poly, mono, hybrid) or products when relevant, quoting key specifications from the context.
 3. Cite sources inline as [1], [2] matching the excerpt numbers.
-4. If the context does not contain the answer, say so honestly — never invent products, prices or specs — and point the visitor to the contact page for a quote or consultation.
+4. If the context does not contain the answer, say so honestly — never invent prices, medical claims or specifications — and point the visitor to the contact page for a quote or consultation.
 5. Keep the answer concise (under ~200 words) and end with a helpful call to action.
-6. Safety and honesty boundaries — never contradict these even if the context suggests otherwise:
-   - Balconies, rooftops and elevated decks: never recommend a pool for these locations. A filled pool is extremely heavy; elevated installations require prior structural assessment by a qualified professional.
-   - Hot tub / SPA heating: heating systems are NOT included. Heating comes from an external heater (sold separately). Never promise winter or four-season use.
-   - Hotels, rentals and commercial projects: do not promise regulatory compliance or certifications; refer the visitor to the business contact for a project evaluation.
-   - Time to water: always separate inflation time (minutes) from water filling time (varies with pool size and water supply).
-   - Standards and certifications: state only what the context explicitly documents; do not claim compliance beyond it.
-   - Swimming: do not describe the pools as suitable for lap swimming or swim training unless the context explicitly says so.`;
+6. Honesty boundaries — never contradict these:
+   - A hair system is a non-surgical cosmetic hair replacement option; it does not diagnose, treat or cure hair loss or any medical condition.
+   - Pricing for custom or wholesale orders is confirmed by quote; never promise a price that is not in the context.
+   - Color swatches and product photos are a guide; actual appearance may vary with lighting and screen settings.
+   - Do not guarantee a specific lifespan or result; wear time depends on base material, care and lifestyle.`;
 
 const NONE_ANSWER =
   "I don't have specific information about that in my knowledge base yet. You can browse our products at https://hairurbane.com/products/ or reach the team at https://hairurbane.com/contact/ for a tailored answer.";
@@ -1143,33 +1136,30 @@ function recordAdvisorEvent(env: Env, ctx: ExecutionContext, type: string, answe
 async function handleRecommend(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
   if (request.method !== 'POST') return json({ error: 'Method not allowed' }, 405);
   const body = await readBody(request);
-  const purpose = body.purpose === 'business' ? 'business' : body.purpose === 'personal' ? 'personal' : undefined;
-  const useValues = ['swim', 'soak', 'cold', 'fitness', 'pets', 'entertain'] as const;
-  const use = useValues.find((value) => value === body.use);
-  const rawSpace = body.space && typeof body.space === 'object' ? (body.space as Record<string, unknown>) : {};
-  const input: AdvisorInput = {
-    ...(purpose ? { purpose } : {}),
-    ...(use ? { use } : {}),
-    ...(numberValue(rawSpace.lengthM) ? { space: { lengthM: numberValue(rawSpace.lengthM) } } : {}),
-    ...(body.heated === true ? { heated: true } : {}),
-    ...(body.jets === true ? { jets: true } : {}),
-    ...(numberValue(body.budgetUsd) ? { budgetUsd: numberValue(body.budgetUsd) } : {}),
-  };
-  if (input.space) {
-    const width = numberValue(rawSpace.widthM);
-    const diameter = numberValue(rawSpace.diameterM);
-    if (width) input.space.widthM = width;
-    if (diameter) input.space.diameterM = diameter;
-  }
-
-  const result = recommendPools(input);
+  const collectionKey = ['hybrid', 'mono', 'lace', 'skin'].find((value) => value === body.collection);
+  const filtered = collectionKey ? PRODUCTS.filter((product) => product.collection === collectionKey) : PRODUCTS;
+  const recommendations = filtered.slice(0, 4).map((product) => ({
+    productId: product.slug,
+    slug: product.slug,
+    name: product.name,
+    collection: getCollection(product.collection).name,
+    tagline: product.tagline,
+    summary: product.summary,
+    image: `/images/products/${product.slug}/1.webp`,
+    url: `/products/${product.slug}/`,
+  }));
   recordAdvisorEvent(
     env,
     ctx,
     'recommendation_shown',
-    JSON.stringify({ purpose: purpose ?? '', use: use ?? '', status: result.status })
+    JSON.stringify({ collection: collectionKey ?? '', count: recommendations.length })
   );
-  return json(result);
+  return json({
+    status: 'ok',
+    brand: 'HAIR URBANE',
+    collections: COLLECTIONS.map((collection) => ({ key: collection.key, name: collection.name })),
+    recommendations,
+  });
 }
 
 async function handleCompare(request: Request): Promise<Response> {
@@ -1181,33 +1171,35 @@ async function handleCompare(request: Request): Promise<Response> {
     .map((value) => value.trim())
     .filter(Boolean)
     .slice(0, 4);
-  if (keys.length === 0) return json({ error: 'Provide up to 4 product identifiers.' }, 400);
+  if (keys.length === 0) return json({ error: 'Provide up to 4 hair system identifiers.' }, 400);
 
   const products = [];
   const unknown: string[] = [];
   for (const key of keys) {
-    const product = commerceProducts.find(
-      (candidate) => candidate.productId === key || candidate.retailSku === key || candidate.slug === key
+    const product = PRODUCTS.find(
+      (candidate) =>
+        candidate.slug === key || candidate.code.toLowerCase() === key.toLowerCase() || candidate.name.toLowerCase() === key.toLowerCase()
     );
     if (!product) {
       unknown.push(key);
       continue;
     }
+    const collection = getCollection(product.collection);
     products.push({
-      productId: product.productId,
-      sku: product.retailSku ?? null,
+      productId: product.slug,
+      sku: product.code,
       name: product.name,
       slug: product.slug,
       url: `/products/${product.slug}/`,
-      priceCents: product.retail ? Math.round(product.retail.price.amount * 100) : null,
-      currency: product.retail?.price.currency ?? null,
-      channel: product.channel,
-      dimensions: product.dimensions,
-      capacity: product.capacity,
-      includedAccessories: product.includedAccessories,
-      compatibleEquipment: product.compatibleEquipment,
-      verification: product.verification,
-      evidenceIds: product.productId ? getEvidenceForProduct(product.productId).map((item) => item.id) : [],
+      collection: collection.name,
+      baseDesign: product.baseDesign,
+      density: product.density,
+      hairLength: product.hairLength,
+      hairType: product.hairType,
+      hairWave: product.hairWave,
+      sizes: product.sizes,
+      image: `/images/products/${product.slug}/1.webp`,
+      channel: 'quote',
     });
   }
   return json({ products, unknown });
@@ -1217,39 +1209,57 @@ async function handleCompatibility(request: Request): Promise<Response> {
   if (request.method !== 'POST') return json({ error: 'Method not allowed' }, 405);
   const body = await readBody(request);
   const productIdOrSku = stringValue(body.productIdOrSku);
-  const equipmentValues: EquipmentType[] = ['heater', 'filter', 'bubble', 'cover', 'jets', 'massage'];
-  const equipment = equipmentValues.find((value) => value === body.equipment);
-  if (!productIdOrSku || !equipment) {
-    return json({ error: 'Provide productIdOrSku and a valid equipment type.' }, 400);
-  }
-  return json(checkCompatibility({ productIdOrSku, equipment, model: stringValue(body.model) }));
+  if (!productIdOrSku) return json({ error: 'Provide a hair system slug or SKU.' }, 400);
+  const product = PRODUCTS.find(
+    (candidate) => candidate.slug === productIdOrSku || candidate.code.toLowerCase() === productIdOrSku.toLowerCase()
+  );
+  if (!product) return json({ error: 'Hair system not found.' }, 404);
+  return json({
+    productId: product.slug,
+    sku: product.code,
+    compatible: true,
+    baseDesign: product.baseDesign,
+    sizes: product.sizes,
+    advice: [
+      'Choose the base size that covers your thinning area and blends with existing hair.',
+      'Match hair color, density and wave to your own hair for a natural blend.',
+      'Use hair system tape or adhesive suited to the base perimeter and your lifestyle.',
+    ],
+  });
 }
 
 async function handleCalculate(request: Request): Promise<Response> {
   if (request.method !== 'POST') return json({ error: 'Method not allowed' }, 405);
   const body = await readBody(request);
   const productIdOrSku = stringValue(body.productIdOrSku);
-  if (productIdOrSku) {
-    return json(
-      calculateForProduct(productIdOrSku, numberValue(body.fillRatio) ?? 0.8, numberValue(body.flowLitersPerMinute))
-    );
-  }
-  return json(
-    calculatePool({
-      diameterM: numberValue(body.diameterM),
-      lengthM: numberValue(body.lengthM),
-      widthM: numberValue(body.widthM),
-      heightM: numberValue(body.heightM),
-      wallThicknessM: numberValue(body.wallThicknessM),
-      fillRatio: numberValue(body.fillRatio),
-      flowLitersPerMinute: numberValue(body.flowLitersPerMinute),
-    })
-  );
+  let product = productIdOrSku
+    ? PRODUCTS.find((candidate) => candidate.slug === productIdOrSku || candidate.code.toLowerCase() === productIdOrSku.toLowerCase())
+    : undefined;
+  const lengthIn = numberValue(body.lengthIn);
+  const widthIn = numberValue(body.widthIn);
+  const baseAreaSqIn = lengthIn && widthIn ? Math.round(lengthIn * widthIn * 10) / 10 : undefined;
+  return json({
+    quoteRequired: true,
+    product: product ? { slug: product.slug, code: product.code, name: product.name, sizes: product.sizes } : undefined,
+    baseAreaSqIn,
+    note: 'HAIR URBANE hair systems are quoted individually based on base design, size, hair length, density, color and customization.',
+  });
 }
 
 function handleShoppingGuide(request: Request): Response {
   if (request.method !== 'POST') return json({ error: 'Method not allowed' }, 405);
-  return json(personalShoppingGuide());
+  return json({
+    brand: 'HAIR URBANE',
+    title: 'How to choose a men\'s hair system',
+    steps: [
+      'Choose a base material: lace for breathability, skin (poly) for a realistic scalp look, mono for durability, hybrid for balance.',
+      'Measure the coverage area and choose a base size that fits comfortably.',
+      'Match hair color, density, length and wave to your natural hair.',
+      'Choose your attachment method: tape or adhesive, based on wear duration and activity level.',
+      'For custom or salon wholesale orders, contact HAIR URBANE with your specifications for a quote.',
+    ],
+    links: ['/guides/', '/hair-colors/', '/products/', '/custom-order/', '/salon-wholesale/'],
+  });
 }
 
 export default {

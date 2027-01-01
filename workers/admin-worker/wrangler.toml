@@ -11,8 +11,8 @@ routes = [
 ]
 
 [vars]
-GITHUB_OWNER = "HAIR URBANE"
-GITHUB_REPO = "official"
+GITHUB_OWNER = "liuxiao81"
+GITHUB_REPO = "Hairurbane"
 BETTER_AUTH_URL = "https://hairurbane.com"
 
 # Secrets (set via `wrangler secret put`, NOT here):

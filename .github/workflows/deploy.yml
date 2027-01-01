@@ -10,6 +10,7 @@ permissions:
 
 env:
   NODE_VERSION: "22"
+  ASSETS_BASE_URL: "https://assets.hairurbane.com"
 
 jobs:
   build-and-deploy:
@@ -40,6 +41,256 @@ jobs:
 
       - name: Build static site
         run: npm run build
+
+      - name: Ensure R2 buckets exist
+        if: steps.guard.outputs.enabled == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          for b in hairurbane-assets hairurbane-data; do
+            out=$(npx wrangler r2 bucket create "$b" 2>&1) && { echo "created R2 bucket $b"; continue; }
+            echo "$out"
+            if echo "$out" | grep -qiE "already exists|already owned|code: 10004"; then
+              echo "R2 bucket $b already exists"
+            else
+              echo "::error::Failed to create R2 bucket $b"
+              exit 1
+            fi
+          done
+
+      - name: Ensure D1 database exists and inject database_id
+        if: steps.guard.outputs.enabled == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          CF_API="https://api.cloudflare.com/client/v4"
+          DB_ID=$(curl -sS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "${CF_API}/accounts/$CLOUDFLARE_ACCOUNT_ID/d1/database" | jq -r '.result[]? | select(.name == "hairurbane-db") | .uuid' | head -1 | tr -d '[:space:]')
+          if [ -z "$DB_ID" ]; then
+            RESP=$(curl -sS -X POST -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H "Content-Type: application/json" -d '{"name":"hairurbane-db"}' "${CF_API}/accounts/$CLOUDFLARE_ACCOUNT_ID/d1/database")
+            echo "$RESP"
+            DB_ID=$(echo "$RESP" | jq -r '.result.uuid // empty' | tr -d '[:space:]')
+          fi
+          if ! printf '%s' "$DB_ID" | grep -qE '^[0-9a-f-]{32,36}$'; then
+            echo "::error::Could not resolve/create D1 database hairurbane-db"
+            exit 1
+          fi
+          echo "D1 hairurbane-db id: $DB_ID"
+          for f in workers/*/wrangler.toml; do
+            sed -i "s/REPLACE_WITH_D1_DATABASE_ID/${DB_ID}/g" "$f"
+          done
+
+      - name: Apply D1 migrations
+        if: steps.guard.outputs.enabled == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          npx wrangler d1 migrations list hairurbane-db --remote -c workers/news-worker/wrangler.toml
+          npx wrangler d1 migrations apply hairurbane-db --remote -c workers/news-worker/wrangler.toml
+
+      - name: Ensure Vectorize index exists
+        if: steps.guard.outputs.enabled == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set +e
+          out=$(npx wrangler vectorize create ai-index-v2 --dimensions=1024 --metric=cosine 2>&1)
+          status=$?
+          set -e
+          echo "$out"
+          if [ $status -ne 0 ] && ! echo "$out" | grep -qiE "already exist|duplicate_name|code: 3002"; then
+            echo "::error::Failed to ensure Vectorize index ai-index-v2"
+            exit 1
+          fi
+
+      - name: Claim workers.dev subdomain (required by cron schedules API)
+        if: steps.guard.outputs.enabled == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          status=$(curl -s -o /tmp/subdomain.json -w "%{http_code}" \
+            -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+            "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/subdomain")
+          echo "GET subdomain -> $status"; cat /tmp/subdomain.json; echo
+          if [ "$status" = "200" ] && grep -q '"subdomain"' /tmp/subdomain.json && ! grep -q '"subdomain":null' /tmp/subdomain.json; then
+            echo "workers.dev subdomain already claimed"
+          else
+            for name in hairurbane hairurbane-web hairurbane-cn; do
+              code=$(curl -s -o /tmp/subdomain-put.json -w "%{http_code}" -X PUT \
+                -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+                -H "Content-Type: application/json" \
+                -d "{\"enabled\": true, \"preview_urls_enabled\": true, \"subdomain\": \"$name\"}" \
+                "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/subdomain")
+              echo "PUT subdomain '$name' -> $code"; cat /tmp/subdomain-put.json; echo
+              if [ "$code" = "200" ]; then break; fi
+            done
+            if [ "$code" != "200" ]; then
+              echo "::error::Could not claim workers.dev subdomain. Open Cloudflare Dashboard -> Workers & Pages once, then re-run this workflow."
+              exit 1
+            fi
+          fi
+
+      - name: Attach R2 custom domain (assets.hairurbane.com)
+        if: steps.guard.outputs.enabled == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_ZONE_ID: ${{ secrets.CLOUDFLARE_ZONE_ID || '' }}
+        run: |
+          set -euo pipefail
+          CF_API="https://api.cloudflare.com/client/v4"
+          AUTH=(-H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H "Content-Type: application/json")
+          BUCKET=hairurbane-assets
+          DOMAIN=assets.hairurbane.com
+          ZONE_ID=$(curl -sS "${AUTH[@]}" "${CF_API}/zones?name=hairurbane.com" | jq -r '.result[0].id // empty' | tr -d '[:space:]')
+          if [ -z "$ZONE_ID" ]; then
+            ZONE_ID=$(printf '%s' "${CLOUDFLARE_ZONE_ID:-}" | tr -d '[:space:]')
+          fi
+          if ! printf '%s' "$ZONE_ID" | grep -qE '^[0-9a-f]{32}$'; then
+            echo "::error::Could not resolve a valid hairurbane.com zone id (needs Zone:Read permission or a correct CLOUDFLARE_ZONE_ID secret)"
+            exit 1
+          fi
+          LIST=$(curl -sS "${AUTH[@]}" "${CF_API}/accounts/$CLOUDFLARE_ACCOUNT_ID/r2/buckets/$BUCKET/domains/custom")
+          echo "current custom domains: $(echo "$LIST" | jq -c '.result.domains // .result // []')"
+          if echo "$LIST" | jq -e --arg d "$DOMAIN" '[(.result.domains // .result // [])[] | select(.domain == $d)] | length > 0' > /dev/null; then
+            echo "custom domain $DOMAIN already attached"
+          else
+            BODY=$(jq -nc --arg d "$DOMAIN" --arg z "$ZONE_ID" '{domain: $d, enabled: true, zoneId: $z}')
+            RESP=$(curl -sS -X POST "${AUTH[@]}" "${CF_API}/accounts/$CLOUDFLARE_ACCOUNT_ID/r2/buckets/$BUCKET/domains/custom" -d "$BODY")
+            echo "attach response: $RESP"
+            if ! echo "$RESP" | jq -e '.success' > /dev/null; then
+              echo "::error::Failed to attach $DOMAIN to bucket $BUCKET"
+              exit 1
+            fi
+          fi
+          REC=$(curl -sS "${AUTH[@]}" "${CF_API}/zones/$ZONE_ID/dns_records?name=$DOMAIN" | jq -r '.result[0] // empty')
+          if [ -z "$REC" ]; then
+            DNS_BODY=$(jq -nc --arg n "$DOMAIN" --arg c "${BUCKET}.${CLOUDFLARE_ACCOUNT_ID}.r2.cloudflarestorage.com" '{type: "CNAME", name: $n, content: $c, proxied: true}')
+            CREATE=$(curl -sS -X POST "${AUTH[@]}" "${CF_API}/zones/$ZONE_ID/dns_records" -d "$DNS_BODY")
+            echo "dns create: $CREATE"
+            echo "$CREATE" | jq -e '.success' > /dev/null || { echo "::error::Failed to create $DOMAIN CNAME"; exit 1; }
+          else
+            PROXIED=$(echo "$REC" | jq -r '.proxied')
+            if [ "$PROXIED" != "true" ]; then
+              REC_ID=$(echo "$REC" | jq -r '.id')
+              UPDATE=$(curl -sS -X PATCH "${AUTH[@]}" "${CF_API}/zones/$ZONE_ID/dns_records/$REC_ID" -d '{"proxied":true}')
+              echo "dns proxied update: $UPDATE"
+              echo "$UPDATE" | jq -e '.success' > /dev/null || { echo "::error::Could not proxy $DOMAIN"; exit 1; }
+            fi
+          fi
+
+      - name: Upload images to R2 (hairurbane-assets)
+        if: steps.guard.outputs.enabled == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          R2_UPLOAD_CONCURRENCY: "10"
+        run: node scripts/upload-assets-r2.mjs
+
+      - name: Sync contact worker secrets
+        if: steps.guard.outputs.enabled == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CONTACT_RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          CONTACT_EMAIL_TO: ${{ secrets.CONTACT_EMAIL_TO }}
+          CONTACT_FROM_EMAIL: ${{ secrets.CONTACT_FROM_EMAIL }}
+          TURNSTILE_SECRET_KEY: ${{ secrets.TURNSTILE_SECRET_KEY }}
+        run: |
+          jq -n '{CONTACT_RESEND_API_KEY: env.CONTACT_RESEND_API_KEY, CONTACT_EMAIL_TO: env.CONTACT_EMAIL_TO, CONTACT_FROM_EMAIL: env.CONTACT_FROM_EMAIL, TURNSTILE_SECRET_KEY: env.TURNSTILE_SECRET_KEY} | with_entries(select(.value != null and .value != ""))' > /tmp/contact-secrets.json
+          if [ "$(jq 'length' /tmp/contact-secrets.json)" -gt 0 ]; then
+            npx wrangler secret bulk /tmp/contact-secrets.json -c workers/contact-worker/wrangler.toml
+          else
+            echo "::notice::contact worker secrets not set"
+          fi
+
+      - name: Sync admin worker secrets
+        if: steps.guard.outputs.enabled == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          BETTER_AUTH_SECRET: ${{ secrets.BETTER_AUTH_SECRET }}
+          SESSION_SECRET: ${{ secrets.SESSION_SECRET }}
+          ADMIN_EMAILS: ${{ secrets.ADMIN_EMAILS }}
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          TURNSTILE_SECRET_KEY: ${{ secrets.TURNSTILE_SECRET_KEY }}
+        run: |
+          jq -n '{BETTER_AUTH_SECRET: env.BETTER_AUTH_SECRET, SESSION_SECRET: env.SESSION_SECRET, ADMIN_EMAILS: env.ADMIN_EMAILS, GOOGLE_CLIENT_ID: env.GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET: env.GOOGLE_CLIENT_SECRET, TURNSTILE_SECRET_KEY: env.TURNSTILE_SECRET_KEY} | with_entries(select(.value != null and .value != ""))' > /tmp/admin-secrets.json
+          if [ "$(jq 'length' /tmp/admin-secrets.json)" -gt 0 ]; then
+            npx wrangler secret bulk /tmp/admin-secrets.json -c workers/admin-worker/wrangler.toml
+          else
+            echo "::notice::admin worker secrets not set"
+          fi
+
+      - name: Sync AI worker secrets
+        if: steps.guard.outputs.enabled == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          REINDEX_TOKEN: ${{ secrets.REINDEX_TOKEN }}
+        run: |
+          jq -n '{REINDEX_TOKEN: env.REINDEX_TOKEN} | with_entries(select(.value != null and .value != ""))' > /tmp/ai-secrets.json
+          if [ "$(jq 'length' /tmp/ai-secrets.json)" -gt 0 ]; then
+            npx wrangler secret bulk /tmp/ai-secrets.json -c workers/ai-worker/wrangler.toml
+          else
+            echo "::notice::REINDEX_TOKEN not set — /api/reindex stays disabled"
+          fi
+
+      - name: Sync commerce worker secrets
+        if: steps.guard.outputs.enabled == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          STRIPE_SECRET_KEY: ${{ secrets.STRIPE_SECRET_KEY }}
+          STRIPE_WEBHOOK_SECRET: ${{ secrets.STRIPE_WEBHOOK_SECRET }}
+          SHIPPING_RATES_JSON: ${{ secrets.SHIPPING_RATES_JSON }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          ORDER_FROM_EMAIL: ${{ secrets.ORDER_FROM_EMAIL }}
+        run: |
+          jq -n '{STRIPE_SECRET_KEY: env.STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET: env.STRIPE_WEBHOOK_SECRET, SHIPPING_RATES_JSON: env.SHIPPING_RATES_JSON, RESEND_API_KEY: env.RESEND_API_KEY, ORDER_FROM_EMAIL: env.ORDER_FROM_EMAIL} | with_entries(select(.value != null and .value != ""))' > /tmp/commerce-secrets.json
+          if [ "$(jq 'length' /tmp/commerce-secrets.json)" -gt 0 ]; then
+            npx wrangler secret bulk /tmp/commerce-secrets.json -c workers/commerce-worker/wrangler.toml
+          else
+            echo "::notice::commerce secrets not set — checkout remains disabled"
+          fi
+
+      - name: Sync automation worker secrets
+        if: steps.guard.outputs.enabled == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          AUTOMATION_API_TOKEN: ${{ secrets.AUTOMATION_API_TOKEN }}
+          CLEANUP_TOKEN: ${{ secrets.CLEANUP_TOKEN }}
+          GSC_CLIENT_ID: ${{ secrets.GSC_CLIENT_ID }}
+          GSC_CLIENT_SECRET: ${{ secrets.GSC_CLIENT_SECRET }}
+          GSC_REFRESH_TOKEN: ${{ secrets.GSC_REFRESH_TOKEN }}
+          GSC_SITE_URL: ${{ secrets.GSC_SITE_URL }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          PERPLEXITY_API_KEY: ${{ secrets.PERPLEXITY_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          jq -n '{AUTOMATION_API_TOKEN: env.AUTOMATION_API_TOKEN, CLEANUP_TOKEN: env.CLEANUP_TOKEN, GSC_CLIENT_ID: env.GSC_CLIENT_ID, GSC_CLIENT_SECRET: env.GSC_CLIENT_SECRET, GSC_REFRESH_TOKEN: env.GSC_REFRESH_TOKEN, GSC_SITE_URL: env.GSC_SITE_URL, OPENAI_API_KEY: env.OPENAI_API_KEY, PERPLEXITY_API_KEY: env.PERPLEXITY_API_KEY, ANTHROPIC_API_KEY: env.ANTHROPIC_API_KEY, GEMINI_API_KEY: env.GEMINI_API_KEY} | with_entries(select(.value != null and .value != ""))' > /tmp/automation-secrets.json
+          if [ "$(jq 'length' /tmp/automation-secrets.json)" -gt 0 ]; then
+            npx wrangler secret bulk /tmp/automation-secrets.json -c workers/automation-worker/wrangler.toml
+          else
+            echo "::notice::automation secrets not set — manual automation endpoints return 503"
+          fi
+
+      - name: Deploy Workers (contact, commerce, ai, admin, news, automation)
+        if: steps.guard.outputs.enabled == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npm run deploy:workers
 
       - name: Ensure Cloudflare Pages project exists
         if: steps.guard.outputs.enabled == 'true'

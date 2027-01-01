@@ -138,7 +138,7 @@ ${extraHead}
 </header>
 ${body}
 <footer>
-  <p>© ${new Date().getFullYear()} HAIR URBANE — Drop stitch inflatable pools & spa pools. <a href="${langRoot(lang)}">${escapeHtml('Visit hairurbane.com')}</a></p>
+  <p>© ${new Date().getFullYear()} HAIR URBANE — Men's Human Hair Systems & Hairpieces. <a href="${langRoot(lang)}">${escapeHtml('Visit hairurbane.com')}</a></p>
 </footer>
 </div>
 </body>

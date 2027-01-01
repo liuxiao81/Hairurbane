@@ -19,7 +19,7 @@ metadata:
   description: "HAIR URBANE crafts premium men's human hair systems — lace, skin and hybrid bases in 64 natural shades. Hand-tied quality, fair pricing and worldwide delivery."
   openGraph:
     images:
-      - url: 'https://hairurbane.com/images/og-default.jpg'
+      - url: 'https://assets.hairurbane.com/images/og-default.jpg'
   robots:
     index: true
     follow: true
