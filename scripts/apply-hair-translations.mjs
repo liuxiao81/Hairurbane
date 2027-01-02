@@ -33,6 +33,12 @@ function escapeText(s) {
 function escapeAttr(s) {
   return escapeText(s).replace(/"/g, '&quot;');
 }
+function trLookup(dict, norm) {
+  const tr = dict[norm];
+  if (!tr) return '';
+  if (/HAIR URBANE/i.test(norm) && !/HAIR URBANE/i.test(tr)) return '';
+  return tr;
+}
 function translateMain(html, dict) {
   const m = html.match(/(<main\b[^>]*>)([\s\S]*?)(<\/main>)/i);
   if (!m) return { html, count: 0 };
@@ -60,10 +66,10 @@ function translateMain(html, dict) {
       continue;
     }
     const norm = normalize(part);
-    if (norm && dict[norm]) {
+    if (norm && trLookup(dict, norm)) {
       const lead = part.match(/^\s*/)[0];
       const trail = part.match(/\s*$/)[0];
-      out.push(lead + escapeText(dict[norm]) + trail);
+      out.push(lead + escapeText(trLookup(dict, norm)) + trail);
       count++;
     } else {
       out.push(part);
@@ -75,9 +81,9 @@ function translateHead(html, dict) {
   let count = 0;
   html = html.replace(/(<title[^>]*>)([\s\S]*?)(<\/title>)/i, (all, open, text, close) => {
     const norm = normalize(text);
-    if (norm && dict[norm]) {
+    if (norm && trLookup(dict, norm)) {
       count++;
-      return open + escapeText(dict[norm]) + close;
+      return open + escapeText(trLookup(dict, norm)) + close;
     }
     return all;
   });
@@ -87,18 +93,18 @@ function translateHead(html, dict) {
       const tm = tag.match(/content="([^"]*)"/i);
       if (!tm) return tag;
       const norm = normalize(tm[1]);
-      if (norm && dict[norm]) {
+      if (norm && trLookup(dict, norm)) {
         count++;
-        return tag.replace(/content="[^"]*"/i, `content="${escapeAttr(dict[norm])}"`);
+        return tag.replace(/content="[^"]*"/i, `content="${escapeAttr(trLookup(dict, norm))}"`);
       }
       return tag;
     }
   );
   html = html.replace(/\balt="([^"]*)"/g, (all, val) => {
     const norm = normalize(val);
-    if (norm && dict[norm]) {
+    if (norm && trLookup(dict, norm)) {
       count++;
-      return `alt="${escapeAttr(dict[norm])}"`;
+      return `alt="${escapeAttr(trLookup(dict, norm))}"`;
     }
     return all;
   });
