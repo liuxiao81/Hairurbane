@@ -11,7 +11,8 @@ Official website for **HAIR URBANE** — premium men's human hair systems, hairp
 Built on the Felizbay 3.0 website architecture (Astro 7 SSG + Cloudflare edge stack), adapted for HAIR URBANE:
 
 - **Static site:** Astro 7 SSG + Tailwind CSS v4 + AstroWind-style layouts/widgets; HAIR URBANE warm palette (ink `#171310`, cream `#f7f1e8`, copper `#b4794b` / `#8e5a31`, sand `#e3d2be`), forced light theme.
-- **Multilingual:** 37-language routing under `src/i18n/`, localized navigation/footer/UI strings (auto-translated dictionaries in `src/data/site/i18n-config.json`), language switcher, hreflang links, localized route wrappers under `src/pages/[lang]/`, and localized sitemap URLs. Long-form Hairurbane page copy currently serves English content with localized chrome.
+- **Multilingual:** 37-language routing under `src/i18n/`, localized navigation/footer/UI strings (auto-translated dictionaries in `src/data/site/i18n-config.json`), language switcher, hreflang links, localized route wrappers under `src/pages/[lang]/`, and localized sitemap URLs. Long-form page copy is localized via machine-translation dictionaries (\src/i18n/hair-content/\) for 32 languages; \z\, \kk\, \uk\, \uz\ fall back to English content. Re-run \
+pm run i18n:hair-content\ after content changes to refresh dictionaries\.
 - **Content (SSOT):** `src/data/hair/` — 17 men's hair systems in 4 collections (Hybrid, Mono, Lace, Skin/Poly), 64-shade hair color chart, FAQ groups, 4 beginner guides. Images live in `public/images/` and are published through R2 CDN.
 - **Navigation:** 5 top-level categories with dropdowns — Hair Systems, Hair Colors, Guides, Custom & Wholesale, Company (includes News, About, Contact, Shipping & Returns). Footer groups mirror this structure.
 - **Cloudflare Workers (6, deployed by workflow):**
