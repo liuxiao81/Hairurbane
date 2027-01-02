@@ -1,0 +1,107 @@
+---
+import Layout from '~/layouts/HairLayout.astro';
+
+const jsonLd = [
+  {
+    '@type': 'Service',
+    name: 'OEM & Private Label Hair Systems',
+    provider: { '@type': 'Organization', name: 'HAIR URBANE' },
+    description: 'Factory-direct OEM/ODM and private label men\'s hair system development for salons, distributors, retailers and brands.',
+    url: 'https://hairurbane.com/oem-odm/',
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://hairurbane.com/' },
+      { '@type': 'ListItem', position: 2, name: 'Custom & Wholesale', item: 'https://hairurbane.com/salon-wholesale/' },
+      { '@type': 'ListItem', position: 3, name: 'OEM & Private Label', item: 'https://hairurbane.com/oem-odm/' },
+    ],
+  },
+];
+
+const customizations = [
+  { title: 'Base design', text: 'Lace, skin (poly), mono and hybrid constructions — choose a breathable lace centre, realistic thin skin or a secure PU/mono perimeter.' },
+  { title: 'Base size', text: 'Standard men\'s base sizes from 6"x8" to 8"x10", plus custom sizes and shapes to match your market and fitting requirements.' },
+  { title: 'Hair & color', text: '100% Remy human hair with natural wave or straight texture; 64 standard natural shades plus grey blends and custom color matching.' },
+  { title: 'Density, length & wave', text: 'Choose density, hair length and wave or curl to create your own product range or match the specification of an existing line.' },
+  { title: 'Hairline & knotting', text: 'Hand-tied construction with natural hairline options, bleached front knots and free-style styling.' },
+  { title: 'Private label & packaging', text: 'Logo, labels, hang tags and packaging options can be confirmed per project so the product carries your brand identity.' },
+];
+
+const steps = [
+  { n: '01', title: 'Consultation', text: 'Share your target products, specifications, quantity and market requirements with our team.' },
+  { n: '02', title: 'Sample / prototype', text: 'We confirm base design, size, color, density, length and wave, then arrange a sample or prototype for review.' },
+  { n: '03', title: 'Specification approval', text: 'Every detail is confirmed in writing before production — base, hair color, density, sizes, labels and packaging.' },
+  { n: '04', title: 'Production & inspection', text: 'Systems are hand-tied and checked against the approved specification before packing and dispatch.' },
+  { n: '05', title: 'Delivery', text: 'We coordinate international shipping and provide tracking details for your order.' },
+];
+---
+
+<Layout title="OEM & Private Label Hair Systems" description="HAIR URBANE OEM/ODM and private label men's hair systems for salons, distributors, retailers and brands — custom base design, sizes, 64 colors, density, length, wave and packaging." jsonLd={jsonLd}>
+  <section class="border-b border-line bg-cream-dark/60">
+    <div class="container-x py-14 lg:py-20">
+      <nav class="flex flex-wrap items-center gap-2 text-xs text-muted" aria-label="Breadcrumb">
+        <a class="hover:text-copper-dark" href="/">Home</a><span>/</span>
+        <a class="hover:text-copper-dark" href="/salon-wholesale/">Custom &amp; Wholesale</a><span>/</span>
+        <span class="text-ink">OEM &amp; Private Label</span>
+      </nav>
+      <p class="eyebrow mt-6">Factory-direct partnership</p>
+      <h1 class="mt-2 max-w-3xl font-display text-5xl leading-[1.05] sm:text-6xl">OEM &amp; private label hair systems</h1>
+      <p class="mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
+        HAIR URBANE is operated by Qingdao Kehong Industrial Co., Ltd. We develop OEM/ODM and private label men's
+        hair systems for salons, clinics, distributors, retailers and brand partners — from base construction to
+        color, density, packaging and labels.
+      </p>
+      <div class="mt-7 flex flex-wrap gap-3">
+        <a href="/contact/?subject=Salon%20%2F%20wholesale%20inquiry" class="hair-btn-primary">Discuss your project</a>
+        <a href="/salon-wholesale/" class="hair-btn-outline">Salon &amp; wholesale program</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="container-x py-12">
+    <p class="eyebrow">What can be customized</p>
+    <h2 class="mt-2 font-display text-4xl">Build a range that fits your market</h2>
+    <div class="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {customizations.map((c) => (
+        <div class="card p-6">
+          <h3 class="font-display text-2xl">{c.title}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-muted">{c.text}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="border-y border-line bg-white/60">
+    <div class="container-x py-12">
+      <p class="eyebrow">How it works</p>
+      <h2 class="mt-2 font-display text-4xl">From brief to delivery</h2>
+      <div class="mt-7 grid gap-5 md:grid-cols-2 lg:grid-cols-5">
+        {steps.map((s) => (
+          <div class="rounded-3xl border border-line p-5">
+            <p class="font-display text-2xl text-copper-light">{s.n}</p>
+            <h3 class="mt-2 font-display text-xl">{s.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">{s.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="container-x py-12">
+    <div class="grid gap-8 rounded-[2rem] border border-line bg-ink p-8 text-cream lg:grid-cols-[1fr_auto] lg:items-center lg:p-12">
+      <div>
+        <p class="eyebrow !text-copper-light">Your brand, our factory</p>
+        <h2 class="mt-2 max-w-2xl font-display text-4xl leading-tight">Ready to develop your own hair system line?</h2>
+        <p class="mt-3 max-w-2xl text-sm leading-relaxed text-cream/75">
+          Minimum order quantity, sample policy, lead time and private label pricing are confirmed per project.
+          Send us your target specification and quantity and our team will reply with the next steps.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <a href="/contact/?subject=Salon%20%2F%20wholesale%20inquiry" class="hair-btn-light">Request OEM quote</a>
+        <a href={`https://wa.me/8618605323016`} target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 rounded-full border border-cream/25 px-6 py-3 text-sm font-semibold text-cream transition hover:border-copper-light hover:text-copper-light">WhatsApp us</a>
+      </div>
+    </div>
+  </section>
+</Layout>

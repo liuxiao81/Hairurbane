@@ -1,0 +1,52 @@
+---
+import Layout from '~/layouts/HairLayout.astro';
+import { SITE } from '~/data/hair/site';
+
+const cards = [
+  { title: 'Beginner guides', text: 'Learn how to choose, measure, wear and care for a men\'s hair system.', href: '/guides/', cta: 'Read guides' },
+  { title: 'Hair system finder', text: 'Answer a few questions to get personalised hair system recommendations.', href: '/find-your-hair-system/', cta: 'Find my system' },
+  { title: 'Size calculator', text: 'Calculate your coverage area and find the closest standard base size.', href: '/hair-system-size-calculator/', cta: 'Calculate size' },
+  { title: 'Custom order builder', text: 'Configure base, size, color, density, length and wave, then send your specification.', href: '/custom-order-builder/', cta: 'Build your system' },
+  { title: 'FAQ', text: 'Answers to common questions about selecting, wearing, caring and ordering.', href: '/faq/', cta: 'Read FAQ' },
+  { title: 'Shipping & returns', text: 'International shipping, tracking, customs and return eligibility information.', href: '/shipping-returns/', cta: 'View policy' },
+];
+---
+
+<Layout title="Support & Help Center" description="HAIR URBANE support hub — beginner guides, hair system finder, size calculator, custom order builder, FAQ, shipping & returns and direct contact.">
+  <section class="border-b border-line bg-cream-dark/60">
+    <div class="container-x py-14 lg:py-16">
+      <p class="eyebrow">Support</p>
+      <h1 class="mt-2 max-w-3xl font-display text-5xl leading-[1.05] sm:text-6xl">How can we help?</h1>
+      <p class="mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
+        Find the right hair system, measure your base, plan a custom order or get help with an existing system.
+        Our team is happy to answer questions by email or WhatsApp.
+      </p>
+    </div>
+  </section>
+
+  <section class="container-x py-12">
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {cards.map((c) => (
+        <a href={c.href} class="card group flex flex-col p-6 transition hover:-translate-y-1 hover:border-copper/50">
+          <h2 class="font-display text-2xl leading-snug group-hover:text-copper-dark">{c.title}</h2>
+          <p class="mt-2 flex-1 text-sm leading-relaxed text-muted">{c.text}</p>
+          <span class="mt-5 text-sm font-semibold text-copper-dark">{c.cta} →</span>
+        </a>
+      ))}
+    </div>
+
+    <div class="mt-10 grid gap-6 rounded-[2rem] border border-line bg-ink p-8 text-cream lg:grid-cols-[1fr_auto] lg:items-center lg:p-10">
+      <div>
+        <p class="eyebrow !text-copper-light">Talk to a person</p>
+        <h2 class="mt-2 font-display text-4xl leading-tight">Still have a question?</h2>
+        <p class="mt-2 max-w-xl text-sm leading-relaxed text-cream/75">
+          Email {SITE.email} or message us on WhatsApp {SITE.whatsapp}. We usually reply within one business day.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <a href="/contact/" class="hair-btn-light">Contact us</a>
+        <a href={SITE.whatsappUrl} target="_blank" rel="noopener" class="inline-flex items-center justify-center rounded-full border border-cream/25 px-6 py-3 text-sm font-semibold text-cream transition hover:border-copper-light hover:text-copper-light">WhatsApp</a>
+      </div>
+    </div>
+  </section>
+</Layout>

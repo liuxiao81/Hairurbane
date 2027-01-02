@@ -47,10 +47,16 @@ header:
           href: /custom-order-builder/
         - text: Salon Wholesale
           href: /salon-wholesale/
+        - text: OEM & Private Label
+          href: /oem-odm/
     - text: Company
       links:
         - text: About HAIR URBANE
           href: /about/
+        - text: Manufacturing & Quality
+          href: /manufacturing-quality/
+        - text: Support
+          href: /support/
         - text: News
           href: /news/
         - text: Contact
@@ -102,6 +108,12 @@ footer:
       links:
         - text: About HAIR URBANE
           href: /about/
+        - text: OEM & Private Label
+          href: /oem-odm/
+        - text: Manufacturing & Quality
+          href: /manufacturing-quality/
+        - text: Support
+          href: /support/
         - text: Contact
           href: /contact/
         - text: Shipping & Returns

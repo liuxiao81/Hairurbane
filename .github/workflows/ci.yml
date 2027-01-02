@@ -35,6 +35,9 @@ jobs:
           test -f dist/find-your-hair-system/index.html
           test -f dist/custom-order-builder/index.html
           test -f dist/hair-system-size-calculator/index.html
+          test -f dist/oem-odm/index.html
+          test -f dist/manufacturing-quality/index.html
+          test -f dist/support/index.html
           test -f dist/llms.txt
           test -f dist/llms-full.txt
           test -f dist/sitemap-index.xml

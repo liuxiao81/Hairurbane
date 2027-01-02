@@ -69,6 +69,9 @@ src/
     find-your-hair-system.astro        Hair System Finder 交互式推荐（调用 /api/ai/recommend）
     custom-order-builder.astro         定制规格构建器（基材/尺寸/64 色/密度/长度/波浪/数量 -> Contact 预填/WhatsApp）
     hair-system-size-calculator.astro  头围覆盖面积/标准底网尺寸计算器
+    oem-odm.astro                     OEM/ODM & Private Label 业务页
+    manufacturing-quality.astro       制造工艺与质检页
+    support.astro                     支持中心（指南/选型/FAQ/配送/联系入口）
     collections/[slug].astro
     guides/index.astro + 4 篇静态指南
     [lang]/...                      37 语言包装路由（import 英文页面组件）

@@ -1,0 +1,97 @@
+---
+import Layout from '~/layouts/HairLayout.astro';
+
+const jsonLd = [
+  {
+    '@type': 'WebPage',
+    name: 'Manufacturing & Quality Control',
+    description: 'How HAIR URBANE men\'s human hair systems are hand-tied and checked — from base materials and color matching to final specification inspection and packing.',
+    url: 'https://hairurbane.com/manufacturing-quality/',
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://hairurbane.com/' },
+      { '@type': 'ListItem', position: 2, name: 'Manufacturing & Quality', item: 'https://hairurbane.com/manufacturing-quality/' },
+    ],
+  },
+];
+
+const checks = [
+  { title: 'Base materials', text: 'Lace, skin (poly), mono and PU materials are checked for consistency, appearance and construction suitability before use.' },
+  { title: 'Color & density matching', text: 'Hair color, grey percentage, wave and density are compared against the confirmed order specification.' },
+  { title: 'Hand-tied construction', text: 'Hair is hand-tied into the base with attention to hairline direction, knotting and natural movement.' },
+  { title: 'Hairline & base finishing', text: 'The front hairline, perimeter, tape/glue contact area and base edge are inspected for a clean, natural finish.' },
+  { title: 'Final specification check', text: 'Every finished system is checked against the confirmed base size, design, hair length, density, color and styling before packing.' },
+  { title: 'Packing & dispatch', text: 'Systems are carefully packed for international shipping, with tracking shared after dispatch.' },
+];
+---
+
+<Layout title="Manufacturing & Quality Control" description="Inside HAIR URBANE's hair system manufacturing and quality control: hand-tied construction, base material checks, color and density matching, final inspection and packing." jsonLd={jsonLd}>
+  <section class="border-b border-line bg-cream-dark/60">
+    <div class="container-x py-14 lg:py-20">
+      <nav class="flex flex-wrap items-center gap-2 text-xs text-muted" aria-label="Breadcrumb">
+        <a class="hover:text-copper-dark" href="/">Home</a><span>/</span>
+        <span class="text-ink">Manufacturing &amp; Quality</span>
+      </nav>
+      <p class="eyebrow mt-6">Craftsmanship</p>
+      <h1 class="mt-2 max-w-3xl font-display text-5xl leading-[1.05] sm:text-6xl">Manufacturing &amp; quality control</h1>
+      <p class="mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
+        HAIR URBANE hair systems are produced with our manufacturing team in Qingdao, China and inspected against the
+        confirmed specification before dispatch. Here is how each system is built and checked.
+      </p>
+      <div class="mt-7 flex flex-wrap gap-3">
+        <a href="/about/" class="hair-btn-primary">About HAIR URBANE</a>
+        <a href="/products/specs/" class="hair-btn-outline">View system specs</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="container-x py-12">
+    <div class="grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:items-start">
+      <div class="overflow-hidden rounded-[2rem] border border-line bg-white">
+        <img src="/images/products/australia/1.webp" alt="HAIR URBANE hand-tied men's hair system craftsmanship" width="900" height="900" loading="lazy" class="aspect-square w-full object-cover" />
+      </div>
+      <div>
+        <p class="eyebrow">Our approach</p>
+        <h2 class="mt-2 font-display text-4xl leading-tight">Hand-tied 100% Remy human hair, built to your confirmed specification</h2>
+        <p class="mt-4 text-base leading-relaxed text-muted">
+          Every HAIR URBANE system begins with a confirmed brief: base design and size, hair color, density, length,
+          wave and hairline. Skilled technicians hand-tie the hair into lace, skin, mono or hybrid bases, then inspect
+          the finished system for consistency and natural appearance.
+        </p>
+        <div class="mt-8 grid gap-4 sm:grid-cols-2">
+          {checks.slice(0, 4).map((c) => (
+            <div class="rounded-2xl border border-line bg-cream/60 p-5">
+              <h3 class="font-display text-xl">{c.title}</h3>
+              <p class="mt-1.5 text-sm leading-relaxed text-muted">{c.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-line bg-white/60">
+    <div class="container-x py-12">
+      <p class="eyebrow">Quality checks</p>
+      <h2 class="mt-2 font-display text-4xl">Checked before it ships</h2>
+      <div class="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {checks.map((c, i) => (
+          <div class="card p-6">
+            <p class="font-display text-xl text-copper-light">0{i + 1}</p>
+            <h3 class="mt-1 font-display text-xl">{c.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">{c.text}</p>
+          </div>
+        ))}
+      </div>
+      <div class="mt-10 flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-line bg-cream p-6">
+        <p class="max-w-xl text-sm leading-relaxed text-muted">
+          Need a custom base, color or specification? Our team can confirm what is possible for your requirements
+          before production.
+        </p>
+        <a href="/contact/?subject=Custom%20order" class="hair-btn-primary !px-5 !py-2.5 text-sm">Contact our team</a>
+      </div>
+    </div>
+  </section>
+</Layout>

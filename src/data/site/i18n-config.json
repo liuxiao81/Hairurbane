@@ -208,7 +208,10 @@
     "nav.compareHairSystems": "Compare Hair Systems",
     "nav.systemSpecs": "Specs & Sizes",
     "nav.customOrderBuilder": "Custom Order Builder",
-    "nav.sizeCalculator": "Size Calculator"
+    "nav.sizeCalculator": "Size Calculator",
+    "nav.oemPrivateLabel": "OEM & Private Label",
+    "nav.manufacturingQuality": "Manufacturing & Quality",
+    "nav.support": "Support"
   },
   "de": {
     "v2.problem": "Das Problem",
@@ -419,7 +422,10 @@
     "nav.compareHairSystems": "Vergleichen Sie Haarsysteme",
     "nav.systemSpecs": "Spezifikationen und Größen",
     "nav.customOrderBuilder": "Custom Order Builder",
-    "nav.sizeCalculator": "Größenrechner"
+    "nav.sizeCalculator": "Größenrechner",
+    "nav.oemPrivateLabel": "OEM & Private Label",
+    "nav.manufacturingQuality": "Herstellung & Qualität",
+    "nav.support": "Unterstützung"
   },
   "pt": {
     "nav.products": "Produtos",
@@ -630,7 +636,10 @@
     "nav.compareHairSystems": "Compare sistemas capilares",
     "nav.systemSpecs": "Especificações e tamanhos",
     "nav.customOrderBuilder": "Criador de pedidos personalizados",
-    "nav.sizeCalculator": "Calculadora de tamanho"
+    "nav.sizeCalculator": "Calculadora de tamanho",
+    "nav.oemPrivateLabel": "OEM & Private Label",
+    "nav.manufacturingQuality": "Fabricação e Qualidade",
+    "nav.support": "Apoiar"
   },
   "fr": {
     "v2.problem": "Le problème",
@@ -841,7 +850,10 @@
     "nav.compareHairSystems": "Comparez les systèmes capillaires",
     "nav.systemSpecs": "Spécifications et tailles",
     "nav.customOrderBuilder": "Générateur de commandes personnalisées",
-    "nav.sizeCalculator": "Calculateur de taille"
+    "nav.sizeCalculator": "Calculateur de taille",
+    "nav.oemPrivateLabel": "OEM & Private Label",
+    "nav.manufacturingQuality": "Fabrication & Qualité",
+    "nav.support": "Soutien"
   },
   "es": {
     "nav.products": "Productos",
@@ -1052,7 +1064,10 @@
     "nav.compareHairSystems": "Comparar sistemas capilares",
     "nav.systemSpecs": "Especificaciones y tamaños",
     "nav.customOrderBuilder": "Generador de pedidos personalizados",
-    "nav.sizeCalculator": "Calculadora de tallas"
+    "nav.sizeCalculator": "Calculadora de tallas",
+    "nav.oemPrivateLabel": "OEM & Private Label",
+    "nav.manufacturingQuality": "Fabricación y calidad",
+    "nav.support": "Apoyo"
   },
   "it": {
     "nav.products": "Prodotti",
@@ -1263,7 +1278,10 @@
     "nav.compareHairSystems": "Confronta i sistemi di capelli",
     "nav.systemSpecs": "Specifiche e dimensioni",
     "nav.customOrderBuilder": "Generatore di ordini personalizzati",
-    "nav.sizeCalculator": "Calcolatore delle dimensioni"
+    "nav.sizeCalculator": "Calcolatore delle dimensioni",
+    "nav.oemPrivateLabel": "OEM & Private Label",
+    "nav.manufacturingQuality": "Produzione e qualità",
+    "nav.support": "Supporto"
   },
   "ru": {
     "nav.products": "Товары",
@@ -1474,7 +1492,10 @@
     "nav.compareHairSystems": "Сравнить системы волос",
     "nav.systemSpecs": "Характеристики и размеры",
     "nav.customOrderBuilder": "Конструктор индивидуальных заказов",
-    "nav.sizeCalculator": "Калькулятор размеров"
+    "nav.sizeCalculator": "Калькулятор размеров",
+    "nav.oemPrivateLabel": "OEM & Private Label",
+    "nav.manufacturingQuality": "Производство и качество",
+    "nav.support": "Поддерживать"
   },
   "pl": {
     "nav.products": "Produkty",
@@ -1685,7 +1706,10 @@
     "nav.compareHairSystems": "Porównaj systemy do włosów",
     "nav.systemSpecs": "Dane techniczne i rozmiary",
     "nav.customOrderBuilder": "Kreator zamówień niestandardowych",
-    "nav.sizeCalculator": "Kalkulator rozmiaru"
+    "nav.sizeCalculator": "Kalkulator rozmiaru",
+    "nav.oemPrivateLabel": "OEM & Private Label",
+    "nav.manufacturingQuality": "Produkcja i jakość",
+    "nav.support": "Wsparcie"
   },
   "ar": {
     "nav.products": "المنتجات",
@@ -1896,7 +1920,10 @@
     "nav.compareHairSystems": "قارن أنظمة الشعر",
     "nav.systemSpecs": "المواصفات والأحجام",
     "nav.customOrderBuilder": "منشئ الطلب المخصص",
-    "nav.sizeCalculator": "حاسبة الحجم"
+    "nav.sizeCalculator": "حاسبة الحجم",
+    "nav.oemPrivateLabel": "OEM & Private Label",
+    "nav.manufacturingQuality": "التصنيع والجودة",
+    "nav.support": "يدعم"
   },
   "nl": {
     "nav.products": "Producten",
@@ -2107,7 +2134,10 @@
     "nav.compareHairSystems": "Vergelijk haarsystemen",
     "nav.systemSpecs": "Specificaties en maten",
     "nav.customOrderBuilder": "Aangepaste orderbouwer",
-    "nav.sizeCalculator": "Grootte rekenmachine"
+    "nav.sizeCalculator": "Grootte rekenmachine",
+    "nav.oemPrivateLabel": "OEM & Private Label",
+    "nav.manufacturingQuality": "Productie en kwaliteit",
+    "nav.support": "Steun"
   },
   "sv": {
     "nav.products": "Produkter",
@@ -2318,7 +2348,10 @@
     "nav.compareHairSystems": "Jämför hårsystem",
     "nav.systemSpecs": "Specifikationer & storlekar",
     "nav.customOrderBuilder": "Custom Order Builder",
-    "nav.sizeCalculator": "Storleksräknare"
+    "nav.sizeCalculator": "Storleksräknare",
+    "nav.oemPrivateLabel": "OEM & Private Label",
+    "nav.manufacturingQuality": "Tillverkning & Kvalitet",
+    "nav.support": "Stöd"
   },
   "no": {
     "nav.products": "Produkter",
@@ -2529,7 +2562,10 @@
     "nav.compareHairSystems": "Sammenlign hårsystemer",
     "nav.systemSpecs": "Spesifikasjoner og størrelser",
     "nav.customOrderBuilder": "Custom Order Builder",
-    "nav.sizeCalculator": "Størrelseskalkulator"
+    "nav.sizeCalculator": "Størrelseskalkulator",
+    "nav.oemPrivateLabel": "OEM & Private Label",
+    "nav.manufacturingQuality": "Produksjon og kvalitet",
+    "nav.support": "Støtte"
   },
   "el": {
     "nav.products": "Προϊόντα",
@@ -2740,7 +2776,10 @@
     "nav.compareHairSystems": "Συγκρίνετε συστήματα μαλλιών",
     "nav.systemSpecs": "Προδιαγραφές & Μεγέθη",
     "nav.customOrderBuilder": "Εργαλείο προσαρμογής παραγγελιών",
-    "nav.sizeCalculator": "Υπολογιστής μεγέθους"
+    "nav.sizeCalculator": "Υπολογιστής μεγέθους",
+    "nav.oemPrivateLabel": "OEM & Private Label",
+    "nav.manufacturingQuality": "Κατασκευή & Ποιότητα",
+    "nav.support": "Υποστήριξη"
   },
   "fi": {
     "nav.products": "Tuotteet",
@@ -2951,7 +2990,10 @@
     "nav.compareHairSystems": "Vertaa hiusjärjestelmiä",
     "nav.systemSpecs": "Tekniset tiedot ja koot",
     "nav.customOrderBuilder": "Mukautetun tilauksen rakentaja",
-    "nav.sizeCalculator": "Koko Laskin"
+    "nav.sizeCalculator": "Koko Laskin",
+    "nav.oemPrivateLabel": "OEM & Private Label",
+    "nav.manufacturingQuality": "Valmistus ja laatu",
+    "nav.support": "Tukea"
   },
   "da": {
     "nav.products": "Produkter",
@@ -3162,7 +3204,10 @@
     "nav.compareHairSystems": "Sammenlign hårsystemer",
     "nav.systemSpecs": "Specifikationer og størrelser",
     "nav.customOrderBuilder": "Custom Order Builder",
-    "nav.sizeCalculator": "Størrelsesberegner"
+    "nav.sizeCalculator": "Størrelsesberegner",
+    "nav.oemPrivateLabel": "OEM & Private Label",
+    "nav.manufacturingQuality": "Fremstilling & Kvalitet",
+    "nav.support": "Støtte"
   },
   "th": {
     "nav.signIn": "เข้าสู่ระบบ",
@@ -3373,7 +3418,10 @@
     "nav.compareHairSystems": "เปรียบเทียบระบบเส้นผม",
     "nav.systemSpecs": "ข้อมูลจำเพาะและขนาด",
     "nav.customOrderBuilder": "เครื่องมือสร้างคำสั่งซื้อแบบกำหนดเอง",
-    "nav.sizeCalculator": "เครื่องคิดเลขขนาด"
+    "nav.sizeCalculator": "เครื่องคิดเลขขนาด",
+    "nav.oemPrivateLabel": "OEM & Private Label",
+    "nav.manufacturingQuality": "การผลิตและคุณภาพ",
+    "nav.support": "สนับสนุน"
   },
   "tr": {
     "nav.signIn": "Giriş Yap",
@@ -3584,7 +3632,10 @@
     "nav.compareHairSystems": "Saç Sistemlerini Karşılaştırın",
     "nav.systemSpecs": "Özellikler ve Boyutlar",
     "nav.customOrderBuilder": "Özel Sipariş Oluşturucu",
-    "nav.sizeCalculator": "Boyut Hesaplayıcı"
+    "nav.sizeCalculator": "Boyut Hesaplayıcı",
+    "nav.oemPrivateLabel": "OEM & Private Label",
+    "nav.manufacturingQuality": "Üretim ve Kalite",
+    "nav.support": "Destek"
   },
   "id": {
     "nav.signIn": "Masuk",
@@ -3795,7 +3846,10 @@
     "nav.compareHairSystems": "Bandingkan Sistem Rambut",
     "nav.systemSpecs": "Spesifikasi & Ukuran",
     "nav.customOrderBuilder": "Pembuat Pesanan Kustom",
-    "nav.sizeCalculator": "Kalkulator Ukuran"
+    "nav.sizeCalculator": "Kalkulator Ukuran",
+    "nav.oemPrivateLabel": "OEM & Private Label",
+    "nav.manufacturingQuality": "Manufaktur & Kualitas",
+    "nav.support": "Mendukung"
   },
   "cs": {
     "nav.signIn": "Přihlásit se",
@@ -4006,7 +4060,10 @@
     "nav.compareHairSystems": "Porovnejte vlasové systémy",
     "nav.systemSpecs": "Specifikace a velikosti",
     "nav.customOrderBuilder": "Custom Order Builder",
-    "nav.sizeCalculator": "Kalkulačka velikosti"
+    "nav.sizeCalculator": "Kalkulačka velikosti",
+    "nav.oemPrivateLabel": "OEM & Private Label",
+    "nav.manufacturingQuality": "Výroba a kvalita",
+    "nav.support": "Podpora"
   },
   "hr": {
     "nav.signIn": "Prijava",
@@ -4217,7 +4274,10 @@
     "nav.compareHairSystems": "Usporedite sustave za kosu",
     "nav.systemSpecs": "Specifikacije i veličine",
     "nav.customOrderBuilder": "Izrada prilagođenih narudžbi",
-    "nav.sizeCalculator": "Kalkulator veličine"
+    "nav.sizeCalculator": "Kalkulator veličine",
+    "nav.oemPrivateLabel": "OEM & Private Label",
+    "nav.manufacturingQuality": "Proizvodnja i kvaliteta",
+    "nav.support": "podrška"
   },
   "hu": {
     "nav.signIn": "Bejelentkezés",
@@ -4428,7 +4488,10 @@
     "nav.compareHairSystems": "Hasonlítsa össze a hajrendszereket",
     "nav.systemSpecs": "Műszaki adatok és méretek",
     "nav.customOrderBuilder": "Egyedi rendeléskészítő",
-    "nav.sizeCalculator": "Méret kalkulátor"
+    "nav.sizeCalculator": "Méret kalkulátor",
+    "nav.oemPrivateLabel": "OEM & Private Label",
+    "nav.manufacturingQuality": "Gyártás és minőség",
+    "nav.support": "Támogatás"
   },
   "ro": {
     "nav.signIn": "Autentificare",
@@ -4639,7 +4702,10 @@
     "nav.compareHairSystems": "Comparați sistemele de păr",
     "nav.systemSpecs": "Specificații și dimensiuni",
     "nav.customOrderBuilder": "Creator de comenzi personalizate",
-    "nav.sizeCalculator": "Calculator de dimensiune"
+    "nav.sizeCalculator": "Calculator de dimensiune",
+    "nav.oemPrivateLabel": "OEM & Private Label",
+    "nav.manufacturingQuality": "Producție și calitate",
+    "nav.support": "Sprijin"
   },
   "sk": {
     "nav.signIn": "Prihlásiť sa",
@@ -4850,7 +4916,10 @@
     "nav.compareHairSystems": "Porovnajte vlasové systémy",
     "nav.systemSpecs": "Špecifikácie a veľkosti",
     "nav.customOrderBuilder": "Custom Order Builder",
-    "nav.sizeCalculator": "Kalkulačka veľkosti"
+    "nav.sizeCalculator": "Kalkulačka veľkosti",
+    "nav.oemPrivateLabel": "OEM & Private Label",
+    "nav.manufacturingQuality": "Výroba a kvalita",
+    "nav.support": "Podpora"
   },
   "bg": {
     "nav.signIn": "Вход",
@@ -5061,7 +5130,10 @@
     "nav.compareHairSystems": "Сравнете системи за коса",
     "nav.systemSpecs": "Спецификации и размери",
     "nav.customOrderBuilder": "Създател на персонализирани поръчки",
-    "nav.sizeCalculator": "Калкулатор за размери"
+    "nav.sizeCalculator": "Калкулатор за размери",
+    "nav.oemPrivateLabel": "OEM & Private Label",
+    "nav.manufacturingQuality": "Производство и качество",
+    "nav.support": "поддръжка"
   },
   "sl": {
     "nav.signIn": "Prijava",
@@ -5272,7 +5344,10 @@
     "nav.compareHairSystems": "Primerjajte lasne sisteme",
     "nav.systemSpecs": "Specifikacije in velikosti",
     "nav.customOrderBuilder": "Graditelj naročil po meri",
-    "nav.sizeCalculator": "Kalkulator velikosti"
+    "nav.sizeCalculator": "Kalkulator velikosti",
+    "nav.oemPrivateLabel": "OEM & Private Label",
+    "nav.manufacturingQuality": "Izdelava in kakovost",
+    "nav.support": "Podpora"
   },
   "sr": {
     "nav.signIn": "Prijava",
@@ -5483,7 +5558,10 @@
     "nav.compareHairSystems": "Упоредите системе за косу",
     "nav.systemSpecs": "Спецификације и величине",
     "nav.customOrderBuilder": "Цустом Ордер Буилдер",
-    "nav.sizeCalculator": "Калкулатор величине"
+    "nav.sizeCalculator": "Калкулатор величине",
+    "nav.oemPrivateLabel": "OEM & Private Label",
+    "nav.manufacturingQuality": "Производња и квалитет",
+    "nav.support": "Подршка"
   },
   "lt": {
     "nav.signIn": "Prisijungti",
@@ -5694,7 +5772,10 @@
     "nav.compareHairSystems": "Palyginkite plaukų sistemas",
     "nav.systemSpecs": "Specifikacijos ir dydžiai",
     "nav.customOrderBuilder": "Individualių užsakymų kūrėjas",
-    "nav.sizeCalculator": "Dydžių skaičiuoklė"
+    "nav.sizeCalculator": "Dydžių skaičiuoklė",
+    "nav.oemPrivateLabel": "OEM & Private Label",
+    "nav.manufacturingQuality": "Gamyba ir kokybė",
+    "nav.support": "Palaikymas"
   },
   "lv": {
     "nav.signIn": "Pieteikties",
@@ -5905,7 +5986,10 @@
     "nav.compareHairSystems": "Salīdziniet matu sistēmas",
     "nav.systemSpecs": "Specifikācijas un izmēri",
     "nav.customOrderBuilder": "Pielāgotu pasūtījumu veidotājs",
-    "nav.sizeCalculator": "Izmēru kalkulators"
+    "nav.sizeCalculator": "Izmēru kalkulators",
+    "nav.oemPrivateLabel": "OEM & Private Label",
+    "nav.manufacturingQuality": "Ražošana un kvalitāte",
+    "nav.support": "Atbalsts"
   },
   "et": {
     "nav.signIn": "Logi sisse",
@@ -6116,7 +6200,10 @@
     "nav.compareHairSystems": "Võrrelge juuksesüsteeme",
     "nav.systemSpecs": "Tehnilised andmed ja suurused",
     "nav.customOrderBuilder": "Kohandatud tellimuste koostaja",
-    "nav.sizeCalculator": "Suuruse kalkulaator"
+    "nav.sizeCalculator": "Suuruse kalkulaator",
+    "nav.oemPrivateLabel": "OEM & Private Label",
+    "nav.manufacturingQuality": "Tootmine ja kvaliteet",
+    "nav.support": "Toetus"
   },
   "he": {
     "nav.signIn": "התחברות",
@@ -6327,7 +6414,10 @@
     "nav.compareHairSystems": "השווה בין מערכות שיער",
     "nav.systemSpecs": "מפרט וגדלים",
     "nav.customOrderBuilder": "בונה הזמנות מותאמות אישית",
-    "nav.sizeCalculator": "מחשבון גודל"
+    "nav.sizeCalculator": "מחשבון גודל",
+    "nav.oemPrivateLabel": "OEM & Private Label",
+    "nav.manufacturingQuality": "ייצור ואיכות",
+    "nav.support": "תְמִיכָה"
   },
   "ms": {
     "nav.signIn": "Log Masuk",
@@ -6538,7 +6628,10 @@
     "nav.compareHairSystems": "Bandingkan Sistem Rambut",
     "nav.systemSpecs": "Spesifikasi & Saiz",
     "nav.customOrderBuilder": "Pembina Pesanan Tersuai",
-    "nav.sizeCalculator": "Kalkulator Saiz"
+    "nav.sizeCalculator": "Kalkulator Saiz",
+    "nav.oemPrivateLabel": "OEM & Private Label",
+    "nav.manufacturingQuality": "Pembuatan & Kualiti",
+    "nav.support": "Sokongan"
   },
   "tl": {
     "nav.signIn": "Mag-sign In",
@@ -6749,7 +6842,10 @@
     "nav.compareHairSystems": "Paghambingin ang Mga Sistema ng Buhok",
     "nav.systemSpecs": "Mga Detalye at Sukat",
     "nav.customOrderBuilder": "Tagabuo ng Custom na Order",
-    "nav.sizeCalculator": "Sukat ng Calculator"
+    "nav.sizeCalculator": "Sukat ng Calculator",
+    "nav.oemPrivateLabel": "OEM & Private Label",
+    "nav.manufacturingQuality": "Paggawa at Kalidad",
+    "nav.support": "Suporta"
   },
   "kk": {
     "nav.products": "Өнімдер",
@@ -6960,7 +7056,10 @@
     "nav.compareHairSystems": "Шаш жүйелерін салыстырыңыз",
     "nav.systemSpecs": "Ерекшеліктер мен өлшемдер",
     "nav.customOrderBuilder": "Арнайы тапсырыс құрастырушы",
-    "nav.sizeCalculator": "Өлшем калькуляторы"
+    "nav.sizeCalculator": "Өлшем калькуляторы",
+    "nav.oemPrivateLabel": "OEM & Private Label",
+    "nav.manufacturingQuality": "Өндіріс және сапа",
+    "nav.support": "Қолдау"
   },
   "uz": {
     "nav.products": "Mahsulotlar",
@@ -7171,7 +7270,10 @@
     "nav.compareHairSystems": "Soch tizimlarini solishtiring",
     "nav.systemSpecs": "Xususiyatlari va o'lchamlari",
     "nav.customOrderBuilder": "Maxsus buyurtma yaratuvchisi",
-    "nav.sizeCalculator": "O'lcham kalkulyatori"
+    "nav.sizeCalculator": "O'lcham kalkulyatori",
+    "nav.oemPrivateLabel": "OEM & Private Label",
+    "nav.manufacturingQuality": "Ishlab chiqarish va sifat",
+    "nav.support": "Qo'llab-quvvatlash"
   },
   "uk": {
     "nav.products": "Продукти",
@@ -7382,7 +7484,10 @@
     "nav.compareHairSystems": "Порівняти системи волосся",
     "nav.systemSpecs": "Характеристики та розміри",
     "nav.customOrderBuilder": "Конструктор індивідуальних замовлень",
-    "nav.sizeCalculator": "Калькулятор розміру"
+    "nav.sizeCalculator": "Калькулятор розміру",
+    "nav.oemPrivateLabel": "OEM & Private Label",
+    "nav.manufacturingQuality": "Виробництво та якість",
+    "nav.support": "Підтримка"
   },
   "az": {
     "nav.products": "Məhsullar",
@@ -7593,7 +7698,10 @@
     "nav.compareHairSystems": "Saç sistemlərini müqayisə edin",
     "nav.systemSpecs": "Xüsusiyyətlər və Ölçülər",
     "nav.customOrderBuilder": "Xüsusi Sifariş Qurucusu",
-    "nav.sizeCalculator": "Ölçü kalkulyatoru"
+    "nav.sizeCalculator": "Ölçü kalkulyatoru",
+    "nav.oemPrivateLabel": "OEM & Private Label",
+    "nav.manufacturingQuality": "İstehsal və Keyfiyyət",
+    "nav.support": "Dəstək"
   },
   "fa": {
     "nav.products": "محصولات",
@@ -7804,6 +7912,9 @@
     "nav.compareHairSystems": "مقایسه سیستم های مو",
     "nav.systemSpecs": "مشخصات و اندازه ها",
     "nav.customOrderBuilder": "سفارشی ساز",
-    "nav.sizeCalculator": "ماشین حساب اندازه"
+    "nav.sizeCalculator": "ماشین حساب اندازه",
+    "nav.oemPrivateLabel": "OEM & Private Label",
+    "nav.manufacturingQuality": "تولید و کیفیت",
+    "nav.support": "پشتیبانی کنید"
   }
 }

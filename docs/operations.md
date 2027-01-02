@@ -109,6 +109,9 @@ curl -s -o /dev/null -w "%{http_code}\n" https://hairurbane.com/products/compare
 curl -s -o /dev/null -w "%{http_code}\n" https://hairurbane.com/products/specs/
 curl -s -o /dev/null -w "%{http_code}\n" https://hairurbane.com/custom-order-builder/
 curl -s -o /dev/null -w "%{http_code}\n" https://hairurbane.com/hair-system-size-calculator/
+curl -s -o /dev/null -w "%{http_code}\n" https://hairurbane.com/oem-odm/
+curl -s -o /dev/null -w "%{http_code}\n" https://hairurbane.com/manufacturing-quality/
+curl -s -o /dev/null -w "%{http_code}\n" https://hairurbane.com/support/
 
 # 一键冒烟（页面/API/CDN）
 npm run smoke
