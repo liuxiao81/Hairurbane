@@ -13,7 +13,8 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const BUCKET = process.env.ASSETS_R2_BUCKET || 'hairurbane-assets';
 const NPX = process.platform === 'win32' ? 'npx.cmd' : 'npx';
-const CONCURRENCY = Number(process.env.R2_UPLOAD_CONCURRENCY || 8);
+const CONCURRENCY = Number(process.env.R2_UPLOAD_CONCURRENCY || 5);
+const ATTEMPTS = Number(process.env.R2_UPLOAD_ATTEMPTS || 4);
 
 const MIME = {
   '.webp': 'image/webp',
@@ -40,7 +41,7 @@ function walk(dir) {
 const files = [];
 for (const sub of ['images', 'files']) {
   for (const file of walk(path.join(ROOT, 'public', sub))) {
-    const rel = path.relative(path.join(ROOT, 'public'), file).split(path.sep).join('/');
+    const rel = path.relative(path.join(ROOT, 'public', file)).split(path.sep).join('/');
     files.push({ file, key: rel });
   }
 }
@@ -50,7 +51,11 @@ if (files.length === 0) {
   process.exit(0);
 }
 
-function putOne(entry) {
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function putOnce(entry) {
   return new Promise((resolve) => {
     const ext = path.extname(entry.file).toLowerCase();
     const args = [
@@ -78,6 +83,19 @@ function putOne(entry) {
     child.stderr.on('data', (d) => (output += d));
     child.on('close', (code) => resolve({ ok: code === 0, entry, output }));
   });
+}
+
+async function putOne(entry) {
+  let last;
+  for (let attempt = 1; attempt <= ATTEMPTS; attempt++) {
+    last = await putOnce(entry);
+    if (last.ok) return last;
+    if (attempt < ATTEMPTS) {
+      console.warn(`[upload-assets-r2] retry ${attempt}/${ATTEMPTS - 1} ${entry.key}: ${last.output.slice(-200).replace(/\s+/g, ' ')}`);
+      await sleep(1000 * attempt + Math.floor(Math.random() * 800));
+    }
+  }
+  return last;
 }
 
 let next = 0;
