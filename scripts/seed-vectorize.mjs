@@ -7,7 +7,10 @@
 //   npm run build && npm run ai:seed
 // Requires CLOUDFLARE_ACCOUNT_ID + CLOUDFLARE_API_TOKEN in the environment.
 // Optional: INDEX_NAME (default ai-index-v2), CORPUS_DIR (default ./dist), LOCALES (comma list).
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, unlinkSync, existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { spawnSync } from 'node:child_process';
+import os from 'node:os';
 import path from 'node:path';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
@@ -26,8 +29,37 @@ const UPSERT_BATCH = 100;
 const ATTEMPTS = 4;
 
 function fail(msg) {
+  if (/used up your daily free allocation|code"?\s*:\s*4006|4006/i.test(String(msg))) {
+    console.warn('[ai-seed] Workers AI daily free allocation exhausted — keeping the existing Vectorize index and continuing deploy.');
+    process.exit(0);
+  }
   console.error(`[ai-seed] ${msg}`);
   process.exit(1);
+}
+
+const NPX = process.platform === 'win32' ? 'npx.cmd' : 'npx';
+const DATA_BUCKET = process.env.DATA_R2_BUCKET || 'hairurbane-data';
+const SEED_MARKER_KEY = 'ai/seed-meta.json';
+const markerFile = path.join(os.tmpdir(), 'hairurbane-ai-seed-marker.json');
+
+function remoteMarkerHash() {
+  try {
+    if (existsSync(markerFile)) unlinkSync(markerFile);
+    const res = spawnSync(NPX, ['wrangler', 'r2', 'object', 'get', `${DATA_BUCKET}/${SEED_MARKER_KEY}`, '--remote', '--file', markerFile], { encoding: 'utf8' });
+    if (res.status !== 0 || !existsSync(markerFile)) return '';
+    const parsed = JSON.parse(readFileSync(markerFile, 'utf8'));
+    return typeof parsed.corpusHash === 'string' ? parsed.corpusHash : '';
+  } catch {
+    return '';
+  }
+}
+function writeRemoteMarker(corpusHash) {
+  try {
+    writeFileSync(markerFile, JSON.stringify({ corpusHash, updatedAt: new Date().toISOString() }));
+    spawnSync(NPX, ['wrangler', 'r2', 'object', 'put', `${DATA_BUCKET}/${SEED_MARKER_KEY}`, '--file', markerFile, '--remote', '--force', '--content-type', 'application/json'], { encoding: 'utf8' });
+  } catch {
+    /* marker is an optimization only */
+  }
 }
 
 function sleep(ms) {
@@ -84,6 +116,11 @@ async function main() {
   if (manifest.model !== EMBED_MODEL) {
     fail(`corpus model mismatch: ${manifest.model} vs seeder ${EMBED_MODEL}`);
   }
+  const corpusHash = createHash('sha256').update(readFileSync(path.join(CORPUS_DIR, 'ai-corpus.json'))).digest('hex').slice(0, 20);
+  if (!process.argv.includes('--force') && remoteMarkerHash() === corpusHash) {
+    console.log(`[ai-seed] corpus unchanged (${corpusHash}) — skipping Vectorize seed.`);
+    return;
+  }
   const locales = manifest.locales.filter((l) => ONLY.length === 0 || ONLY.includes(l.locale));
   if (locales.length === 0) fail('no matching locales in corpus manifest');
   console.log(`[ai-seed] index=${INDEX_NAME} model=${EMBED_MODEL} locales=${locales.map((l) => l.locale).join(',')}`);
@@ -114,6 +151,7 @@ async function main() {
       console.log(`[ai-seed] ${entry.locale}: ${Math.min(i + EMBED_BATCH, chunks.length)}/${chunks.length}`);
     }
   }
+  writeRemoteMarker(corpusHash);
   console.log(`[ai-seed] done — ${total} chunks upserted into ${INDEX_NAME}`);
 }
 
