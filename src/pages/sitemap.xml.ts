@@ -3,6 +3,8 @@ import { COLLECTIONS, PRODUCTS } from '~/data/hair/products';
 import { SITE } from '~/data/hair/site';
 import { languages } from '~/i18n/config';
 
+const NEWS_LANGS = ['en', 'fr', 'de', 'es', 'pt', 'ar', 'it', 'ru', 'pl', 'nl', 'sv', 'no', 'el', 'fi', 'da'];
+
 const basePaths = [
   '/',
   '/products/',
@@ -46,6 +48,10 @@ export const GET: APIRoute = () => {
       paths.push(localize(path, lang));
     }
   }
+  for (const lang of NEWS_LANGS) {
+    paths.push(lang === 'en' ? '/news/' : `/${lang}/news/`);
+  }
+
   const urls = paths
     .map(
       (p) =>

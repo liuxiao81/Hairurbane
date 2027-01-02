@@ -3,4 +3,7 @@
   <sitemap>
     <loc>https://hairurbane.com/sitemap.xml</loc>
   </sitemap>
+  <sitemap>
+    <loc>https://hairurbane.com/sitemap-news.xml</loc>
+  </sitemap>
 </sitemapindex>
