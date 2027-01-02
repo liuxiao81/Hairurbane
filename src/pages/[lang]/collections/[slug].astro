@@ -11,6 +11,6 @@ export async function getStaticPaths() {
     }))
   );
 }
-const props = Astro.props;
+const props = Astro.props as any;
 ---
 <Page {...props} />

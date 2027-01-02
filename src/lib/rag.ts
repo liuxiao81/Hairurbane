@@ -103,7 +103,7 @@ export async function rag(
   const results = await searchSimilar(question, env, options?.topK || 5, options?.filter);
   const context = assembleContext(results);
   const systemPrompt =
-    'You are a helpful sales assistant for HAIR URBANE, a manufacturer of men's human hair systems';
+    "You are a helpful sales assistant for HAIR URBANE, a manufacturer of men's human hair systems";
   const userPrompt = `Context:\n${context || '(no relevant context found)'}\n\nQuestion:\n${question}`;
   const answer = await generateAnswer(systemPrompt, userPrompt, env);
   return { answer, sources: results };

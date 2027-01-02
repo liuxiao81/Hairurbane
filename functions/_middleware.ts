@@ -111,7 +111,6 @@ const ACCEPT_LANG_MAP: Record<string, string> = {
   in: 'id',
 };
 
-const ASSETS_BASE = '';
 const I18N_EXCLUDED = [
   '/api',
   '/keystatic',
@@ -123,7 +122,6 @@ const I18N_EXCLUDED = [
   '/favicon',
   '/llms',
 ];
-const ASSET_PREFIXES = ['/images', '/files'];
 
 function hasExtension(url: string): boolean {
   return /\.[a-z0-9]+(\?.*)?$/i.test(url);
@@ -132,10 +130,6 @@ function hasExtension(url: string): boolean {
 function shouldSkipI18n(url: string): boolean {
   if (hasExtension(url)) return true;
   return I18N_EXCLUDED.some((p) => url === p || url.startsWith(p + '/'));
-}
-
-function shouldRedirectToR2(url: string): boolean {
-  return ASSET_PREFIXES.some((p) => url === p || url.startsWith(p + '/'));
 }
 
 function detectLocale(request: Request): string {

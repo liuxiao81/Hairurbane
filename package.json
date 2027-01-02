@@ -27,7 +27,8 @@
     "deploy:worker-automation": "npx wrangler deploy -c workers/automation-worker/wrangler.toml",
     "upload:assets": "node scripts/upload-assets-r2.mjs",
     "ai:seed": "node scripts/seed-vectorize.mjs",
-    "i18n:hair-content": "node scripts/translate-hair-content.mjs"
+    "i18n:hair-content": "node scripts/translate-hair-content.mjs",
+    "geo:audit": "npx tsx scripts/run-geo-audit.ts"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^7.3.1",
