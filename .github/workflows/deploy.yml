@@ -287,6 +287,13 @@ jobs:
             echo "::notice::automation secrets not set — manual automation endpoints return 503"
           fi
 
+      - name: Seed Vectorize index with AI corpus
+        if: steps.guard.outputs.enabled == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: node scripts/seed-vectorize.mjs
+
       - name: Deploy Workers (contact, commerce, ai, admin, news, automation)
         if: steps.guard.outputs.enabled == 'true'
         env:
