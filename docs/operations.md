@@ -49,7 +49,8 @@
 5. 提交词典与页面改动，推送部署。
 
 ### News 多语言 chrome
-- `workers/shared/news-render.ts` 的 `NEWS_UI` 含 19 种语言标题/副标题；News 文章正文为英文 canonical，15 语言页面 chrome 本地化；其余语言回退英文。
+- `workers/shared/news-render.ts` 的 `LANGS`、`NEWS_UI`、`NEWS_CHROME` 覆盖全部 37 种语言（标题/副标题、Contact、Next、No posts yet、Related、`{n} min read`、页脚标语、Visit hairurbane.com、RSS 描述、404 文案等）；`workers/news-worker/wrangler.toml` 为全部 36 个非英语前缀配置 `/xx/news*` 与 `/xx/rss.xml` 路由；`NEWS_LOCALES` 与 sitemap/news 链接自动跟随路由表。
+- News 文章本身仍为英文 canonical（D1 单字段存储），各语言页面 chrome 与日期格式本地化；正文翻译不在自动范围内。
 
 ## 4. News 发布
 

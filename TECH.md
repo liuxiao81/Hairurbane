@@ -130,7 +130,7 @@ public/
 
 - 语言列表：en, de, pt, fr, es, it, ru, pl, ar, nl, sv, no, el, fi, da, th, tr, id, cs, hr, hu, ro, sk, bg, sl, sr, lt, lv, et, he, ms, tl, kk, uz, uk, az, fa。
 - **UI 词典**：`src/data/site/i18n-config.json`，37 语言、仅保留源码引用的 80 个键（泳池时代遗留键已清理）；新增/修改 EN 键后运行 `node scripts/translate-i18n-keys.mjs` 批量补齐，脚本通过 `.cache/i18n-source-hashes.json` 识别英文源文变更并强制重译全部语言；`HAIR URBANE` 占位符保护；缺失键在 `_gen-uiall.cjs` 合并时回退 EN。
-- **路由**：`src/i18n/config.ts`、`routing.ts`、`root-only.ts`；`LOCALIZED_ROUTES` 定义可语言前缀的路径（products/collections/guides/hair-colors/custom-order/custom-order-builder/hair-system-size-calculator/salon-wholesale/oem-odm/manufacturing-quality/support/shipping-returns/about/contact/faq/privacy/terms/disclaimer/search/find-your-hair-system/ai-answer-center/cart）。`/news/` 由 News Worker 处理 15 种语言前缀（其余回退 EN）。AI Answer Center 已生成 37 语言页面并进入 sitemap。
+- **路由**：`src/i18n/config.ts`、`routing.ts`、`root-only.ts`；`LOCALIZED_ROUTES` 定义可语言前缀的路径（products/collections/guides/hair-colors/custom-order/custom-order-builder/hair-system-size-calculator/salon-wholesale/oem-odm/manufacturing-quality/support/shipping-returns/about/contact/faq/privacy/terms/disclaimer/search/find-your-hair-system/ai-answer-center/cart）。`/news/` 由 News Worker 处理全部 37 种语言前缀（`wrangler.toml` 显式路由 + `NEWS_LOCALES` 派生）。AI Answer Center 已生成 37 语言页面并进入 sitemap。
 - **本地化页面**：`src/pages/[lang]/` 下的包装页 import 英文页面组件，渲染时 `Astro.url` 驱动当前 locale 的 Header/Footer/语言切换器与 canonical/hreflang。
 - **长文内容词典**：`src/i18n/hair-content/<lang>.json`（36 个非英语，每份约 1,800 条），构建后处理应用到本地化页面文本/标题/meta/`alt`/`placeholder`/`aria-label`/`title` 及 JSON-LD 的 `name`/`description`/`headline`/`text` 字段。品牌名 `HAIR URBANE` 与 `{占位符}`（`{n}`/`{ref}`/`{l}`/`{w}`/`{unit}`）通过编号占位符保护并强制译文保留；`nav.footNote` 的 `{year}` 占位符跨语言统一修复。审计后仅剩型号/材料术语（Hybrid/Mono/Hollywood）、`Australia`、公司地址等专有名词保留英文。
 - **动态脚本文案**：find-your-hair-system、hair-system-size-calculator、custom-order-builder、contact、hair-colors、search、products/compare、cart（Quote List）、AI Answer Center（AnswerCenter 组件，按 URL 语言传 `lang`/`data-lang`，问答点击使用可见本地化问题文本）、HairLayout 加入报价单提示（`Added ✓`）与 Header 搜索脚本用 `ht('…')` 取当前语言翻译、用 `LP('/path/')` 为动态链接补语言前缀；`apply-hair-translations.mjs` 在 `<head>` 注入 `window.__hairT`（仅当前页面用到的词条 + JSON 数据块中的产品名/标签/推荐理由）；未匹配时回退英文。构建后 `scripts/localize-internal-links.mjs` 统一为正文/表单的根相对 `href`/`action` 补语言前缀（含本地化 Quote List 与 NEWS_LOCALES 的 `/news/`），跳过语言切换、资源/API 与根 only 路由；JSON-LD 仅翻译白名单字段并保持合法 JSON。
@@ -243,7 +243,7 @@ public/
 - 在线零售结账（Stripe）未启用；产品价格与定制/批发需通过 Contact Worker / 邮件 / WhatsApp 报价。
 - Keystatic 产品编辑页仍读取 `src/content/products/` MDX（历史架构保留），Hairurbane 产品目录以 `src/data/hair/products.ts` 为准。
 - `www.hairurbane.com` 目前直接返回同源内容（canonical 指向 apex）；如需 www→apex 301 可在 Cloudflare Redirect Rules 配置。
-- News 正文为英文 canonical，15 种语言提供本地化页面 chrome（NEWS_UI）；其他语言回退英文。
+- News 文章正文为英文 canonical（D1 存储单语言），全部 37 种语言页面提供完整本地化 chrome（`NEWS_UI` 标题/副标题 + `NEWS_CHROME` 导航/页脚/分页/相关/阅读时长/RSS/404 文案）；路由 `workers/news-worker/wrangler.toml` 覆盖 36 个非英语前缀的 `/xx/news*` 与 `/xx/rss.xml`。
 
 ## 17. 最近验证结果（2027-01-02）
 

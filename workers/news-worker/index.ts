@@ -4,6 +4,7 @@ import { newPost as news, type News } from '../shared/schema';
 import {
   LANGS,
   NEWS_UI,
+  NEWS_CHROME,
   escapeHtml,
   escapeAttr,
   renderMarkdown,
@@ -110,6 +111,8 @@ footer{border-top:1px solid #e2d6c7;padding:26px 0 40px;color:#8a7c6e;font-size:
 
 function pageShell(lang: string, body: string, title: string, canonical: string, description: string, extraHead = '') {
   const dir = lang === 'ar' ? ' dir="rtl"' : '';
+  const chrome = NEWS_CHROME[lang] || NEWS_CHROME.en;
+  const ui = NEWS_UI[lang] || NEWS_UI.en;
   return `<!DOCTYPE html>
 <html lang="${lang}"${dir}>
 <head>
@@ -129,16 +132,16 @@ ${extraHead}
 <body>
 <div class="wrap">
 <header class="top">
-  <a class="logo" href="${langRoot(lang)}">HAIR URBANE <span class="dot">News</span></a>
+  <a class="logo" href="${langRoot(lang)}">HAIR URBANE <span class="dot">${escapeHtml(ui.title)}</span></a>
   <nav>
-    <a href="${langPrefix(lang)}/news/">${escapeHtml(NEWS_UI[lang]?.title || 'News')}</a>
-    <a href="${langRoot(lang)}contact/">Contact</a>
+    <a href="${langPrefix(lang)}/news/">${escapeHtml(ui.title)}</a>
+    <a href="${langRoot(lang)}contact/">${escapeHtml(chrome.contact)}</a>
     <a href="${langPrefix(lang)}/rss.xml">RSS</a>
   </nav>
 </header>
 ${body}
 <footer>
-  <p>© ${new Date().getFullYear()} HAIR URBANE — Men's Human Hair Systems & Hairpieces. <a href="${langRoot(lang)}">${escapeHtml('Visit hairurbane.com')}</a></p>
+  <p>© ${new Date().getFullYear()} HAIR URBANE — ${escapeHtml(chrome.footerTagline)}. <a href="${langRoot(lang)}">${escapeHtml(chrome.visitSite)}</a></p>
 </footer>
 </div>
 </body>
@@ -230,6 +233,7 @@ async function relatedPosts(db: DB, post: News, limit = 4): Promise<News[]> {
 
 function listPage(lang: string, posts: News[], total: number, page: number, canonical: string, subtitle: string) {
   const ui = NEWS_UI[lang] || NEWS_UI.en;
+  const chrome = NEWS_CHROME[lang] || NEWS_CHROME.en;
   const totalPages = Math.max(1, Math.ceil(total / POSTS_PER_PAGE));
   const items = posts
     .map(
@@ -248,14 +252,14 @@ function listPage(lang: string, posts: News[], total: number, page: number, cano
       : '<span></span>';
   const next =
     page < totalPages
-      ? `<a href="${langPrefix(lang)}/news/page/${page + 1}/">${escapeHtml('Next →')}</a>`
+      ? `<a href="${langPrefix(lang)}/news/page/${page + 1}/">${escapeHtml(chrome.next)}</a>`
       : '<span></span>';
 
   const body = `<section class="hero">
   <h1>${escapeHtml(ui.title)}</h1>
   <p>${escapeHtml(subtitle || ui.subtitle)}</p>
 </section>
-<ul class="list">${items || '<li class="card"><h3>No posts yet</h3></li>'}</ul>
+<ul class="list">${items || `<li class="card"><h3>${escapeHtml(chrome.noPosts)}</h3></li>`}</ul>
 <div class="pagination">${prev}${next}</div>`;
 
   return pageShell(lang, body, `${ui.title} | HAIR URBANE`, canonical, ui.subtitle || 'News from HAIR URBANE');
@@ -263,12 +267,13 @@ function listPage(lang: string, posts: News[], total: number, page: number, cano
 
 function postPage(lang: string, post: News, related: News[], canonical: string) {
   const { html } = renderMarkdown(post.body);
+  const chrome = NEWS_CHROME[lang] || NEWS_CHROME.en;
   const img = post.image ? `<img src="${escapeAttr(post.image)}" alt="${escapeAttr(post.title)}"/>` : '';
   const tags = parseTags(post.tags)
     .map((t) => `<a class="chip" href="${langPrefix(lang)}/news/tag/${toSlug(t)}/">${escapeHtml(t)}</a>`)
     .join('');
   const relatedHtml = related.length
-    ? `<div class="hero" style="padding:28px 0 0"><h2 style="font-size:22px;color:#171310">${escapeHtml('Related')}</h2><ul class="list">${related
+    ? `<div class="hero" style="padding:28px 0 0"><h2 style="font-size:22px;color:#171310">${escapeHtml(chrome.related)}</h2><ul class="list">${related
         .map(
           (r) =>
             `<a class="card" href="${postHref(lang, r.slug)}"><h3>${escapeHtml(r.title)}</h3><div class="meta">${fmtDate(r.publishDate, lang)}</div></a>`
@@ -293,7 +298,7 @@ function postPage(lang: string, post: News, related: News[], canonical: string) 
 
   const body = `<article class="article" style="padding:36px 0 10px">
   <h1>${escapeHtml(post.title)}</h1>
-  <div class="post-meta">${fmtDate(post.publishDate, lang)}${post.author ? ' · ' + escapeHtml(post.author) : ''} · ${readingTime(post.body)} min read</div>
+  <div class="post-meta">${fmtDate(post.publishDate, lang)}${post.author ? ' · ' + escapeHtml(post.author) : ''} · ${escapeHtml(chrome.minRead.replace('{n}', String(readingTime(post.body))))}</div>
   ${img}
   <div class="body">${html}</div>
   ${tags ? `<div class="chips">${tags}</div>` : ''}
@@ -328,7 +333,7 @@ function rssXml(lang: string, posts: News[]): string {
 <channel>
   <title>${escapeHtml(NEWS_UI[lang]?.title || 'News')} | HAIR URBANE</title>
   <link>${site}</link>
-  <description>Latest news from HAIR URBANE</description>
+  <description>${escapeHtml((NEWS_CHROME[lang] || NEWS_CHROME.en).rssDesc)}</description>
   <atom:link href="${publicUrl(langPrefix(lang) + '/rss.xml')}" rel="self" type="application/rss+xml"/>
 ${items}
 </channel>
@@ -412,7 +417,7 @@ export default {
       // ---- llms/news/[slug] ----
       if (tokens[0] === 'llms' && tokens[1] === 'news' && tokens[2]) {
         const post = await getPost(db, tokens[2]);
-        if (!post) return new Response('Not found', { status: 404 });
+        if (!post) return new Response((NEWS_CHROME[lang] || NEWS_CHROME.en).notFound, { status: 404 });
         return new Response(llmsPost(post), { headers: { 'Content-Type': 'text/markdown; charset=utf-8' } });
       }
 
@@ -455,17 +460,19 @@ export default {
           const all = await db.select({ category: news.category }).from(news).where(eq(news.draft, false));
           const cats = [...new Set(all.map((r) => r.category).filter(Boolean))] as string[];
           const cat = cats.find((c) => toSlug(c) === catSlug);
-          if (!cat)
+          if (!cat) {
+            const chrome = NEWS_CHROME[lang] || NEWS_CHROME.en;
             return htmlResponse(
               pageShell(
                 lang,
-                '<h1 style="padding:60px 0">404 — Category not found</h1>',
-                'Not found',
+                `<h1 style="padding:60px 0">${escapeHtml(chrome.categoryNotFound)}</h1>`,
+                chrome.notFound,
                 publicUrl(url.pathname),
-                'Not found'
+                chrome.notFound
               ),
               404
             );
+          }
           const [posts, total] = await Promise.all([
             publishedPosts(db, { category: cat, page: pageNum }),
             countPublished(db, { category: cat }),
@@ -504,24 +511,26 @@ export default {
         // single post
         const slug = rest[0];
         const post = await getPost(db, slug);
-        if (!post)
+        if (!post) {
+          const chrome = NEWS_CHROME[lang] || NEWS_CHROME.en;
           return htmlResponse(
             pageShell(
               lang,
-              '<h1 style="padding:60px 0">404 — Post not found</h1>',
-              'Not found',
+              `<h1 style="padding:60px 0">${escapeHtml(chrome.postNotFound)}</h1>`,
+              chrome.notFound,
               publicUrl(url.pathname),
-              'Not found'
+              chrome.notFound
             ),
             404
           );
+        }
         const related = await relatedPosts(db, post);
         return htmlResponse(postPage(lang, post, related, publicUrl(postHref(lang, slug))), 200, {
           'Cache-Control': 'public, max-age=300',
         });
       }
 
-      return new Response('Not found', { status: 404 });
+      return new Response((NEWS_CHROME[lang] || NEWS_CHROME.en).notFound, { status: 404 });
     } catch (e) {
       console.error('news-worker error:', e);
       return new Response(String(e instanceof Error ? e.message : e), { status: 500 });

@@ -2,8 +2,7 @@ import type { APIRoute } from 'astro';
 import { COLLECTIONS, PRODUCTS } from '~/data/hair/products';
 import { SITE } from '~/data/hair/site';
 import { languages } from '~/i18n/config';
-
-const NEWS_LANGS = ['en', 'fr', 'de', 'es', 'pt', 'ar', 'it', 'ru', 'pl', 'nl', 'sv', 'no', 'el', 'fi', 'da'];
+import { NEWS_LOCALES } from '~/i18n/news-locales';
 
 const basePaths = [
   '/',
@@ -54,7 +53,7 @@ export const GET: APIRoute = () => {
       paths.push(localize(path, lang));
     }
   }
-  for (const lang of NEWS_LANGS) {
+  for (const lang of NEWS_LOCALES) {
     paths.push(lang === 'en' ? '/news/' : `/${lang}/news/`);
   }
 
