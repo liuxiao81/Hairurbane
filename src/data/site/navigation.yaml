@@ -41,6 +41,8 @@ header:
       links:
         - text: About HAIR URBANE
           href: /about/
+        - text: News
+          href: /news/
         - text: Contact
           href: /contact/
         - text: Shipping & Returns
