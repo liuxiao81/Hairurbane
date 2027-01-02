@@ -117,7 +117,7 @@ public/
 
 其他关键脚本：
 
-- `scripts/translate-hair-content.mjs` (`npm run i18n:hair-content`) — 英文正文/元数据 → 36 语言词典（Google 批量分隔符翻译，可续跑，已有词典自动缓存跳过）。
+- `scripts/translate-hair-content.mjs` (`npm run i18n:hair-content`) — 英文正文/元数据 → 36 语言词典（Google 批量分隔符翻译，可续跑；校验缓存，自动重译译文与源文相同或丢失品牌名的条目；品牌名占位符保护；clients5 优先、translate.googleapis 回退）。
 - `scripts/upload-assets-r2.mjs` — 并发 5、重试 4 次上传 `public/images|files` 到 R2 `hairurbane-assets`，immutable cache-control。
 - `scripts/seed-vectorize.mjs` (`npm run ai:seed`, `--force`) — 读取 `dist/ai-corpus.json`，批嵌入并 upsert 到 Vectorize `ai-index-v2`；使用 R2 `hairurbane-data/ai/seed-meta.json` 记录语料哈希，未变化自动跳过；Workers AI 配额耗尽时警告并 exit 0。
 - `scripts/deploy-workers.mjs` — 6 个 Worker 并行 `wrangler deploy -c workers/<name>/wrangler.toml`。
@@ -131,7 +131,7 @@ public/
 - **UI 词典**：`src/data/site/i18n-config.json`，全部 37 语言；新增/修改 EN 键后运行 `node scripts/translate-i18n-keys.mjs` 批量补齐，缺失键在 `_gen-uiall.cjs` 合并时回退 EN。
 - **路由**：`src/i18n/config.ts`、`routing.ts`、`root-only.ts`；`LOCALIZED_ROUTES` 定义可语言前缀的路径（products/collections/guides/hair-colors/custom-order/salon-wholesale/shipping-returns/about/contact/faq/privacy/terms/disclaimer/search/find-your-hair-system）。`/news/` 由 News Worker 处理 15 种语言前缀（其余回退 EN）。
 - **本地化页面**：`src/pages/[lang]/` 下的包装页 import 英文页面组件，渲染时 `Astro.url` 驱动当前 locale 的 Header/Footer/语言切换器与 canonical/hreflang。
-- **长文内容词典**：`src/i18n/hair-content/<lang>.json`（36 个非英语，每份 1,150 条），构建后处理应用到本地化页面文本/标题/meta/alt。品牌名 `HAIR URBANE` 若翻译结果丢失品牌名则保留英文；`nav.footNote` 的 `{year}` 占位符跨语言统一修复。
+- **长文内容词典**：`src/i18n/hair-content/<lang>.json`（36 个非英语，每份约 1,360 条），构建后处理应用到本地化页面文本/标题/meta/alt。品牌名 `HAIR URBANE` 通过占位符保护并强制译文保留品牌名；`nav.footNote` 的 `{year}` 占位符跨语言统一修复。审计后仅剩型号/材料术语（Hybrid/Mono/Hollywood）、`Australia`、公司地址等专有名词保留英文。
 - **hreflang**：`Layout.astro` 为可本地化路由输出 37 语言 + x-default 链接；根 only 路由（admin/api/cart 等）不输出语言/alternate 链接。
 - **语言切换**：`Header.astro` 读取 `languages.yaml`，`localizeUsePath()` 生成目标 locale URL；404 页特判跳语言首页。
 
@@ -236,7 +236,7 @@ public/
 
 ## 16. 已知限制与边界
 
-- 长文翻译为机器翻译（Google 批量分隔符），所有 37 语言可用；新增/改写英文正文后需要重跑 `npm run i18n:hair-content` 并提交更新后的 `src/i18n/hair-content/<lang>.json`。品牌名由后处理保护，若新增含品牌名的长句建议检查翻译结果。
+- 长文翻译为机器翻译（Google 批量分隔符），所有 37 语言可用；新增/改写英文正文后需要重跑 `npm run i18n:hair-content` 并提交更新后的 `src/i18n/hair-content/<lang>.json`。品牌名由占位符与后处理双重保护；型号/材料术语、尺寸、邮箱、公司名与地址为合理保留项，若新增含品牌名的长句建议抽查翻译结果。
 - Workers AI 免费额度每日 10k neurons；额度耗尽时 `/api/ask`、`/api/chat`、`/api/search` 返回关键词/FAQ 兜底模式（`mode: keyword/faq`），部署继续但不会阻塞 Pages/Workers。
 - 在线零售结账（Stripe）未启用；产品价格与定制/批发需通过 Contact Worker / 邮件 / WhatsApp 报价。
 - Keystatic 产品编辑页仍读取 `src/content/products/` MDX（历史架构保留），Hairurbane 产品目录以 `src/data/hair/products.ts` 为准。
