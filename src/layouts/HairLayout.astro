@@ -43,6 +43,7 @@ const metadata = {
 <script is:inline>
   (() => {
     const KEY = 'hairurbane_quote_v1';
+    const ht = (s) => (window.__hairT ? window.__hairT(s) : s);
     function read() {
       try {
         const raw = JSON.parse(localStorage.getItem(KEY) || '[]');
@@ -71,7 +72,7 @@ const metadata = {
       else items.push({ slug, quantity: 1 });
       write(items);
       const original = target.textContent;
-      target.textContent = 'Added ✓';
+      target.textContent = ht('Added ✓');
       setTimeout(() => { target.textContent = original; }, 1500);
     });
     window.addEventListener('storage', (e) => { if (e.key === KEY) updateBadge(); });

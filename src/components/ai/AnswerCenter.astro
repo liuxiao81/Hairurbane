@@ -65,7 +65,7 @@ const {
           <>
             <div class="ac-category-card">
               <div class="ac-category-header">
-                <span class="ac-category-icon">🏊</span>
+                <span class="ac-category-icon">💇</span>
                 <h3 class="ac-category-label">Products</h3>
               </div>
               <ul class="ac-question-list">
@@ -268,6 +268,7 @@ const {
     const answerActions = document.getElementById('ac-answer-actions');
     const askAnother = document.getElementById('ac-ask-another');
     const categories = document.getElementById('ac-categories');
+    const ht = (s) => (window.__hairT ? window.__hairT(s) : s);
 
     function addAnswer(text) {
       const existing = document.querySelector('.ac-answer-text');
@@ -283,7 +284,7 @@ const {
       if (existing) existing.remove();
       const div = document.createElement('div');
       div.className = 'ac-answer-text ac-error';
-      div.textContent = msg || 'Sorry, I could not process that request. Please try again.';
+      div.textContent = msg || ht('Sorry, I could not process that request. Please try again.');
       answerContent.appendChild(div);
     }
 
@@ -330,12 +331,12 @@ const {
               });
             }
           } else {
-            showError(data.error || 'No response received.');
+            showError(data.error ? ht(data.error) : ht('No response received.'));
           }
         })
         .catch(function () {
           answerLoading.classList.add('hidden');
-          showError('Network error. Please check your connection and try again.');
+          showError(ht('Network error. Please check your connection and try again.'));
         })
         .finally(function () {
           submitBtn.disabled = false;
@@ -353,7 +354,7 @@ const {
     document.addEventListener('click', function (e) {
       const btn = e.target.closest('.ac-question-btn');
       if (btn) {
-        const q = btn.getAttribute('data-question');
+        const q = (btn.textContent || '').trim() || btn.getAttribute('data-question') || '';
         if (q) ask(q);
       }
     });

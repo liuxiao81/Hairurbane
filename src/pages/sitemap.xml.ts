@@ -51,8 +51,6 @@ export const GET: APIRoute = () => {
   const paths: string[] = [];
   for (const path of base) {
     for (const lang of langs) {
-      // ai-answer-center and search are root-only for some locale trees; keep root EN + localized wrappers that exist
-      if (path === '/ai-answer-center/' && lang !== 'en') continue;
       paths.push(localize(path, lang));
     }
   }

@@ -36,6 +36,7 @@ const LOCALIZED_ROUTES = new Set([
   '/contact',
   '/guides',
   '/find-your-hair-system',
+  '/ai-answer-center',
   '/search',
 ]);
 

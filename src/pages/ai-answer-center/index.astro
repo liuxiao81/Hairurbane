@@ -3,6 +3,9 @@ import Layout from '~/layouts/HairLayout.astro';
 import JsonLd from '~/components/common/JsonLd.astro';
 import AnswerCenter from '~/components/ai/AnswerCenter.astro';
 import { FAQ_GROUPS } from '~/data/hair/faq';
+import { getLangFromUrl } from '~/i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
 
 const metadata = {
   title: 'AI Answer Center | HAIR URBANE',
@@ -31,7 +34,7 @@ const categories = FAQ_GROUPS.slice(0, 4).map((group, i) => ({
 
   <div class="max-w-6xl mx-auto px-4 py-10">
     <AnswerCenter
-      lang="en"
+      lang={lang}
       heroTitle="AI Answer Center"
       heroSubtitle="Ask anything about HAIR URBANE men's hair systems — base materials, choosing, measuring, wearing, care and orders."
       placeholder="Ask a question about hair systems..."

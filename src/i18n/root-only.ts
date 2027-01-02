@@ -14,6 +14,7 @@ const LOCALIZED_ROUTE_STEMS = new Set([
   '/shipping-returns',
   '/privacy',
   '/find-your-hair-system',
+  '/ai-answer-center',
   '/search',
   '/terms',
   '/cart',
