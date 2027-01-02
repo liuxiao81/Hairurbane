@@ -85,36 +85,35 @@ export const DEFAULT_PAGE_TARGETS: PageTarget[] = [
   { path: '/', lang: 'en', role: 'home' },
   { path: '/about/', lang: 'en', role: 'about' },
   { path: '/contact/', lang: 'en', role: 'contact' },
-  { path: '/products/', lang: 'en', role: 'product-catalog', expectedSchema: ['ItemList'] },
+  { path: '/products/', lang: 'en', role: 'product-catalog' },
   {
-    path: '/products/round-blue-drop-stitch-pool/',
+    path: '/products/australia/',
     lang: 'en',
-    role: 'retail-product',
-    expectedSchema: ['Product', 'ProductGroup'],
+    role: 'product',
+    expectedSchema: ['Product'],
   },
   {
-    path: '/products/rectangular-drop-stitch-pool/',
+    path: '/products/french-lace/',
     lang: 'en',
-    role: 'wholesale-product',
-    expectedSchema: ['Product', 'ProductGroup'],
+    role: 'product',
+    expectedSchema: ['Product'],
   },
-  { path: '/products/compare/', lang: 'en', role: 'product-comparison' },
-  { path: '/guides/how-to-choose-inflatable-pool/', lang: 'en', role: 'procurement-guide' },
+  { path: '/hair-colors/', lang: 'en', role: 'color-chart' },
+  { path: '/guides/hair-system-care/', lang: 'en', role: 'guide' },
   { path: '/de/', lang: 'de', role: 'localized-home' },
   { path: '/de/about/', lang: 'de', role: 'localized-about' },
   {
-    path: '/de/products/round-blue-drop-stitch-pool/',
+    path: '/de/products/australia/',
     lang: 'de',
-    role: 'localized-retail-product',
-    expectedSchema: ['Product', 'ProductGroup'],
+    role: 'localized-product',
+    expectedSchema: ['Product'],
   },
   { path: '/es/', lang: 'es', role: 'localized-home' },
   { path: '/es/about/', lang: 'es', role: 'localized-about' },
   {
-    path: '/es/products/rectangular-drop-stitch-pool/',
+    path: '/es/collections/hybrid-hair-systems/',
     lang: 'es',
-    role: 'localized-wholesale-product',
-    expectedSchema: ['Product', 'ProductGroup'],
+    role: 'localized-collection',
   },
   { path: '/fr/', lang: 'fr', role: 'localized-home' },
   { path: '/fr/about/', lang: 'fr', role: 'localized-about' },
@@ -131,7 +130,7 @@ export const DEFAULT_ENDPOINTS: EndpointTarget[] = [
   { path: '/llms-index', kind: 'llms-index', role: 'llms-markdown-index' },
   { path: '/.well-known/entity.json', kind: 'entity', role: 'entity-graph' },
   {
-    path: '/llms/products/round-blue-drop-stitch-pool',
+    path: '/llms/products/australia',
     kind: 'markdown-product',
     role: 'markdown-product',
   },
@@ -614,8 +613,8 @@ export async function auditEndpointTarget(
       );
       const locs = extractXmlLocs(body);
       const required = [
-        joinUrl(siteUrl, '/products/round-blue-drop-stitch-pool/'),
-        joinUrl(siteUrl, '/products/rectangular-drop-stitch-pool/'),
+        joinUrl(siteUrl, '/products/australia/'),
+        joinUrl(siteUrl, '/products/french-lace/'),
       ];
       const found = required.filter((urlToFind) => locs.includes(urlToFind));
       checks.push(
