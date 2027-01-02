@@ -56,7 +56,7 @@ src/
     i18n-config.json                37 语言 UI 词典（导航/按钮/AI 聊天等）
     languages.yaml                  37 语言列表（Header 语言切换器）
     checkout.ts / secrets.yaml      结账配置与联系配置
-  data/product-commerce.ts          发品目录适配（CHECKOUT_CATALOG 为空）
+  data/product-commerce.ts          发品目录适配（CHECKOUT_CATALOG 为空；/cart/ 已改为 Quote List 前端）
   data/product-shipping.ts          运费报价（统一 manual/quoteRequired）
   i18n/
     config.ts / routing.ts / root-only.ts / utils.ts   多语言路由核心

@@ -114,8 +114,9 @@ const productJsonLd = [
         </div>
 
         <div class="mt-7 flex flex-wrap gap-3">
-          <a href={`/contact/?product=${encodeURIComponent(product.name)}`} class="hair-btn-primary">Request a Quote</a>
-          <a href={SITE.whatsappUrl} target="_blank" rel="noopener" class="hair-btn-outline">Ask on WhatsApp</a>
+              <a href={`/contact/?product=${encodeURIComponent(product.name)}`} class="hair-btn-primary">Request a Quote</a>
+              <button type="button" data-add-quote={product.slug} class="hair-btn-outline">Add to Quote</button>
+              <a href={SITE.whatsappUrl} target="_blank" rel="noopener" class="hair-btn-outline">Ask on WhatsApp</a>
         </div>
         <p class="mt-4 text-xs leading-relaxed text-muted">
           Available in 64 standard shades, multiple base sizes and custom specifications.

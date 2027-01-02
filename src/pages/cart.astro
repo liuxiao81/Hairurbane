@@ -1,218 +1,117 @@
 ---
-import PageLayout from '~/layouts/PageLayout.astro';
-import { SITE } from 'astrowind:config';
-import { CHECKOUT_ENABLED } from '~/data/site/checkout';
+import Layout from '~/layouts/HairLayout.astro';
+import { PRODUCTS, getCollection } from '~/data/hair/products';
 
-const metadata = {
-  title: `Shopping Cart | ${SITE.name}`,
-  description: 'Review the retail sets in your HAIR URBANE cart before checkout.',
-  robots: { index: false, follow: false },
-};
+const items = PRODUCTS.map((p) => ({
+  slug: p.slug,
+  code: p.code,
+  name: p.name,
+  collection: getCollection(p.collection).shortName,
+  tagline: p.tagline,
+  sizes: p.sizes,
+  image: `/images/products/${p.slug}/1.webp`,
+  url: `/products/${p.slug}/`,
+}));
 ---
 
-<PageLayout metadata={metadata}>
-  <section class="max-w-4xl mx-auto px-4 sm:px-6 py-10 md:py-14">
-    <h1 class="text-3xl md:text-4xl font-bold tracking-tight text-gray-900 dark:text-slate-100">Your Cart</h1>
-    <p class="mt-3 text-gray-600 dark:text-slate-400">
-      Retail sets ship as single pieces. Prices are confirmed on the server before payment.
-    </p>
-
-    <div
-      id="cart-status"
-      class="mt-4 hidden rounded-lg border border-amber-200 dark:border-amber-900/50 bg-amber-50 dark:bg-amber-950/30 px-4 py-3 text-sm text-amber-900 dark:text-amber-200"
-      role="status"
-    ></div>
-
-    <div id="cart-items" class="mt-8 space-y-3" aria-live="polite">
-      <p class="text-sm text-gray-500 dark:text-slate-400">Loading cart…</p>
-    </div>
-
-    <div id="cart-summary" class="mt-8 hidden rounded-xl border border-gray-200 dark:border-slate-800 p-6">
-      <div class="flex items-center justify-between text-sm text-gray-600 dark:text-slate-400">
-        <span>Subtotal</span>
-        <span id="cart-subtotal" class="text-lg font-semibold text-gray-900 dark:text-slate-100"></span>
-      </div>
-      <p class="mt-2 text-xs text-gray-500 dark:text-slate-500">
-        Shipping and taxes are confirmed before dispatch. No charge is made until payment is completed.
+<Layout title="Quote List" description="Review the HAIR URBANE hair systems in your quote list and send your request for a personalised quote." noindex>
+  <section class="border-b border-line bg-cream-dark/60">
+    <div class="container-x py-12 lg:py-16">
+      <p class="eyebrow">Quote List</p>
+      <h1 class="mt-2 max-w-3xl font-display text-5xl leading-[1.05] sm:text-6xl">Your quote list</h1>
+      <p class="mt-4 max-w-2xl text-base leading-relaxed text-muted">
+        HAIR URBANE hair systems are quoted individually. Add the systems you are considering, adjust quantities, then send the list to our team for a personalised quote.
       </p>
-      {CHECKOUT_ENABLED ? (
-        <a
-          id="checkout-link"
-          href="/checkout/"
-          class="mt-5 inline-flex w-full items-center justify-center rounded-full bg-gray-900 px-6 py-3 text-sm font-semibold text-white hover:bg-gray-800 dark:bg-slate-700 dark:hover:bg-slate-600"
-        >
-          Continue to Checkout
-        </a>
-      ) : (
-        <p class="mt-5 rounded-lg bg-cream/60 px-4 py-3 text-sm text-gray-600 dark:bg-slate-800/60 dark:text-slate-300">
-          Online checkout is not enabled yet. Your cart is saved in this browser.
-        </p>
-      )}
-      <a href="/products/" class="mt-4 block text-center text-sm text-copper-dark hover:underline dark:text-copper-light">
-        Continue shopping
-      </a>
     </div>
-
-    <noscript>
-      <p class="mt-6 text-sm text-gray-600 dark:text-slate-400">JavaScript is required to view and edit the cart.</p>
-    </noscript>
   </section>
-</PageLayout>
 
-<script>
-  interface CartItem {
-    sku: string;
-    productId: string;
-    slug: string;
-    name: string;
-    image: string;
-    unitAmountCents: number;
-    quantity: number;
-    lineTotalCents: number;
-  }
+  <section class="container-x py-10">
+    <div id="quote-items" aria-live="polite">
+      <div class="card p-8 text-center text-sm text-muted">Loading your quote list…</div>
+    </div>
+    <div id="quote-actions" class="mt-6 hidden flex-wrap items-center gap-3">
+      <a id="quote-send" href="/contact/" class="hair-btn-primary">Send quote request</a>
+      <button type="button" id="quote-clear" class="hair-btn-outline">Clear list</button>
+      <a href="/products/" class="text-sm font-semibold text-copper-dark hover:underline">Continue browsing hair systems</a>
+    </div>
+    <p id="quote-status" class="mt-4 text-sm font-medium text-copper-dark" role="status"></p>
+  </section>
+</Layout>
 
-  interface CartView {
-    currency: string;
-    itemCount: number;
-    subtotalCents: number;
-    items: CartItem[];
-  }
-
-  interface CartResponse {
-    cart?: CartView;
-    error?: string;
-  }
-
-  const itemsRoot = document.getElementById('cart-items') as HTMLElement | null;
-  const statusBox = document.getElementById('cart-status') as HTMLElement | null;
-  const summary = document.getElementById('cart-summary') as HTMLElement | null;
-  const subtotal = document.getElementById('cart-subtotal') as HTMLElement | null;
-
-  function money(cents: number, currency: string): string {
-    return new Intl.NumberFormat('en-US', { style: 'currency', currency }).format(cents / 100);
-  }
-
-  function escapeHtml(value: string): string {
-    return value
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;')
-      .replace(/'/g, '&#39;');
-  }
-
-  function setStatus(message: string, visible = true): void {
-    if (!statusBox) return;
-    statusBox.textContent = message;
-    statusBox.classList.toggle('hidden', !visible);
-  }
-
-  async function request(path: string, options?: RequestInit): Promise<CartResponse> {
-    const response = await fetch(path, {
-      credentials: 'same-origin',
-      headers: { 'Content-Type': 'application/json' },
-      ...options,
-    });
-    const data = (await response.json().catch(() => ({}))) as CartResponse;
-    if (!response.ok) throw new Error(data.error || 'Cart request failed.');
-    return data;
-  }
-
-  function render(cart: CartView): void {
-    if (!itemsRoot || !summary || !subtotal) return;
-    if (cart.items.length === 0) {
-      itemsRoot.innerHTML =
-        '<div class="rounded-xl border border-dashed border-gray-300 dark:border-slate-700 p-10 text-center">' +
-        '<p class="text-gray-600 dark:text-slate-400">Your cart is empty.</p>' +
-        '<a href="/products/" class="mt-4 inline-block text-sm font-semibold text-copper-dark hover:underline dark:text-copper-light">Browse retail sets</a>' +
-        '</div>';
-      summary.classList.add('hidden');
-      return;
+<script type="application/json" id="quote-products" set:html={JSON.stringify(items)} />
+<script is:inline>
+  (() => {
+    const KEY = 'hairurbane_quote_v1';
+    const dataEl = document.getElementById('quote-products');
+    const listEl = document.getElementById('quote-items');
+    const actions = document.getElementById('quote-actions');
+    const sendLink = document.getElementById('quote-send');
+    const clearBtn = document.getElementById('quote-clear');
+    const status = document.getElementById('quote-status');
+    if (!dataEl || !listEl) return;
+    const products = JSON.parse(dataEl.textContent || '[]');
+    const bySlug = Object.fromEntries(products.map((p) => [p.slug, p]));
+    const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    function read() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(KEY) || '[]');
+        if (!Array.isArray(raw)) return [];
+        return raw.filter((x) => x && typeof x.slug === 'string' && bySlug[x.slug]).map((x) => ({ slug: x.slug, quantity: Math.max(1, Math.min(500, Number(x.quantity) || 1)) }));
+      } catch { return []; }
     }
-
-    itemsRoot.innerHTML = cart.items
-      .map(
-        (item) =>
-          `<article class="flex gap-4 rounded-xl border border-gray-200 p-4 dark:border-slate-800">` +
-          `<img src="${escapeHtml(item.image)}" alt="" width="96" height="96" class="h-24 w-24 rounded-lg object-cover" loading="lazy">` +
-          `<div class="flex min-w-0 flex-1 flex-col">` +
-          `<a href="/products/${escapeHtml(item.slug)}/" class="font-semibold text-gray-900 hover:underline dark:text-slate-100">${escapeHtml(item.name)}</a>` +
-          `<p class="mt-1 text-xs text-gray-500 dark:text-slate-400">${escapeHtml(item.sku)}</p>` +
-          `<div class="mt-auto flex items-center justify-between gap-3 pt-3">` +
-          `<div class="inline-flex items-center rounded-full border border-gray-300 dark:border-slate-700">` +
-          `<button type="button" data-action="dec" data-sku="${escapeHtml(item.sku)}" aria-label="Decrease quantity" class="px-3 py-1.5 text-lg leading-none">−</button>` +
-          `<span class="min-w-8 text-center text-sm">${item.quantity}</span>` +
-          `<button type="button" data-action="inc" data-sku="${escapeHtml(item.sku)}" aria-label="Increase quantity" class="px-3 py-1.5 text-lg leading-none">+</button>` +
-          `</div>` +
-          `<div class="text-right"><p class="font-semibold text-gray-900 dark:text-slate-100">${money(item.lineTotalCents, cart.currency)}</p>` +
-          `<button type="button" data-action="remove" data-sku="${escapeHtml(item.sku)}" class="mt-1 text-xs text-gray-500 hover:text-red-600 dark:text-slate-400">Remove</button></div>` +
-          `</div></div></article>`
-      )
-      .join('');
-    subtotal.textContent = money(cart.subtotalCents, cart.currency);
-    summary.classList.remove('hidden');
-  }
-
-  async function loadCart(): Promise<void> {
-    try {
-      const data = await request('/api/cart');
-      render(data.cart ?? { currency: 'USD', itemCount: 0, subtotalCents: 0, items: [] });
-    } catch (error) {
-      setStatus(error instanceof Error ? error.message : 'Could not load the cart.');
+    function write(items) {
+      try { localStorage.setItem(KEY, JSON.stringify(items)); } catch {}
+      render();
     }
-  }
-
-  function track(eventName: string, sku: string): void {
-    window.dispatchEvent(new CustomEvent('fb:commerce', { detail: { eventName, sku } }));
-  }
-
-  async function updateQuantity(sku: string, quantity: number): Promise<void> {
-    try {
-      if (quantity <= 0) {
-        await request(`/api/cart/items/${encodeURIComponent(sku)}`, { method: 'DELETE' });
-      } else {
-        await request(`/api/cart/items/${encodeURIComponent(sku)}`, {
-          method: 'PUT',
-          body: JSON.stringify({ quantity }),
-        });
+    function render() {
+      const items = read();
+      if (!items.length) {
+        listEl.innerHTML = '<div class="card p-8 text-center"><p class="font-display text-2xl">Your quote list is empty</p><p class="mx-auto mt-2 max-w-lg text-sm leading-relaxed text-muted">Browse our 17 hair systems and click “Add to quote” on any model you would like us to price.</p><div class="mt-5 flex flex-wrap justify-center gap-3"><a href="/products/" class="hair-btn-primary !px-4 !py-2 text-sm">Browse hair systems</a><a href="/find-your-hair-system/" class="hair-btn-outline !px-4 !py-2 text-sm">Hair System Finder</a></div></div>';
+        actions?.classList.add('hidden');
+        actions?.classList.remove('flex');
+        return;
       }
-      track(quantity <= 0 ? 'remove_from_cart' : 'add_to_cart', sku);
-      await loadCart();
-    } catch (error) {
-      setStatus(error instanceof Error ? error.message : 'Could not update the cart.');
+      actions?.classList.remove('hidden');
+      actions?.classList.add('flex');
+      listEl.innerHTML = '<div class="space-y-3">' + items.map((item) => {
+        const p = bySlug[item.slug];
+        return '<article class="card flex flex-col gap-4 p-4 sm:flex-row sm:items-center">' +
+          '<a href="' + esc(p.url) + '" class="block w-full overflow-hidden rounded-xl bg-white sm:w-28"><img src="' + esc(p.image) + '" alt="' + esc(p.name) + '" loading="lazy" class="aspect-square w-full object-cover" /></a>' +
+          '<div class="min-w-0 flex-1"><p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">' + esc(p.collection) + ' · ' + esc(p.code) + '</p>' +
+          '<h2 class="mt-1 font-display text-xl leading-snug"><a href="' + esc(p.url) + '" class="hover:text-copper-dark">' + esc(p.name) + '</a></h2>' +
+          '<p class="mt-1 text-sm text-muted">' + esc(p.tagline) + '</p>' +
+          '<p class="mt-1 text-xs text-muted">Sizes: ' + esc(p.sizes.join(', ')) + '</p></div>' +
+          '<div class="flex items-center gap-2"><label class="text-xs font-semibold text-muted" for="qty-' + esc(p.slug) + '">Qty</label><input id="qty-' + esc(p.slug) + '" data-qty="' + esc(p.slug) + '" type="number" min="1" max="500" value="' + esc(item.quantity) + '" class="w-20 rounded-xl border border-line bg-cream/60 px-3 py-2 text-sm outline-none focus:border-copper focus:bg-white" />' +
+          '<button type="button" data-remove="' + esc(p.slug) + '" class="rounded-full border border-line px-3 py-2 text-xs font-semibold text-muted transition hover:border-copper hover:text-copper-dark">Remove</button></div></article>';
+      }).join('') + '</div>';
+      const lines = ['Hair system quote request', ''];
+      items.forEach((item, i) => {
+        const p = bySlug[item.slug];
+        lines.push((i + 1) + '. ' + p.name + ' (' + p.code + ') — Qty: ' + item.quantity);
+      });
+      lines.push('', 'Please confirm price, available base sizes, hair color matching, shipping and lead time.');
+      const msg = lines.join('\n');
+      if (sendLink) sendLink.href = '/contact/?subject=' + encodeURIComponent('Product advice & quote') + '&message=' + encodeURIComponent(msg);
+      const totalQty = items.reduce((sum, item) => sum + item.quantity, 0);
+      if (status) status.textContent = items.length + ' model' + (items.length > 1 ? 's' : '') + ' · ' + totalQty + ' unit' + (totalQty > 1 ? 's' : '') + ' in your quote list.';
     }
-  }
-
-  itemsRoot?.addEventListener('click', (event) => {
-    const target = event.target as HTMLElement | null;
-    const button = target?.closest('button[data-action]') as HTMLButtonElement | null;
-    if (!button) return;
-    const sku = button.dataset.sku || '';
-    const action = button.dataset.action || '';
-    const row = button.closest('article');
-    const quantityText = row?.querySelector('span.min-w-8')?.textContent || '1';
-    const quantity = Number.parseInt(quantityText, 10) || 1;
-    if (action === 'remove') void updateQuantity(sku, 0);
-    if (action === 'dec') void updateQuantity(sku, quantity - 1);
-    if (action === 'inc') void updateQuantity(sku, quantity + 1);
-  });
-
-  async function addFromQuery(): Promise<void> {
-    const url = new URL(window.location.href);
-    const sku = url.searchParams.get('add');
-    if (!sku) return;
-    try {
-      await request('/api/cart/items', { method: 'POST', body: JSON.stringify({ sku, quantity: 1 }) });
-      track('add_to_cart', sku);
-    } catch (error) {
-      setStatus(error instanceof Error ? error.message : 'Could not add this item.');
-    }
-    url.searchParams.delete('add');
-    window.history.replaceState({}, '', `${url.pathname}${url.search}`);
-  }
-
-  void (async () => {
-    await addFromQuery();
-    await loadCart();
+    listEl.addEventListener('change', (e) => {
+      const input = e.target;
+      if (!(input instanceof HTMLInputElement) || !input.dataset.qty) return;
+      const qty = Math.max(1, Math.min(500, Number(input.value) || 1));
+      const items = read();
+      const found = items.find((x) => x.slug === input.dataset.qty);
+      if (found) found.quantity = qty;
+      write(items);
+    });
+    listEl.addEventListener('click', (e) => {
+      const btn = e.target instanceof Element ? e.target.closest('[data-remove]') : null;
+      if (!btn) return;
+      const slug = btn.getAttribute('data-remove');
+      write(read().filter((x) => x.slug !== slug));
+    });
+    clearBtn?.addEventListener('click', () => { write([]); if (status) status.textContent = 'Quote list cleared.'; });
+    window.addEventListener('storage', (e) => { if (e.key === KEY) render(); });
+    render();
   })();
 </script>
