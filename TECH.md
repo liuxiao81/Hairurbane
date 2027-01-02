@@ -65,7 +65,8 @@ src/
   pages/
     index/about/contact/faq/hair-colors/custom-order/salon-wholesale/
     shipping-returns/privacy/terms/disclaimer/search/404
-    products/index.astro, products/[slug].astro
+    products/index.astro, products/[slug].astro, products/compare.astro, products/specs.astro
+    find-your-hair-system.astro        Hair System Finder 交互式推荐（调用 /api/ai/recommend）
     collections/[slug].astro
     guides/index.astro + 4 篇静态指南
     [lang]/...                      37 语言包装路由（import 英文页面组件）
@@ -116,13 +117,14 @@ public/
 - `scripts/seed-vectorize.mjs` (`npm run ai:seed`, `--force`) — 读取 `dist/ai-corpus.json`，批嵌入并 upsert 到 Vectorize `ai-index-v2`；使用 R2 `hairurbane-data/ai/seed-meta.json` 记录语料哈希，未变化自动跳过；Workers AI 配额耗尽时警告并 exit 0。
 - `scripts/deploy-workers.mjs` — 6 个 Worker 并行 `wrangler deploy -c workers/<name>/wrangler.toml`。
 - `scripts/run-geo-audit.ts` (`npm run geo:audit [url]`) — 本地运行 GEO 审计（26 targets / 226 checks）。
+- `scripts/prod-smoke.mjs` (`npm run smoke`) — 线上冒烟测试：页面/多语言/LLM/sitemap/robots/CDN 图片/health/cart/contact/automation/ask/search。
 - `scripts/seed-news.sql` — 4 篇初始假发指南/新闻文章（idempotent `INSERT OR IGNORE`）。
 
 ## 5. 多语言（37 语言）
 
 - 语言列表：en, de, pt, fr, es, it, ru, pl, ar, nl, sv, no, el, fi, da, th, tr, id, cs, hr, hu, ro, sk, bg, sl, sr, lt, lv, et, he, ms, tl, kk, uz, uk, az, fa。
 - **UI 词典**：`src/data/site/i18n-config.json`，全部 37 语言；新增/修改 EN 键后运行 `node scripts/translate-i18n-keys.mjs` 批量补齐，缺失键在 `_gen-uiall.cjs` 合并时回退 EN。
-- **路由**：`src/i18n/config.ts`、`routing.ts`、`root-only.ts`；`LOCALIZED_ROUTES` 定义可语言前缀的路径（products/collections/guides/hair-colors/custom-order/salon-wholesale/shipping-returns/about/contact/faq/privacy/terms/disclaimer/search）。`/news/` 由 News Worker 处理 15 种语言前缀（其余回退 EN）。
+- **路由**：`src/i18n/config.ts`、`routing.ts`、`root-only.ts`；`LOCALIZED_ROUTES` 定义可语言前缀的路径（products/collections/guides/hair-colors/custom-order/salon-wholesale/shipping-returns/about/contact/faq/privacy/terms/disclaimer/search/find-your-hair-system）。`/news/` 由 News Worker 处理 15 种语言前缀（其余回退 EN）。
 - **本地化页面**：`src/pages/[lang]/` 下的包装页 import 英文页面组件，渲染时 `Astro.url` 驱动当前 locale 的 Header/Footer/语言切换器与 canonical/hreflang。
 - **长文内容词典**：`src/i18n/hair-content/<lang>.json`（36 个非英语，每份 1,150 条），构建后处理应用到本地化页面文本/标题/meta/alt。品牌名 `HAIR URBANE` 若翻译结果丢失品牌名则保留英文；`nav.footNote` 的 `{year}` 占位符跨语言统一修复。
 - **hreflang**：`Layout.astro` 为可本地化路由输出 37 语言 + x-default 链接；根 only 路由（admin/api/cart 等）不输出语言/alternate 链接。

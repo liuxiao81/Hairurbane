@@ -15,6 +15,7 @@ export const LOCALIZED_ROUTES = new Set([
   '/about',
   '/contact',
   '/guides',
+  '/find-your-hair-system',
   '/search',
 ]);
 

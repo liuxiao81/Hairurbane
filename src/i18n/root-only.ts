@@ -8,6 +8,7 @@ const LOCALIZED_ROUTE_STEMS = new Set([
   '/salon-wholesale',
   '/shipping-returns',
   '/privacy',
+  '/find-your-hair-system',
   '/search',
   '/terms',
 ]);

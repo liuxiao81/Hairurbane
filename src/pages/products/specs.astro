@@ -1,0 +1,109 @@
+---
+import Layout from '~/layouts/HairLayout.astro';
+import { PRODUCTS, COLLECTIONS, getCollection } from '~/data/hair/products';
+
+const jsonLd = [
+  {
+    '@type': 'CollectionPage',
+    name: "Men's Hair System Specs & Sizes",
+    description: "Full specification and base-size matrix for all 17 HAIR URBANE men's human hair systems.",
+    url: 'https://hairurbane.com/products/specs/',
+  },
+];
+---
+
+<Layout title="Hair System Specs & Sizes Matrix" description="Compare base design, density, hair length, wave, knotting and available base sizes for all 17 HAIR URBANE men's hair systems." jsonLd={jsonLd}>
+  <section class="border-b border-line bg-cream-dark/60">
+    <div class="container-x py-14 lg:py-16">
+      <nav class="flex flex-wrap items-center gap-2 text-xs text-muted" aria-label="Breadcrumb">
+        <a class="hover:text-copper-dark" href="/">Home</a><span>/</span>
+        <a class="hover:text-copper-dark" href="/products/">Hair Systems</a><span>/</span>
+        <span class="text-ink">Specs &amp; Sizes</span>
+      </nav>
+      <p class="eyebrow mt-6">Specification matrix</p>
+      <h1 class="mt-2 max-w-3xl font-display text-5xl leading-[1.05] sm:text-6xl">Hair system specs &amp; sizes</h1>
+      <p class="mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
+        All 17 HAIR URBANE hair systems in one table — base construction, density, hair length and wave, knotting and
+        available base sizes. Every system is hand-tied with 100% Remy human hair and available in 64 natural shades.
+      </p>
+      <div class="mt-7 flex flex-wrap gap-2">
+        <a href="/find-your-hair-system/" class="hair-btn-primary !px-4 !py-2 text-sm">Hair System Finder</a>
+        <a href="/products/compare/" class="hair-btn-outline !px-4 !py-2 text-sm">Compare selected models</a>
+        <a href="/guides/how-to-measure-your-head/" class="hair-btn-outline !px-4 !py-2 text-sm">How to measure your head</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="container-x py-10">
+    <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter specs by base family">
+      <button type="button" data-spec-filter="all" class="spec-filter rounded-full bg-ink px-4 py-2 text-sm font-semibold text-cream">All ({PRODUCTS.length})</button>
+      {COLLECTIONS.map((c) => (
+        <button type="button" data-spec-filter={c.key} class="spec-filter rounded-full border border-ink/15 bg-white px-4 py-2 text-sm font-medium text-ink transition hover:border-copper">
+          {c.shortName} ({PRODUCTS.filter((p) => p.collection === c.key).length})
+        </button>
+      ))}
+    </div>
+
+    <div class="mt-6 overflow-x-auto rounded-3xl border border-line bg-white">
+      <table class="w-full min-w-[1040px] border-collapse text-left text-sm">
+        <thead>
+          <tr class="border-b border-line bg-cream-dark/60 text-xs uppercase tracking-[0.12em] text-muted">
+            <th class="px-4 py-4">Model</th>
+            <th class="px-4 py-4">Base family</th>
+            <th class="px-4 py-4">Base design</th>
+            <th class="px-4 py-4">Density</th>
+            <th class="px-4 py-4">Length</th>
+            <th class="px-4 py-4">Wave / style</th>
+            <th class="px-4 py-4">Knotting</th>
+            <th class="px-4 py-4">Sizes</th>
+          </tr>
+        </thead>
+        <tbody>
+          {PRODUCTS.map((p, i) => {
+            const c = getCollection(p.collection);
+            return (
+              <tr data-spec-row={p.collection} class={`${i % 2 ? 'bg-cream/40' : 'bg-white'} border-b border-line last:border-0 align-top`}>
+                <td class="px-4 py-4 align-top">
+                  <a href={`/products/${p.slug}/`} class="font-semibold text-ink hover:text-copper-dark">{p.name}</a>
+                  <span class="mt-0.5 block text-xs text-muted">{p.code}</span>
+                </td>
+                <td class="px-4 py-4 align-top"><span class="rounded-full bg-cream-dark px-2.5 py-1 text-xs font-semibold text-copper-dark">{c.shortName}</span></td>
+                <td class="px-4 py-4 align-top leading-relaxed text-ink/85">{p.baseDesign}</td>
+                <td class="px-4 py-4 align-top text-ink/85">{p.density}</td>
+                <td class="px-4 py-4 align-top text-ink/85">{p.hairLength}</td>
+                <td class="px-4 py-4 align-top text-ink/85">{p.hairWave}<span class="mt-0.5 block text-xs text-muted">{p.hairStyle}</span></td>
+                <td class="px-4 py-4 align-top text-ink/85">{p.knotting || 'Hand-tied'}</td>
+                <td class="px-4 py-4 align-top text-ink/85">{p.sizes.join(', ')}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+    <p class="mt-4 text-xs leading-relaxed text-muted">
+      Need a size not listed? We offer custom base sizes and specifications — <a href="/custom-order/" class="font-semibold text-copper-dark hover:underline">see Custom Order</a> or
+      <a href="/contact/" class="font-semibold text-copper-dark hover:underline">contact us</a> with your measurements.
+    </p>
+  </section>
+</Layout>
+
+<script is:inline>
+  (() => {
+    const buttons = document.querySelectorAll('[data-spec-filter]');
+    const rows = document.querySelectorAll('[data-spec-row]');
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-spec-filter');
+        buttons.forEach((b) => {
+          b.classList.remove('bg-ink', 'text-cream', 'font-semibold');
+          b.classList.add('border', 'border-ink/15', 'bg-white', 'text-ink');
+        });
+        btn.classList.remove('border', 'border-ink/15', 'bg-white', 'text-ink');
+        btn.classList.add('bg-ink', 'text-cream', 'font-semibold');
+        rows.forEach((row) => {
+          row.style.display = filter === 'all' || row.getAttribute('data-spec-row') === filter ? '' : 'none';
+        });
+      });
+    });
+  })();
+</script>

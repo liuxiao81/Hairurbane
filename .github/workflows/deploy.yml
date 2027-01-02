@@ -347,3 +347,9 @@ jobs:
           else
             echo "::warning::zone id not found; skipping cache purge"
           fi
+
+      - name: Production smoke
+        if: steps.guard.outputs.enabled == 'true'
+        env:
+          SMOKE_BASE: https://hairurbane.com
+        run: npm run smoke

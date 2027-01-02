@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  NODE_VERSION: "22"
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      - name: Astro / TypeScript check
+        run: npm run check
+      - name: Build static site
+        run: npm run build
+        env:
+          ASSETS_BASE_URL: https://assets.hairurbane.com
+      - name: Check localized output sanity
+        run: |
+          test -f dist/index.html
+          test -f dist/fr/index.html
+          test -f dist/products/compare/index.html
+          test -f dist/products/specs/index.html
+          test -f dist/find-your-hair-system/index.html
+          test -f dist/llms.txt
+          test -f dist/llms-full.txt
+          test -f dist/sitemap-index.xml
+          test -f dist/sitemap-products.xml
+          test -f dist/ai-corpus.json
+          echo "dist sanity checks passed"

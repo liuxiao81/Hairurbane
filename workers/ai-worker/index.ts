@@ -1209,27 +1209,91 @@ function recordAdvisorEvent(env: Env, ctx: ExecutionContext, type: string, answe
 async function handleRecommend(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
   if (request.method !== 'POST') return json({ error: 'Method not allowed' }, 405);
   const body = await readBody(request);
-  const collectionKey = ['hybrid', 'mono', 'lace', 'skin'].find((value) => value === body.collection);
-  const filtered = collectionKey ? PRODUCTS.filter((product) => product.collection === collectionKey) : PRODUCTS;
-  const recommendations = filtered.slice(0, 4).map((product) => ({
+  const collectionKey = ['hybrid', 'mono', 'lace', 'skin'].find(
+    (value) => value === body.collection || value === body.base
+  );
+  const priority = ['breathability', 'realism', 'durability', 'balance'].find((value) => value === body.priority);
+  const style = ['natural', 'slicked', 'textured', 'classic'].find((value) => value === body.style);
+  const experience = ['beginner', 'experienced'].find((value) => value === body.experience);
+  const coverage = ['full', 'front', 'crown', 'allover'].find((value) => value === body.coverage);
+
+  const scored = PRODUCTS.map((product, index) => {
+    let score = 0;
+    const reasons: string[] = [];
+    if (collectionKey && product.collection === collectionKey) {
+      score += 50;
+      reasons.push(`Matched requested base family: ${getCollection(product.collection).name}.`);
+    }
+    if (priority === 'breathability') {
+      if (product.collection === 'lace') { score += 25; reasons.push('Lace construction is lightweight and breathable.'); }
+      else if (product.collection === 'hybrid') { score += 18; reasons.push('Hybrid blends breathable lace with a secure perimeter.'); }
+      else if (product.collection === 'mono') { score += 10; reasons.push('Mono is breathable with strong shape retention.'); }
+      else { score += 6; reasons.push('Skin is simple to attach and clean.'); }
+    } else if (priority === 'realism') {
+      if (product.collection === 'skin') { score += 25; reasons.push('Thin skin/poly gives the most realistic scalp appearance.'); }
+      else if (product.collection === 'hybrid') { score += 18; reasons.push('Hybrid combines lace realism with a skin or mono edge.'); }
+      else if (product.collection === 'lace') { score += 12; reasons.push('Lace with an invisible hairline looks natural.'); }
+      else { score += 8; reasons.push('Mono is durable with a natural-looking hairline.'); }
+    } else if (priority === 'durability') {
+      if (product.collection === 'mono') { score += 25; reasons.push('Fine mono is known for strength and shape retention.'); }
+      else if (product.collection === 'hybrid') { score += 20; reasons.push('Hybrid combines a secure PU edge with a breathable centre.'); }
+      else if (product.collection === 'skin') { score += 15; reasons.push('Thin skin is easy to clean and maintain.'); }
+      else { score += 10; reasons.push('Lace is lightweight but needs gentle handling.'); }
+    } else if (priority === 'balance') {
+      if (product.collection === 'hybrid') { score += 25; reasons.push('Hybrid balances breathability, realism and secure hold.'); }
+      else if (product.collection === 'mono') { score += 15; reasons.push('Mono offers a balanced, durable foundation.'); }
+      else if (product.collection === 'lace') { score += 15; reasons.push('Lace offers breathability with a natural hairline.'); }
+      else { score += 15; reasons.push('Skin offers realism with simple maintenance.'); }
+    }
+    if (style === 'slicked') {
+      if (product.collection === 'skin' || product.collection === 'hybrid') { score += 18; reasons.push('Skin or thin PU edges suit slicked-back styles.'); }
+      else score += 5;
+    } else if (style === 'textured' || style === 'classic' || style === 'natural') {
+      if (product.collection === 'lace' || product.collection === 'hybrid') { score += 8; reasons.push('Hand-tied strands move naturally for everyday styling.'); }
+    }
+    if (experience === 'beginner') {
+      if (product.collection === 'skin' || product.collection === 'hybrid' || product.collection === 'mono') {
+        score += 10;
+        reasons.push('Easy to attach, clean and maintain for newer wearers.');
+      }
+    }
+    if (coverage === 'full' && product.sizes.includes('8"x10"')) score += 4;
+    if ((coverage === 'front' || coverage === 'crown') && product.collection === 'lace') score += 4;
+    return { product, index, score, reasons: Array.from(new Set(reasons)) };
+  });
+
+  scored.sort((a, b) => b.score - a.score || a.index - b.index);
+  const top = scored.slice(0, 4);
+  top.forEach((entry, i) => {
+    if (entry.score < 10) entry.reasons = ['Popular HAIR URBANE hair system with 100% Remy human hair and 64 color options.'];
+    if (i === 0 && entry.score >= 50) entry.reasons.unshift('Best match for your selected base preference.');
+  });
+  const recommendations = top.map(({ product, score, reasons }) => ({
     productId: product.slug,
     slug: product.slug,
     name: product.name,
     collection: getCollection(product.collection).name,
     tagline: product.tagline,
     summary: product.summary,
-    image: `/images/products/${product.slug}/1.webp`,
+    baseDesign: product.baseDesign,
+    density: product.density,
+    hairLength: product.hairLength,
+    sizes: product.sizes,
+    score,
+    reasons,
+    image: `https://assets.hairurbane.com/images/products/${product.slug}/1.webp`,
     url: `/products/${product.slug}/`,
   }));
   recordAdvisorEvent(
     env,
     ctx,
     'recommendation_shown',
-    JSON.stringify({ collection: collectionKey ?? '', count: recommendations.length })
+    JSON.stringify({ collection: collectionKey ?? '', priority: priority ?? '', style: style ?? '', count: recommendations.length })
   );
   return json({
     status: 'ok',
     brand: 'HAIR URBANE',
+    answers: { collection: collectionKey ?? '', priority: priority ?? '', style: style ?? '', experience: experience ?? '', coverage: coverage ?? '' },
     collections: COLLECTIONS.map((collection) => ({ key: collection.key, name: collection.name })),
     recommendations,
   });
@@ -1271,7 +1335,7 @@ async function handleCompare(request: Request): Promise<Response> {
       hairType: product.hairType,
       hairWave: product.hairWave,
       sizes: product.sizes,
-      image: `/images/products/${product.slug}/1.webp`,
+      image: `https://assets.hairurbane.com/images/products/${product.slug}/1.webp`,
       channel: 'quote',
     });
   }

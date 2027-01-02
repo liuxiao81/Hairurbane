@@ -22,6 +22,8 @@ npm run dev          # http://localhost:4321
 npm run check        # Astro/TypeScript 检查（应 0 errors）
 npm run build        # 生成 data/i18n/翻译/CDN/AI 语料 -> dist/
 npm run preview      # 预览生产构建
+npm run smoke        # 线上冒烟检查（页面/API/CDN）
+npm run geo:audit    # 线上 GEO 审计（26 targets / 226 checks）
 ```
 
 可选环境变量（本地构建）：
@@ -103,7 +105,9 @@ gh run list --repo liuxiao81/Hairurbane --workflow deploy.yml --limit 1
 gh run watch <run-id> --repo liuxiao81/Hairurbane --exit-status
 ```
 
-流水线顺序：`npm ci` -> `npm run build` -> R2 buckets -> D1 ensure/inject -> D1 migrations -> news seed -> Vectorize ensure -> workers.dev subdomain -> R2 custom domain -> R2 upload (152 images) -> sync worker secrets -> seed Vectorize -> deploy 6 workers -> deploy Pages -> purge Cloudflare cache。
+流水线顺序：`npm ci` -> `npm run build` -> R2 buckets -> D1 ensure/inject -> D1 migrations -> news seed -> Vectorize ensure -> workers.dev subdomain -> R2 custom domain -> R2 upload (152 images) -> sync worker secrets -> seed Vectorize -> deploy 6 workers -> deploy Pages -> purge Cloudflare cache -> `npm run smoke`。
+
+此外 `.github/workflows/ci.yml` 在 Pull Request 或手动触发时执行 `npm ci` -> `npm run check` -> `npm run build` 以及 dist 关键产物存在性检查（不部署）。
 
 部署后验证：
 

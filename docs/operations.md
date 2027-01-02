@@ -104,6 +104,12 @@ npm run build
 curl -s -o /dev/null -w "%{http_code}\n" https://hairurbane.com/
 curl -s -o /dev/null -w "%{http_code}\n" https://hairurbane.com/fr/
 curl -s -o /dev/null -w "%{http_code}\n" https://hairurbane.com/uk/products/australia/
+curl -s -o /dev/null -w "%{http_code}\n" https://hairurbane.com/find-your-hair-system/
+curl -s -o /dev/null -w "%{http_code}\n" https://hairurbane.com/products/compare/
+curl -s -o /dev/null -w "%{http_code}\n" https://hairurbane.com/products/specs/
+
+# 一键冒烟（页面/API/CDN）
+npm run smoke
 
 # 3. 静态端点
 curl -s -o /dev/null -w "%{http_code}\n" https://hairurbane.com/sitemap-index.xml

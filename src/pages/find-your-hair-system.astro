@@ -1,0 +1,165 @@
+---
+import Layout from '~/layouts/HairLayout.astro';
+
+const jsonLd = [
+  {
+    '@type': 'WebPage',
+    name: 'Hair System Finder',
+    description: 'Answer a few questions to find the best HAIR URBANE men\'s hair system — lace, skin, mono or hybrid base, hairstyle and experience level.',
+    url: 'https://hairurbane.com/find-your-hair-system/',
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://hairurbane.com/' },
+      { '@type': 'ListItem', position: 2, name: 'Hair Systems', item: 'https://hairurbane.com/products/' },
+      { '@type': 'ListItem', position: 3, name: 'Hair System Finder', item: 'https://hairurbane.com/find-your-hair-system/' },
+    ],
+  },
+];
+---
+
+<Layout title="Hair System Finder — Find Your Perfect Hair System" description="Answer a few questions about base preference, priority, hairstyle and experience to get personalised HAIR URBANE hair system recommendations." jsonLd={jsonLd}>
+  <section class="border-b border-line bg-cream-dark/60">
+    <div class="container-x py-14 lg:py-20">
+      <nav class="flex flex-wrap items-center gap-2 text-xs text-muted" aria-label="Breadcrumb">
+        <a class="hover:text-copper-dark" href="/">Home</a><span>/</span>
+        <a class="hover:text-copper-dark" href="/products/">Hair Systems</a><span>/</span>
+        <span class="text-ink">Hair System Finder</span>
+      </nav>
+      <p class="eyebrow mt-6">Hair System Finder</p>
+      <h1 class="mt-2 max-w-3xl font-display text-5xl leading-[1.05] sm:text-6xl">Find your perfect hair system</h1>
+      <p class="mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
+        Tell us what matters most — base feel, hairstyle and your experience level — and we will shortlist
+        HAIR URBANE systems that fit your needs. Every system uses 100% Remy human hair and is available in 64 shades.
+      </p>
+    </div>
+  </section>
+
+  <section class="container-x py-12">
+    <div class="grid gap-8 lg:grid-cols-[360px_1fr]">
+      <form id="finder-form" class="card p-6 sm:p-7">
+        <h2 class="font-display text-2xl">Your preferences</h2>
+        <p class="mt-1 text-sm text-muted">All questions are optional — leave any as “No preference”.</p>
+
+        <label class="mt-5 block text-sm">
+          <span class="font-semibold">Base preference</span>
+          <select name="base" class="mt-1.5 w-full rounded-xl border border-line bg-cream/60 px-4 py-3 text-sm outline-none transition focus:border-copper focus:bg-white">
+            <option value="">No preference — recommend for me</option>
+            <option value="lace">Lace — light and breathable</option>
+            <option value="skin">Skin / Poly — realistic scalp look</option>
+            <option value="mono">Mono — strong and durable</option>
+            <option value="hybrid">Hybrid — balanced all-rounder</option>
+          </select>
+        </label>
+
+        <label class="mt-4 block text-sm">
+          <span class="font-semibold">What matters most?</span>
+          <select name="priority" class="mt-1.5 w-full rounded-xl border border-line bg-cream/60 px-4 py-3 text-sm outline-none transition focus:border-copper focus:bg-white">
+            <option value="">No preference</option>
+            <option value="breathability">Breathability &amp; lightweight feel</option>
+            <option value="realism">Most realistic appearance</option>
+            <option value="durability">Durability &amp; easy maintenance</option>
+            <option value="balance">Balanced all-round choice</option>
+          </select>
+        </label>
+
+        <label class="mt-4 block text-sm">
+          <span class="font-semibold">Usual hairstyle</span>
+          <select name="style" class="mt-1.5 w-full rounded-xl border border-line bg-cream/60 px-4 py-3 text-sm outline-none transition focus:border-copper focus:bg-white">
+            <option value="">No preference</option>
+            <option value="natural">Natural everyday look</option>
+            <option value="slicked">Slicked back / exposed hairline</option>
+            <option value="textured">Textured / messy style</option>
+            <option value="classic">Classic side part</option>
+          </select>
+        </label>
+
+        <label class="mt-4 block text-sm">
+          <span class="font-semibold">Coverage area</span>
+          <select name="coverage" class="mt-1.5 w-full rounded-xl border border-line bg-cream/60 px-4 py-3 text-sm outline-none transition focus:border-copper focus:bg-white">
+            <option value="">No preference</option>
+            <option value="full">Full top &amp; crown</option>
+            <option value="front">Front hairline &amp; top</option>
+            <option value="crown">Crown / whorl area</option>
+            <option value="allover">Thinning all over</option>
+          </select>
+        </label>
+
+        <label class="mt-4 block text-sm">
+          <span class="font-semibold">Experience with hair systems</span>
+          <select name="experience" class="mt-1.5 w-full rounded-xl border border-line bg-cream/60 px-4 py-3 text-sm outline-none transition focus:border-copper focus:bg-white">
+            <option value="">No preference</option>
+            <option value="beginner">I am new to hair systems</option>
+            <option value="experienced">I have worn systems before</option>
+          </select>
+        </label>
+
+        <div class="mt-6 flex flex-wrap gap-3">
+          <button type="submit" class="hair-btn-primary" id="finder-submit">Find my hair systems</button>
+          <button type="reset" class="hair-btn-outline">Reset</button>
+        </div>
+        <p id="finder-status" class="mt-4 text-sm font-medium text-copper-dark" role="status"></p>
+      </form>
+
+      <div>
+        <div id="finder-results" aria-live="polite">
+          <div class="card p-8 text-center">
+            <p class="eyebrow">Personalised match</p>
+            <h2 class="mt-2 font-display text-3xl">Tell us what you prefer</h2>
+            <p class="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-muted">
+              Choose your base preference, priority, hairstyle and experience on the left. We will rank up to four
+              HAIR URBANE systems and explain why each one fits. You can also browse all
+              <a href="/products/" class="font-semibold text-copper-dark hover:underline">17 hair systems</a> or
+              <a href="/products/compare/" class="font-semibold text-copper-dark hover:underline">compare models</a>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script is:inline>
+  (() => {
+    const form = document.getElementById('finder-form');
+    const results = document.getElementById('finder-results');
+    const status = document.getElementById('finder-status');
+    const submit = document.getElementById('finder-submit');
+    if (!form || !results) return;
+    const esc = (s) => String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      const payload = {
+        base: String(data.get('base') || ''),
+        priority: String(data.get('priority') || ''),
+        style: String(data.get('style') || ''),
+        coverage: String(data.get('coverage') || ''),
+        experience: String(data.get('experience') || ''),
+      };
+      if (submit) submit.disabled = true;
+      if (status) status.textContent = 'Finding your best matches…';
+      try {
+        const res = await fetch('/api/ai/recommend', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        if (!res.ok) throw new Error('Request failed');
+        const json = await res.json();
+        const recs = Array.isArray(json.recommendations) ? json.recommendations : [];
+        if (!recs.length) throw new Error('No results');
+        results.innerHTML = '<div class="mb-4 flex flex-wrap items-end justify-between gap-3"><div><p class="eyebrow">Your matches</p><h2 class="mt-1 font-display text-3xl">Recommended hair systems</h2></div><a href="/products/compare/" class="text-sm font-semibold text-copper-dark hover:underline">Compare models →</a></div><div class="grid gap-5 sm:grid-cols-2">' +
+          recs.map((r) => '<article class="card flex flex-col overflow-hidden"><a href="' + esc(r.url) + '" class="block overflow-hidden bg-white"><img src="' + esc(r.image) + '" alt="' + esc(r.name) + '" loading="lazy" class="aspect-[4/3] w-full object-cover" /></a><div class="flex flex-1 flex-col p-5"><p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">' + esc(r.collection) + '</p><h3 class="mt-1 font-display text-2xl leading-snug"><a href="' + esc(r.url) + '" class="hover:text-copper-dark">' + esc(r.name) + '</a></h3><p class="mt-2 text-sm leading-relaxed text-muted">' + esc(r.tagline) + '</p><ul class="mt-4 space-y-1.5 text-sm text-ink/80">' + (r.reasons || []).map((why) => '<li class="flex gap-2"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-copper"></span><span>' + esc(why) + '</span></li>').join('') + '</ul><div class="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4"><a href="' + esc(r.url) + '" class="hair-btn-primary !px-4 !py-2 text-sm">View details</a><a href="/contact/?product=' + encodeURIComponent(r.name) + '&subject=Product%20advice%20%26%20quote" class="text-sm font-semibold text-copper-dark hover:underline">Get a quote</a></div></div></article>').join('') +
+          '</div>';
+        if (status) status.textContent = 'Showing ' + recs.length + ' personalised matches. Need help deciding? Contact us for a free consultation.';
+      } catch {
+        if (status) status.textContent = 'Could not load recommendations. Please browse all hair systems or contact us for help.';
+      } finally {
+        if (submit) submit.disabled = false;
+      }
+    });
+  })();
+</script>

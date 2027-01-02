@@ -61,8 +61,8 @@ POST 字段（JSON 常见）：
 | POST | `/api/search` | `{ query, locale? }` | `{ results: [{score,title,url,snippet}], mode? }`；向量不可用时 keyword 兜底 |
 | POST | `/api/embed` | `{ text }` | `{ vectors, dimensions }`（需 Workers AI embedding） |
 | POST | `/api/reindex` | 请求头 `Authorization: Bearer <REINDEX_TOKEN>`；可带 `force/reset` | 分片/全量重建 Vectorize 索引（读取站点 `/ai-corpus.json` 与 `ai-corpus/<locale>.json`） |
-| POST/GET | `/api/ai/recommend` | `{ collection?: 'hybrid'|'mono'|'lace'|'skin' }` | `{ status:'ok', brand:'HAIR URBANE', collections, recommendations[] }` |
-| POST | `/api/ai/compare` | `{ skus: [slug/code/name] }` | `{ products, unknown }` |
+| POST/GET | `/api/ai/recommend` | `{ base/collection?, priority?, style?, experience?, coverage? }`（选项同选型器） | `{ status:'ok', brand:'HAIR URBANE', answers, collections, recommendations[] }`，recommendations 按匹配分排序并附 `reasons[]` |
+| POST | `/api/ai/compare` | `{ skus: [slug/code/name] }` | `{ products, unknown }`（与 `/products/compare/` 页面数据一致） |
 | POST | `/api/ai/compatibility` | `{ productIdOrSku }` | 兼容性/使用建议 |
 | POST | `/api/ai/calculate` | `{ productIdOrSku?, lengthIn?, widthIn? }` | `{ quoteRequired:true, product?, baseAreaSqIn?, note }` |
 | POST | `/api/ai/shopping-guide` | — | Hair system 选购步骤/链接 |

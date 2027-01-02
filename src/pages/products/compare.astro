@@ -1,0 +1,131 @@
+---
+import Layout from '~/layouts/HairLayout.astro';
+import { PRODUCTS, getCollection } from '~/data/hair/products';
+
+const products = PRODUCTS.map((p) => ({
+  slug: p.slug,
+  code: p.code,
+  name: p.name,
+  collectionKey: p.collection,
+  collection: getCollection(p.collection).name,
+  shortName: getCollection(p.collection).shortName,
+  tagline: p.tagline,
+  baseDesign: p.baseDesign,
+  density: p.density,
+  hairLength: p.hairLength,
+  hairType: p.hairType,
+  hairWave: p.hairWave,
+  hairStyle: p.hairStyle,
+  knotting: p.knotting || '—',
+  lifespan: p.lifespan || 'Depends on care and wear',
+  sizes: p.sizes,
+  image: `/images/products/${p.slug}/1.webp`,
+  url: `/products/${p.slug}/`,
+}));
+
+const jsonLd = [
+  {
+    '@type': 'WebPage',
+    name: 'Compare Hair Systems',
+    description: 'Compare up to four HAIR URBANE men\'s hair systems side by side — base design, density, hair length, type, sizes and features.',
+    url: 'https://hairurbane.com/products/compare/',
+  },
+];
+---
+
+<Layout title="Compare Men's Hair Systems" description="Compare up to four HAIR URBANE men's hair systems side by side: base design, density, hair length and type, sizes, knotting and lifespan." jsonLd={jsonLd}>
+  <section class="border-b border-line bg-cream-dark/60">
+    <div class="container-x py-14 lg:py-16">
+      <nav class="flex flex-wrap items-center gap-2 text-xs text-muted" aria-label="Breadcrumb">
+        <a class="hover:text-copper-dark" href="/">Home</a><span>/</span>
+        <a class="hover:text-copper-dark" href="/products/">Hair Systems</a><span>/</span>
+        <span class="text-ink">Compare</span>
+      </nav>
+      <p class="eyebrow mt-6">Side-by-side</p>
+      <h1 class="mt-2 max-w-3xl font-display text-5xl leading-[1.05] sm:text-6xl">Compare hair systems</h1>
+      <p class="mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
+        Select up to four HAIR URBANE systems and compare base construction, density, hair length, wave, sizes and
+        expected lifespan. Not sure which to compare? Try the
+        <a href="/find-your-hair-system/" class="font-semibold text-copper-dark hover:underline">Hair System Finder</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="container-x py-10">
+    <div class="card p-5 sm:p-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <h2 class="font-display text-2xl">Choose systems to compare</h2>
+        <div class="flex items-center gap-3 text-sm">
+          <span id="compare-count" class="text-muted">0 / 4 selected</span>
+          <button type="button" id="compare-clear" class="hair-btn-outline !px-4 !py-2 text-sm">Clear</button>
+        </div>
+      </div>
+      <div id="compare-picker" class="mt-5 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+        {products.map((p) => (
+          <label class="flex cursor-pointer items-center gap-3 rounded-xl border border-line bg-cream/50 px-3 py-2.5 text-sm transition hover:border-copper">
+            <input type="checkbox" data-slug={p.slug} class="h-4 w-4 accent-[#b4794b]" />
+            <span class="flex-1 leading-snug"><span class="font-semibold">{p.name}</span><span class="block text-xs text-muted">{p.shortName} · {p.baseDesign}</span></span>
+          </label>
+        ))}
+      </div>
+    </div>
+
+    <div id="compare-output" class="mt-8"></div>
+  </section>
+</Layout>
+
+<script type="application/json" id="hair-products-data" set:html={JSON.stringify(products)} />
+<script is:inline>
+  (() => {
+    const dataEl = document.getElementById('hair-products-data');
+    const picker = document.getElementById('compare-picker');
+    const output = document.getElementById('compare-output');
+    const countEl = document.getElementById('compare-count');
+    const clearBtn = document.getElementById('compare-clear');
+    if (!dataEl || !picker || !output) return;
+    const products = JSON.parse(dataEl.textContent || '[]');
+    const bySlug = Object.fromEntries(products.map((p) => [p.slug, p]));
+    const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const params = new URLSearchParams(location.search);
+    const initial = (params.get('slugs') || '').split(',').filter((s) => bySlug[s]).slice(0, 4);
+    const start = initial.length ? initial : ['australia', 'bio', 'french-lace'];
+    const selected = new Set(start);
+
+    function render() {
+      const chosen = [...selected].map((slug) => bySlug[slug]).filter(Boolean);
+      picker.querySelectorAll('input[data-slug]').forEach((el) => { el.checked = selected.has(el.dataset.slug); el.disabled = !selected.has(el.dataset.slug) && selected.size >= 4; });
+      if (countEl) countEl.textContent = selected.size + ' / 4 selected';
+      if (!chosen.length) {
+        output.innerHTML = '<div class="card p-8 text-center text-sm text-muted">Select at least one hair system above to start comparing.</div>';
+        return;
+      }
+      const rows = [
+        ['Base design', (p) => p.baseDesign],
+        ['Collection', (p) => p.collection],
+        ['Density', (p) => p.density],
+        ['Hair length', (p) => p.hairLength],
+        ['Hair type', (p) => p.hairType],
+        ['Wave', (p) => p.hairWave],
+        ['Hair style', (p) => p.hairStyle],
+        ['Knotting', (p) => p.knotting],
+        ['Sizes', (p) => p.sizes.join(', ')],
+        ['Expected lifespan', (p) => p.lifespan],
+      ];
+      output.innerHTML = '<div class="overflow-x-auto rounded-3xl border border-line bg-white"><table class="w-full min-w-[640px] border-collapse text-left text-sm"><thead><tr class="border-b border-line"><th class="w-40 px-4 py-4 text-xs font-semibold uppercase tracking-[0.14em] text-muted">Specification</th>' +
+        chosen.map((p) => '<th class="min-w-[200px] px-4 py-4 align-top"><div class="overflow-hidden rounded-xl bg-cream"><img src="' + esc(p.image) + '" alt="' + esc(p.name) + '" class="aspect-square w-full object-cover" loading="lazy" /></div><a href="' + esc(p.url) + '" class="mt-3 block font-display text-xl leading-snug hover:text-copper-dark">' + esc(p.name) + '</a><p class="mt-1 text-xs text-muted">' + esc(p.tagline) + '</p></th>').join('') +
+        '</tr></thead><tbody>' +
+        rows.map(([label, fn], idx) => '<tr class="' + (idx % 2 ? 'bg-cream/40' : 'bg-white') + ' border-b border-line last:border-0"><th scope="row" class="px-4 py-3 align-top text-xs font-semibold uppercase tracking-[0.12em] text-muted">' + esc(label) + '</th>' + chosen.map((p) => '<td class="px-4 py-3 align-top leading-relaxed text-ink/85">' + esc(fn(p)) + '</td>').join('') + '</tr>').join('') +
+        '</tbody></table></div>';
+    }
+    picker.addEventListener('change', (e) => {
+      const input = e.target;
+      if (!(input instanceof HTMLInputElement) || !input.dataset.slug) return;
+      const slug = input.dataset.slug;
+      if (input.checked) { if (selected.size >= 4) { input.checked = false; return; } selected.add(slug); }
+      else selected.delete(slug);
+      render();
+    });
+    if (clearBtn) clearBtn.addEventListener('click', () => { selected.clear(); render(); });
+    render();
+  })();
+</script>

@@ -203,7 +203,10 @@
     "ai.hint2": "How to choose a system?",
     "ai.hint2q": "How do I choose the right hair system for me?",
     "ai.hint3q": "How do I wash and care for my hair system?",
-    "ai.hint4q": "How do I place a custom hair system order?"
+    "ai.hint4q": "How do I place a custom hair system order?",
+    "nav.findYourHairSystem": "Hair System Finder",
+    "nav.compareHairSystems": "Compare Hair Systems",
+    "nav.systemSpecs": "Specs & Sizes"
   },
   "de": {
     "v2.problem": "Das Problem",
@@ -409,7 +412,10 @@
     "ai.hint2": "Wie wählt man ein System aus?",
     "ai.hint2q": "Wie wähle ich das richtige Haarsystem für mich aus?",
     "ai.hint3q": "Wie wasche und pflege ich mein Haarsystem?",
-    "ai.hint4q": "Wie gebe ich eine Bestellung für ein individuelles Haarsystem auf?"
+    "ai.hint4q": "Wie gebe ich eine Bestellung für ein individuelles Haarsystem auf?",
+    "nav.findYourHairSystem": "Haarsystem-Finder",
+    "nav.compareHairSystems": "Vergleichen Sie Haarsysteme",
+    "nav.systemSpecs": "Spezifikationen und Größen"
   },
   "pt": {
     "nav.products": "Produtos",
@@ -615,7 +621,10 @@
     "ai.hint2": "Como escolher um sistema?",
     "ai.hint2q": "Como escolho o sistema capilar certo para mim?",
     "ai.hint3q": "Como lavo e cuido do meu sistema capilar?",
-    "ai.hint4q": "Como faço um pedido de sistema capilar personalizado?"
+    "ai.hint4q": "Como faço um pedido de sistema capilar personalizado?",
+    "nav.findYourHairSystem": "Localizador de sistema capilar",
+    "nav.compareHairSystems": "Compare sistemas capilares",
+    "nav.systemSpecs": "Especificações e tamanhos"
   },
   "fr": {
     "v2.problem": "Le problème",
@@ -821,7 +830,10 @@
     "ai.hint2": "Comment choisir un système ?",
     "ai.hint2q": "Comment choisir le système capillaire qui me convient ?",
     "ai.hint3q": "Comment laver et entretenir mon système capillaire ?",
-    "ai.hint4q": "Comment puis-je passer une commande de système capillaire personnalisé ?"
+    "ai.hint4q": "Comment puis-je passer une commande de système capillaire personnalisé ?",
+    "nav.findYourHairSystem": "Recherche de système capillaire",
+    "nav.compareHairSystems": "Comparez les systèmes capillaires",
+    "nav.systemSpecs": "Spécifications et tailles"
   },
   "es": {
     "nav.products": "Productos",
@@ -1027,7 +1039,10 @@
     "ai.hint2": "¿Cómo elegir un sistema?",
     "ai.hint2q": "¿Cómo elijo el sistema capilar adecuado para mí?",
     "ai.hint3q": "¿Cómo lavo y cuido mi sistema capilar?",
-    "ai.hint4q": "¿Cómo hago un pedido de sistema capilar personalizado?"
+    "ai.hint4q": "¿Cómo hago un pedido de sistema capilar personalizado?",
+    "nav.findYourHairSystem": "Buscador de sistemas capilares",
+    "nav.compareHairSystems": "Comparar sistemas capilares",
+    "nav.systemSpecs": "Especificaciones y tamaños"
   },
   "it": {
     "nav.products": "Prodotti",
@@ -1233,7 +1248,10 @@
     "ai.hint2": "Come scegliere un sistema?",
     "ai.hint2q": "Come scelgo l'impianto capillare giusto per me?",
     "ai.hint3q": "Come lavo e mi prendo cura del mio sistema capillare?",
-    "ai.hint4q": "Come posso effettuare un ordine di sistema capillare personalizzato?"
+    "ai.hint4q": "Come posso effettuare un ordine di sistema capillare personalizzato?",
+    "nav.findYourHairSystem": "Trova sistema capillare",
+    "nav.compareHairSystems": "Confronta i sistemi di capelli",
+    "nav.systemSpecs": "Specifiche e dimensioni"
   },
   "ru": {
     "nav.products": "Товары",
@@ -1439,7 +1457,10 @@
     "ai.hint2": "Как выбрать систему?",
     "ai.hint2q": "Как выбрать подходящую мне систему волос?",
     "ai.hint3q": "Как мыть волосы и ухаживать за ними?",
-    "ai.hint4q": "Как разместить заказ на индивидуальную систему для волос?"
+    "ai.hint4q": "Как разместить заказ на индивидуальную систему для волос?",
+    "nav.findYourHairSystem": "Поиск системы волос",
+    "nav.compareHairSystems": "Сравнить системы волос",
+    "nav.systemSpecs": "Характеристики и размеры"
   },
   "pl": {
     "nav.products": "Produkty",
@@ -1645,7 +1666,10 @@
     "ai.hint2": "Jak wybrać system?",
     "ai.hint2q": "Jak wybrać odpowiedni dla siebie system pielęgnacji włosów?",
     "ai.hint3q": "Jak myć i pielęgnować włosy?",
-    "ai.hint4q": "Jak złożyć zamówienie na indywidualny system pielęgnacji włosów?"
+    "ai.hint4q": "Jak złożyć zamówienie na indywidualny system pielęgnacji włosów?",
+    "nav.findYourHairSystem": "Wyszukiwarka systemów włosów",
+    "nav.compareHairSystems": "Porównaj systemy do włosów",
+    "nav.systemSpecs": "Dane techniczne i rozmiary"
   },
   "ar": {
     "nav.products": "المنتجات",
@@ -1851,7 +1875,10 @@
     "ai.hint2": "كيفية اختيار النظام؟",
     "ai.hint2q": "كيف أختار نظام الشعر المناسب لي؟",
     "ai.hint3q": "كيف أغسل نظام شعري وأعتني به؟",
-    "ai.hint4q": "كيف أقوم بطلب نظام شعر مخصص؟"
+    "ai.hint4q": "كيف أقوم بطلب نظام شعر مخصص؟",
+    "nav.findYourHairSystem": "مكتشف نظام الشعر",
+    "nav.compareHairSystems": "قارن أنظمة الشعر",
+    "nav.systemSpecs": "المواصفات والأحجام"
   },
   "nl": {
     "nav.products": "Producten",
@@ -2057,7 +2084,10 @@
     "ai.hint2": "Hoe kies je een systeem?",
     "ai.hint2q": "Hoe kies ik het juiste haarsysteem voor mij?",
     "ai.hint3q": "Hoe was en verzorg ik mijn haarsysteem?",
-    "ai.hint4q": "Hoe plaats ik een bestelling voor een op maat gemaakt haarsysteem?"
+    "ai.hint4q": "Hoe plaats ik een bestelling voor een op maat gemaakt haarsysteem?",
+    "nav.findYourHairSystem": "Haarsysteemzoeker",
+    "nav.compareHairSystems": "Vergelijk haarsystemen",
+    "nav.systemSpecs": "Specificaties en maten"
   },
   "sv": {
     "nav.products": "Produkter",
@@ -2263,7 +2293,10 @@
     "ai.hint2": "Hur väljer man ett system?",
     "ai.hint2q": "Hur väljer jag rätt hårsystem för mig?",
     "ai.hint3q": "Hur tvättar och vårdar jag mitt hårsystem?",
-    "ai.hint4q": "Hur gör jag en beställning av ett anpassat hårsystem?"
+    "ai.hint4q": "Hur gör jag en beställning av ett anpassat hårsystem?",
+    "nav.findYourHairSystem": "Hårsystemsökare",
+    "nav.compareHairSystems": "Jämför hårsystem",
+    "nav.systemSpecs": "Specifikationer & storlekar"
   },
   "no": {
     "nav.products": "Produkter",
@@ -2469,7 +2502,10 @@
     "ai.hint2": "Hvordan velge et system?",
     "ai.hint2q": "Hvordan velger jeg riktig hårsystem for meg?",
     "ai.hint3q": "Hvordan vasker og pleier jeg hårsystemet mitt?",
-    "ai.hint4q": "Hvordan legger jeg inn en tilpasset hårsystembestilling?"
+    "ai.hint4q": "Hvordan legger jeg inn en tilpasset hårsystembestilling?",
+    "nav.findYourHairSystem": "Hårsystemsøker",
+    "nav.compareHairSystems": "Sammenlign hårsystemer",
+    "nav.systemSpecs": "Spesifikasjoner og størrelser"
   },
   "el": {
     "nav.products": "Προϊόντα",
@@ -2675,7 +2711,10 @@
     "ai.hint2": "Πώς να επιλέξετε ένα σύστημα;",
     "ai.hint2q": "Πώς επιλέγω το σωστό σύστημα μαλλιών για εμένα;",
     "ai.hint3q": "Πώς λούζομαι και φροντίζω το σύστημα των μαλλιών μου;",
-    "ai.hint4q": "Πώς μπορώ να κάνω μια παραγγελία προσαρμοσμένου συστήματος μαλλιών;"
+    "ai.hint4q": "Πώς μπορώ να κάνω μια παραγγελία προσαρμοσμένου συστήματος μαλλιών;",
+    "nav.findYourHairSystem": "Ανιχνευτής συστήματος μαλλιών",
+    "nav.compareHairSystems": "Συγκρίνετε συστήματα μαλλιών",
+    "nav.systemSpecs": "Προδιαγραφές & Μεγέθη"
   },
   "fi": {
     "nav.products": "Tuotteet",
@@ -2881,7 +2920,10 @@
     "ai.hint2": "Kuinka valita järjestelmä?",
     "ai.hint2q": "Kuinka valitsen itselleni oikean hiusjärjestelmän?",
     "ai.hint3q": "Kuinka pesen ja hoidan hiusjärjestelmääni?",
-    "ai.hint4q": "Kuinka teen mukautetun hiusjärjestelmän tilauksen?"
+    "ai.hint4q": "Kuinka teen mukautetun hiusjärjestelmän tilauksen?",
+    "nav.findYourHairSystem": "Hair System Finder",
+    "nav.compareHairSystems": "Vertaa hiusjärjestelmiä",
+    "nav.systemSpecs": "Tekniset tiedot ja koot"
   },
   "da": {
     "nav.products": "Produkter",
@@ -3087,7 +3129,10 @@
     "ai.hint2": "Hvordan vælger man et system?",
     "ai.hint2q": "Hvordan vælger jeg det rigtige hårsystem til mig?",
     "ai.hint3q": "Hvordan vasker og plejer jeg mit hårsystem?",
-    "ai.hint4q": "Hvordan afgiver jeg en tilpasset hårsystembestilling?"
+    "ai.hint4q": "Hvordan afgiver jeg en tilpasset hårsystembestilling?",
+    "nav.findYourHairSystem": "Hårsystemfinder",
+    "nav.compareHairSystems": "Sammenlign hårsystemer",
+    "nav.systemSpecs": "Specifikationer og størrelser"
   },
   "th": {
     "nav.signIn": "เข้าสู่ระบบ",
@@ -3293,7 +3338,10 @@
     "ai.hint2": "จะเลือกระบบอย่างไร?",
     "ai.hint2q": "ฉันจะเลือกระบบเส้นผมที่เหมาะกับฉันได้อย่างไร?",
     "ai.hint3q": "ฉันจะสระและดูแลระบบเส้นผมของฉันได้อย่างไร?",
-    "ai.hint4q": "ฉันจะสั่งซื้อระบบทำผมแบบกำหนดเองได้อย่างไร?"
+    "ai.hint4q": "ฉันจะสั่งซื้อระบบทำผมแบบกำหนดเองได้อย่างไร?",
+    "nav.findYourHairSystem": "เครื่องมือค้นหาระบบเส้นผม",
+    "nav.compareHairSystems": "เปรียบเทียบระบบเส้นผม",
+    "nav.systemSpecs": "ข้อมูลจำเพาะและขนาด"
   },
   "tr": {
     "nav.signIn": "Giriş Yap",
@@ -3499,7 +3547,10 @@
     "ai.hint2": "Bir sistem nasıl seçilir?",
     "ai.hint2q": "Kendim için doğru saç sistemini nasıl seçerim?",
     "ai.hint3q": "Saç sistemimi nasıl yıkayıp bakımını yaparım?",
-    "ai.hint4q": "Kişiye özel saç sistemi siparişini nasıl verebilirim?"
+    "ai.hint4q": "Kişiye özel saç sistemi siparişini nasıl verebilirim?",
+    "nav.findYourHairSystem": "Saç Sistemi Bulucu",
+    "nav.compareHairSystems": "Saç Sistemlerini Karşılaştırın",
+    "nav.systemSpecs": "Özellikler ve Boyutlar"
   },
   "id": {
     "nav.signIn": "Masuk",
@@ -3705,7 +3756,10 @@
     "ai.hint2": "Bagaimana cara memilih sistem?",
     "ai.hint2q": "Bagaimana cara memilih sistem rambut yang tepat untuk saya?",
     "ai.hint3q": "Bagaimana cara mencuci dan merawat sistem rambut saya?",
-    "ai.hint4q": "Bagaimana cara melakukan pemesanan sistem rambut khusus?"
+    "ai.hint4q": "Bagaimana cara melakukan pemesanan sistem rambut khusus?",
+    "nav.findYourHairSystem": "Pencari Sistem Rambut",
+    "nav.compareHairSystems": "Bandingkan Sistem Rambut",
+    "nav.systemSpecs": "Spesifikasi & Ukuran"
   },
   "cs": {
     "nav.signIn": "Přihlásit se",
@@ -3911,7 +3965,10 @@
     "ai.hint2": "Jak vybrat systém?",
     "ai.hint2q": "Jak si mohu vybrat ten správný vlasový systém pro mě?",
     "ai.hint3q": "Jak se umývám a pečuji o svůj vlasový systém?",
-    "ai.hint4q": "Jak mohu zadat objednávku vlasového systému na míru?"
+    "ai.hint4q": "Jak mohu zadat objednávku vlasového systému na míru?",
+    "nav.findYourHairSystem": "Hair System Finder",
+    "nav.compareHairSystems": "Porovnejte vlasové systémy",
+    "nav.systemSpecs": "Specifikace a velikosti"
   },
   "hr": {
     "nav.signIn": "Prijava",
@@ -4117,7 +4174,10 @@
     "ai.hint2": "Kako odabrati sustav?",
     "ai.hint2q": "Kako odabrati pravi sustav kose za sebe?",
     "ai.hint3q": "Kako da perem i njegujem svoj sustav kose?",
-    "ai.hint4q": "Kako mogu naručiti prilagođeni sustav kose?"
+    "ai.hint4q": "Kako mogu naručiti prilagođeni sustav kose?",
+    "nav.findYourHairSystem": "Tragač za sustav kose",
+    "nav.compareHairSystems": "Usporedite sustave za kosu",
+    "nav.systemSpecs": "Specifikacije i veličine"
   },
   "hu": {
     "nav.signIn": "Bejelentkezés",
@@ -4323,7 +4383,10 @@
     "ai.hint2": "Hogyan válasszunk rendszert?",
     "ai.hint2q": "Hogyan válasszam ki a számomra megfelelő hajrendszert?",
     "ai.hint3q": "Hogyan mossam és ápoljam a hajrendszeremet?",
-    "ai.hint4q": "Hogyan rendelhetek egyedi hajrendszert?"
+    "ai.hint4q": "Hogyan rendelhetek egyedi hajrendszert?",
+    "nav.findYourHairSystem": "Hajrendszer kereső",
+    "nav.compareHairSystems": "Hasonlítsa össze a hajrendszereket",
+    "nav.systemSpecs": "Műszaki adatok és méretek"
   },
   "ro": {
     "nav.signIn": "Autentificare",
@@ -4529,7 +4592,10 @@
     "ai.hint2": "Cum să alegi un sistem?",
     "ai.hint2q": "Cum aleg sistemul de păr potrivit pentru mine?",
     "ai.hint3q": "Cum îmi spăl și îngrijesc sistemul de păr?",
-    "ai.hint4q": "Cum plasez o comandă de sistem de păr personalizat?"
+    "ai.hint4q": "Cum plasez o comandă de sistem de păr personalizat?",
+    "nav.findYourHairSystem": "Găsitorul sistemului de păr",
+    "nav.compareHairSystems": "Comparați sistemele de păr",
+    "nav.systemSpecs": "Specificații și dimensiuni"
   },
   "sk": {
     "nav.signIn": "Prihlásiť sa",
@@ -4735,7 +4801,10 @@
     "ai.hint2": "Ako si vybrať systém?",
     "ai.hint2q": "Ako si vyberiem ten správny vlasový systém pre mňa?",
     "ai.hint3q": "Ako si umývam vlasový systém a ako sa oň starám?",
-    "ai.hint4q": "Ako môžem zadať objednávku vlasového systému na mieru?"
+    "ai.hint4q": "Ako môžem zadať objednávku vlasového systému na mieru?",
+    "nav.findYourHairSystem": "Vyhľadávač vlasového systému",
+    "nav.compareHairSystems": "Porovnajte vlasové systémy",
+    "nav.systemSpecs": "Špecifikácie a veľkosti"
   },
   "bg": {
     "nav.signIn": "Вход",
@@ -4941,7 +5010,10 @@
     "ai.hint2": "Как да изберем система?",
     "ai.hint2q": "Как да избера правилната система за коса за мен?",
     "ai.hint3q": "Как да мия и да се грижа за моята система за коса?",
-    "ai.hint4q": "Как да направя поръчка на персонализирана система за коса?"
+    "ai.hint4q": "Как да направя поръчка на персонализирана система за коса?",
+    "nav.findYourHairSystem": "Търсач на система за коса",
+    "nav.compareHairSystems": "Сравнете системи за коса",
+    "nav.systemSpecs": "Спецификации и размери"
   },
   "sl": {
     "nav.signIn": "Prijava",
@@ -5147,7 +5219,10 @@
     "ai.hint2": "Kako izbrati sistem?",
     "ai.hint2q": "Kako naj izberem pravi lasni sistem zase?",
     "ai.hint3q": "Kako si umivam in negujem svoj lasni sistem?",
-    "ai.hint4q": "Kako oddam naročilo lasnega sistema po meri?"
+    "ai.hint4q": "Kako oddam naročilo lasnega sistema po meri?",
+    "nav.findYourHairSystem": "Iskalnik lasnega sistema",
+    "nav.compareHairSystems": "Primerjajte lasne sisteme",
+    "nav.systemSpecs": "Specifikacije in velikosti"
   },
   "sr": {
     "nav.signIn": "Prijava",
@@ -5353,7 +5428,10 @@
     "ai.hint2": "Како одабрати систем?",
     "ai.hint2q": "Како да изаберем прави систем косе за мене?",
     "ai.hint3q": "Како да перем и негујем свој систем косе?",
-    "ai.hint4q": "Како да наручим прилагођени систем за косу?"
+    "ai.hint4q": "Како да наручим прилагођени систем за косу?",
+    "nav.findYourHairSystem": "Финдер система за косу",
+    "nav.compareHairSystems": "Упоредите системе за косу",
+    "nav.systemSpecs": "Спецификације и величине"
   },
   "lt": {
     "nav.signIn": "Prisijungti",
@@ -5559,7 +5637,10 @@
     "ai.hint2": "Kaip pasirinkti sistemą?",
     "ai.hint2q": "Kaip išsirinkti sau tinkamą plaukų sistemą?",
     "ai.hint3q": "Kaip plauti ir prižiūrėti plaukų sistemą?",
-    "ai.hint4q": "Kaip pateikti individualų plaukų sistemos užsakymą?"
+    "ai.hint4q": "Kaip pateikti individualų plaukų sistemos užsakymą?",
+    "nav.findYourHairSystem": "Plaukų sistemos ieškiklis",
+    "nav.compareHairSystems": "Palyginkite plaukų sistemas",
+    "nav.systemSpecs": "Specifikacijos ir dydžiai"
   },
   "lv": {
     "nav.signIn": "Pieteikties",
@@ -5765,7 +5846,10 @@
     "ai.hint2": "Kā izvēlēties sistēmu?",
     "ai.hint2q": "Kā izvēlēties sev piemērotāko matu sistēmu?",
     "ai.hint3q": "Kā es varu mazgāt un kopt savu matu sistēmu?",
-    "ai.hint4q": "Kā es varu veikt pielāgotu matu sistēmas pasūtījumu?"
+    "ai.hint4q": "Kā es varu veikt pielāgotu matu sistēmas pasūtījumu?",
+    "nav.findYourHairSystem": "Matu sistēmas meklētājs",
+    "nav.compareHairSystems": "Salīdziniet matu sistēmas",
+    "nav.systemSpecs": "Specifikācijas un izmēri"
   },
   "et": {
     "nav.signIn": "Logi sisse",
@@ -5971,7 +6055,10 @@
     "ai.hint2": "Kuidas valida süsteemi?",
     "ai.hint2q": "Kuidas valida endale sobiv juuksesüsteem?",
     "ai.hint3q": "Kuidas ma oma juuksesüsteemi pesen ja hooldan?",
-    "ai.hint4q": "Kuidas teha kohandatud juuksesüsteemi tellimust?"
+    "ai.hint4q": "Kuidas teha kohandatud juuksesüsteemi tellimust?",
+    "nav.findYourHairSystem": "Juuksesüsteemi leidja",
+    "nav.compareHairSystems": "Võrrelge juuksesüsteeme",
+    "nav.systemSpecs": "Tehnilised andmed ja suurused"
   },
   "he": {
     "nav.signIn": "התחברות",
@@ -6177,7 +6264,10 @@
     "ai.hint2": "איך בוחרים מערכת?",
     "ai.hint2q": "איך אני בוחר את מערכת השיער המתאימה לי?",
     "ai.hint3q": "איך אני שוטף ומטפל במערכת השיער שלי?",
-    "ai.hint4q": "כיצד אוכל לבצע הזמנה של מערכת שיער מותאמת אישית?"
+    "ai.hint4q": "כיצד אוכל לבצע הזמנה של מערכת שיער מותאמת אישית?",
+    "nav.findYourHairSystem": "מאתר מערכת שיער",
+    "nav.compareHairSystems": "השווה בין מערכות שיער",
+    "nav.systemSpecs": "מפרט וגדלים"
   },
   "ms": {
     "nav.signIn": "Log Masuk",
@@ -6383,7 +6473,10 @@
     "ai.hint2": "Bagaimana untuk memilih sistem?",
     "ai.hint2q": "Bagaimanakah saya memilih sistem rambut yang sesuai untuk saya?",
     "ai.hint3q": "Bagaimanakah saya membasuh dan menjaga sistem rambut saya?",
-    "ai.hint4q": "Bagaimanakah cara saya membuat pesanan sistem rambut tersuai?"
+    "ai.hint4q": "Bagaimanakah cara saya membuat pesanan sistem rambut tersuai?",
+    "nav.findYourHairSystem": "Hair System Finder",
+    "nav.compareHairSystems": "Bandingkan Sistem Rambut",
+    "nav.systemSpecs": "Spesifikasi & Saiz"
   },
   "tl": {
     "nav.signIn": "Mag-sign In",
@@ -6589,7 +6682,10 @@
     "ai.hint2": "Paano pumili ng isang sistema?",
     "ai.hint2q": "Paano ko pipiliin ang tamang sistema ng buhok para sa akin?",
     "ai.hint3q": "Paano ko hugasan at aalagaan ang aking sistema ng buhok?",
-    "ai.hint4q": "Paano ako maglalagay ng custom na hair system order?"
+    "ai.hint4q": "Paano ako maglalagay ng custom na hair system order?",
+    "nav.findYourHairSystem": "Tagahanap ng Sistema ng Buhok",
+    "nav.compareHairSystems": "Paghambingin ang Mga Sistema ng Buhok",
+    "nav.systemSpecs": "Mga Detalye at Sukat"
   },
   "kk": {
     "nav.products": "Өнімдер",
@@ -6795,7 +6891,10 @@
     "ai.hint2": "Жүйені қалай таңдауға болады?",
     "ai.hint2q": "Мен үшін дұрыс шаш жүйесін қалай таңдауға болады?",
     "ai.hint3q": "Шаш жүйесін қалай жуамын және күтемін?",
-    "ai.hint4q": "Арнайы шаш жүйесіне қалай тапсырыс беруге болады?"
+    "ai.hint4q": "Арнайы шаш жүйесіне қалай тапсырыс беруге болады?",
+    "nav.findYourHairSystem": "Шаш жүйесін іздеу құралы",
+    "nav.compareHairSystems": "Шаш жүйелерін салыстырыңыз",
+    "nav.systemSpecs": "Ерекшеліктер мен өлшемдер"
   },
   "uz": {
     "nav.products": "Mahsulotlar",
@@ -7001,7 +7100,10 @@
     "ai.hint2": "Tizimni qanday tanlash mumkin?",
     "ai.hint2q": "Men uchun to'g'ri soch tizimini qanday tanlash mumkin?",
     "ai.hint3q": "Soch tizimini qanday yuvish va parvarish qilish kerak?",
-    "ai.hint4q": "Maxsus soch tizimiga qanday buyurtma berishim mumkin?"
+    "ai.hint4q": "Maxsus soch tizimiga qanday buyurtma berishim mumkin?",
+    "nav.findYourHairSystem": "Soch tizimini topuvchi",
+    "nav.compareHairSystems": "Soch tizimlarini solishtiring",
+    "nav.systemSpecs": "Xususiyatlari va o'lchamlari"
   },
   "uk": {
     "nav.products": "Продукти",
@@ -7207,7 +7309,10 @@
     "ai.hint2": "Як вибрати систему?",
     "ai.hint2q": "Як вибрати правильну для себе систему волосся?",
     "ai.hint3q": "Як мити та доглядати за системою волосся?",
-    "ai.hint4q": "Як розмістити індивідуальне замовлення системи волосся?"
+    "ai.hint4q": "Як розмістити індивідуальне замовлення системи волосся?",
+    "nav.findYourHairSystem": "Пошук системи волосся",
+    "nav.compareHairSystems": "Порівняти системи волосся",
+    "nav.systemSpecs": "Характеристики та розміри"
   },
   "az": {
     "nav.products": "Məhsullar",
@@ -7413,7 +7518,10 @@
     "ai.hint2": "Sistemi necə seçmək olar?",
     "ai.hint2q": "Özüm üçün düzgün saç sistemini necə seçə bilərəm?",
     "ai.hint3q": "Saç sistemimi necə yumalı və ona qulluq etməliyəm?",
-    "ai.hint4q": "Fərdi saç sistemi sifarişini necə yerləşdirə bilərəm?"
+    "ai.hint4q": "Fərdi saç sistemi sifarişini necə yerləşdirə bilərəm?",
+    "nav.findYourHairSystem": "Saç Sistemi Axtarıcı",
+    "nav.compareHairSystems": "Saç sistemlərini müqayisə edin",
+    "nav.systemSpecs": "Xüsusiyyətlər və Ölçülər"
   },
   "fa": {
     "nav.products": "محصولات",
@@ -7619,6 +7727,9 @@
     "ai.hint2": "چگونه یک سیستم را انتخاب کنیم؟",
     "ai.hint2q": "چگونه سیستم موی مناسب خود را انتخاب کنم؟",
     "ai.hint3q": "چگونه سیستم موهایم را بشویم و از آن مراقبت کنم؟",
-    "ai.hint4q": "چگونه می توانم یک سفارش سفارشی سیستم مو انجام دهم؟"
+    "ai.hint4q": "چگونه می توانم یک سفارش سفارشی سیستم مو انجام دهم؟",
+    "nav.findYourHairSystem": "سیستم یاب مو",
+    "nav.compareHairSystems": "مقایسه سیستم های مو",
+    "nav.systemSpecs": "مشخصات و اندازه ها"
   }
 }
