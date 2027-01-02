@@ -43,5 +43,7 @@ export const GET: APIRoute = ({ props }) => {
   lines.push(`- Collection: ${SITE.domain}/collections/${collection.slug}/`);
   lines.push(`- Contact: ${SITE.domain}/contact/`);
   lines.push('');
+  lines.push(`Source: ${SITE.domain}/products/${p.slug}/`);
+  lines.push('');
   return new Response(lines.join('\n'), { headers: { 'Content-Type': 'text/markdown; charset=utf-8' } });
 };

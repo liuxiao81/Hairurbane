@@ -1,4 +1,30 @@
 User-agent: *
 Allow: /
+Disallow: /keystatic/
+Disallow: /admin/
+Disallow: /api/
+Disallow: /account/
+Disallow: /cart/
+Disallow: /checkout/
+Disallow: /login/
+Disallow: /register/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /keystatic/
+Disallow: /admin/
+Disallow: /api/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /keystatic/
+Disallow: /admin/
+Disallow: /api/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /keystatic/
+Disallow: /admin/
+Disallow: /api/
 
 Sitemap: https://hairurbane.com/sitemap-index.xml

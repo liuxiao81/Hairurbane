@@ -77,6 +77,12 @@ function translateMain(html, dict) {
   }
   return { html: html.slice(0, m.index) + m[1] + out.join('') + m[3] + html.slice(m.index + m[0].length), count };
 }
+function clipDescription(s) {
+  if (s.length <= 160) return s;
+  const cut = s.slice(0, 159);
+  const lastSpace = cut.lastIndexOf(' ');
+  return (lastSpace > 100 ? cut.slice(0, lastSpace) : cut) + '…';
+}
 function translateHead(html, dict) {
   let count = 0;
   html = html.replace(/(<title[^>]*>)([\s\S]*?)(<\/title>)/i, (all, open, text, close) => {
@@ -95,7 +101,11 @@ function translateHead(html, dict) {
       const norm = normalize(tm[1]);
       if (norm && trLookup(dict, norm)) {
         count++;
-        return tag.replace(/content="[^"]*"/i, `content="${escapeAttr(trLookup(dict, norm))}"`);
+        const metaKey = tag.match(/(?:name|property)="([^"]+)"/i)?.[1] || '';
+        const value = metaKey === 'description' || metaKey === 'og:description' || metaKey === 'twitter:description'
+          ? clipDescription(trLookup(dict, norm))
+          : trLookup(dict, norm);
+        return tag.replace(/content="[^"]*"/i, `content="${escapeAttr(value)}"`);
       }
       return tag;
     }
