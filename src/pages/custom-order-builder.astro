@@ -1,0 +1,224 @@
+---
+import Layout from '~/layouts/HairLayout.astro';
+import { COLLECTIONS, PRODUCTS } from '~/data/hair/products';
+import { HAIR_COLORS } from '~/data/hair/colors';
+
+const builderData = {
+  products: PRODUCTS.map((p) => ({ slug: p.slug, name: p.name, collection: p.collection, code: p.code })),
+  collections: COLLECTIONS.map((c) => ({ key: c.key, name: c.name })),
+  colors: HAIR_COLORS.map((c) => ({ code: c.code, label: c.label, family: c.family })),
+};
+
+const jsonLd = [
+  {
+    '@type': 'WebPage',
+    name: 'Custom Hair System Builder',
+    description: 'Build your custom HAIR URBANE hair system specification — base family, base size, 64 hair colors, density, hair length, wave and quantity.',
+    url: 'https://hairurbane.com/custom-order-builder/',
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://hairurbane.com/' },
+      { '@type': 'ListItem', position: 2, name: 'Custom Order', item: 'https://hairurbane.com/custom-order/' },
+      { '@type': 'ListItem', position: 3, name: 'Custom Order Builder', item: 'https://hairurbane.com/custom-order-builder/' },
+    ],
+  },
+];
+---
+
+<Layout title="Custom Hair System Builder" description="Configure your custom men's hair system: base family, size, hair color, density, length, wave and quantity — then send your spec to HAIR URBANE for a quote." jsonLd={jsonLd}>
+  <section class="border-b border-line bg-cream-dark/60">
+    <div class="container-x py-14 lg:py-16">
+      <nav class="flex flex-wrap items-center gap-2 text-xs text-muted" aria-label="Breadcrumb">
+        <a class="hover:text-copper-dark" href="/">Home</a><span>/</span>
+        <a class="hover:text-copper-dark" href="/custom-order/">Custom Order</a><span>/</span>
+        <span class="text-ink">Builder</span>
+      </nav>
+      <p class="eyebrow mt-6">Custom Order Builder</p>
+      <h1 class="mt-2 max-w-3xl font-display text-5xl leading-[1.05] sm:text-6xl">Build your custom hair system</h1>
+      <p class="mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
+        Choose a base family and model, then set size, one of 64 natural colors, density, length, wave and quantity.
+        We will turn your specification into a clear inquiry for our team to confirm and quote.
+      </p>
+    </div>
+  </section>
+
+  <section class="container-x py-12">
+    <div class="grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
+      <form id="builder-form" class="card p-6 sm:p-8">
+        <h2 class="font-display text-2xl">Specification</h2>
+        <div class="mt-5 grid gap-4 sm:grid-cols-2">
+          <label class="block text-sm">
+            <span class="font-semibold">Base family</span>
+            <select name="collection" id="builder-collection" class="mt-1.5 w-full rounded-xl border border-line bg-cream/60 px-4 py-3 text-sm outline-none focus:border-copper focus:bg-white">
+              <option value="">Any / not sure yet</option>
+              {COLLECTIONS.map((c) => <option value={c.key}>{c.name}</option>)}
+            </select>
+          </label>
+          <label class="block text-sm">
+            <span class="font-semibold">Model (optional)</span>
+            <select name="product" id="builder-product" class="mt-1.5 w-full rounded-xl border border-line bg-cream/60 px-4 py-3 text-sm outline-none focus:border-copper focus:bg-white">
+              <option value="">Recommend for me</option>
+              {PRODUCTS.map((p) => <option value={p.name} data-collection={p.collection}>{p.name}</option>)}
+            </select>
+          </label>
+          <label class="block text-sm">
+            <span class="font-semibold">Base size</span>
+            <select name="size" id="builder-size" class="mt-1.5 w-full rounded-xl border border-line bg-cream/60 px-4 py-3 text-sm outline-none focus:border-copper focus:bg-white">
+              <option value="">Not sure / advise me</option>
+              <option value='6"x8"'>6"x8"</option>
+              <option value='6"x9"'>6"x9"</option>
+              <option value='7"x9"'>7"x9"</option>
+              <option value='8"x10"'>8"x10"</option>
+              <option value="Custom size">Custom size</option>
+            </select>
+          </label>
+          <label class="block text-sm">
+            <span class="font-semibold">Hair color</span>
+            <select name="color" id="builder-color" class="mt-1.5 w-full rounded-xl border border-line bg-cream/60 px-4 py-3 text-sm outline-none focus:border-copper focus:bg-white">
+              <option value="">Not sure / match my hair</option>
+              {HAIR_COLORS.map((c) => <option value={`${c.code} — ${c.label}`}>#{c.code} — {c.label}</option>)}
+            </select>
+          </label>
+          <label class="block text-sm">
+            <span class="font-semibold">Density</span>
+            <select name="density" id="builder-density" class="mt-1.5 w-full rounded-xl border border-line bg-cream/60 px-4 py-3 text-sm outline-none focus:border-copper focus:bg-white">
+              <option value="">Advise me</option>
+              <option value="110%">110% — light</option>
+              <option value="120%">120% — natural everyday</option>
+              <option value="130%">130% — medium volume</option>
+              <option value="140%">140% — fuller</option>
+              <option value="150%">150% — maximum</option>
+            </select>
+          </label>
+          <label class="block text-sm">
+            <span class="font-semibold">Hair length</span>
+            <select name="length" id="builder-length" class="mt-1.5 w-full rounded-xl border border-line bg-cream/60 px-4 py-3 text-sm outline-none focus:border-copper focus:bg-white">
+              <option value="">Advise me</option>
+              <option value='4"'>4"</option>
+              <option value='5"'>5"</option>
+              <option value='6"'>6"</option>
+              <option value='8"'>8"</option>
+              <option value='10"'>10"</option>
+            </select>
+          </label>
+          <label class="block text-sm">
+            <span class="font-semibold">Wave / texture</span>
+            <select name="wave" id="builder-wave" class="mt-1.5 w-full rounded-xl border border-line bg-cream/60 px-4 py-3 text-sm outline-none focus:border-copper focus:bg-white">
+              <option value="">Advise me</option>
+              <option value="Straight">Straight</option>
+              <option value="30mm wave">30mm wave</option>
+              <option value="20mm wave">20mm wave</option>
+              <option value="15mm curl">15mm curl</option>
+            </select>
+          </label>
+          <label class="block text-sm">
+            <span class="font-semibold">Quantity</span>
+            <input name="quantity" id="builder-quantity" type="number" min="1" max="500" value="1" class="mt-1.5 w-full rounded-xl border border-line bg-cream/60 px-4 py-3 text-sm outline-none focus:border-copper focus:bg-white" />
+          </label>
+          <label class="block text-sm sm:col-span-2">
+            <span class="font-semibold">Additional notes</span>
+            <textarea name="notes" id="builder-notes" rows="3" class="mt-1.5 w-full rounded-xl border border-line bg-cream/60 px-4 py-3 text-sm outline-none focus:border-copper focus:bg-white" placeholder="Hairline style, base thickness, grey blend, existing hair color, delivery timing…"></textarea>
+          </label>
+        </div>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <button type="button" id="builder-copy" class="hair-btn-outline">Copy specification</button>
+          <button type="button" id="builder-reset" class="hair-btn-outline">Reset</button>
+        </div>
+        <p id="builder-status" class="mt-4 text-sm font-medium text-copper-dark" role="status"></p>
+      </form>
+
+      <aside class="card h-fit p-6 sm:p-8">
+        <p class="eyebrow">Your specification</p>
+        <h2 class="mt-2 font-display text-3xl">Ready to request a quote</h2>
+        <pre id="builder-summary" class="mt-5 whitespace-pre-wrap rounded-2xl bg-cream-dark/70 p-4 font-sans text-sm leading-relaxed text-ink">Please choose your preferences.</pre>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a id="builder-contact" href="/contact/?subject=Custom%20order" class="hair-btn-primary">Send inquiry</a>
+          <a id="builder-whatsapp" href="https://wa.me/8618605323016" target="_blank" rel="noopener" class="hair-btn-outline">WhatsApp us</a>
+        </div>
+        <p class="mt-4 text-xs leading-relaxed text-muted">
+          Prefer to talk it through first? Visit <a href="/contact/" class="font-semibold text-copper-dark hover:underline">Contact</a> or read the
+          <a href="/guides/how-to-measure-your-head/" class="font-semibold text-copper-dark hover:underline">measuring guide</a>.
+        </p>
+      </aside>
+    </div>
+  </section>
+</Layout>
+
+<script type="application/json" id="builder-data" set:html={JSON.stringify(builderData)} />
+<script is:inline>
+  (() => {
+    const form = document.getElementById('builder-form');
+    const summary = document.getElementById('builder-summary');
+    const contact = document.getElementById('builder-contact');
+    const whatsapp = document.getElementById('builder-whatsapp');
+    const collection = document.getElementById('builder-collection');
+    const product = document.getElementById('builder-product');
+    const status = document.getElementById('builder-status');
+    const copyBtn = document.getElementById('builder-copy');
+    const resetBtn = document.getElementById('builder-reset');
+    if (!form || !summary) return;
+    function buildSummary() {
+      const data = new FormData(form);
+      const lines = [
+        'Custom hair system inquiry',
+        'Base family: ' + (data.get('collection') || 'Advise me'),
+        'Model: ' + (data.get('product') || 'Recommend for me'),
+        'Base size: ' + (data.get('size') || 'Advise me'),
+        'Hair color: ' + (data.get('color') || 'Match my natural hair'),
+        'Density: ' + (data.get('density') || 'Advise me'),
+        'Hair length: ' + (data.get('length') || 'Advise me'),
+        'Wave / texture: ' + (data.get('wave') || 'Advise me'),
+        'Quantity: ' + (data.get('quantity') || '1'),
+      ];
+      const notes = String(data.get('notes') || '').trim();
+      if (notes) lines.push('Notes: ' + notes);
+      return lines.join('\n');
+    }
+    function update() {
+      const text = buildSummary();
+      summary.textContent = text;
+      const params = new URLSearchParams({ subject: 'Custom order', message: text });
+      const productName = new FormData(form).get('product');
+      if (productName) params.set('product', String(productName));
+      if (contact) contact.href = '/contact/?' + params.toString();
+      if (whatsapp) whatsapp.href = 'https://wa.me/8618605323016?text=' + encodeURIComponent(text);
+    }
+    collection?.addEventListener('change', () => {
+      if (!product) return;
+      const key = collection.value;
+      Array.from(product.options).forEach((opt) => {
+        if (!opt.value) return;
+        opt.hidden = Boolean(key) && opt.dataset.collection !== key;
+      });
+      const selected = product.options[product.selectedIndex];
+      if (selected && selected.hidden) product.value = '';
+      update();
+    });
+    form.addEventListener('input', update);
+    form.addEventListener('change', update);
+    copyBtn?.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(buildSummary());
+        if (status) status.textContent = 'Specification copied to clipboard.';
+      } catch {
+        if (status) status.textContent = 'Could not copy — please select the summary text manually.';
+      }
+    });
+    resetBtn?.addEventListener('click', () => {
+      form.reset();
+      Array.from(product?.options || []).forEach((opt) => { opt.hidden = false; });
+      update();
+      if (status) status.textContent = '';
+    });
+    const qp = new URLSearchParams(location.search);
+    const preselectedSize = qp.get('size');
+    const sizeSelect = document.getElementById('builder-size');
+    if (sizeSelect && preselectedSize) {
+      const match = Array.from(sizeSelect.options).find((opt) => opt.value === preselectedSize.replace(' ', '') || opt.textContent.trim() === preselectedSize);
+      if (match) sizeSelect.value = match.value;
+    }
+    update();
+  })();
+</script>

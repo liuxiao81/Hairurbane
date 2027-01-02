@@ -18,6 +18,8 @@ const basePaths = [
   '/guides/how-to-choose-a-hair-system/',
   '/guides/how-to-measure-your-head/',
   '/custom-order/',
+  '/custom-order-builder/',
+  '/hair-system-size-calculator/',
   '/salon-wholesale/',
   '/about/',
   '/faq/',

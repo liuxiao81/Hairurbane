@@ -1,0 +1,151 @@
+---
+import Layout from '~/layouts/HairLayout.astro';
+
+const jsonLd = [
+  {
+    '@type': 'WebPage',
+    name: 'Hair System Size Calculator',
+    description: 'Measure your coverage area in inches or centimetres, calculate the base area and see the closest standard HAIR URBANE hair system base size.',
+    url: 'https://hairurbane.com/hair-system-size-calculator/',
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://hairurbane.com/' },
+      { '@type': 'ListItem', position: 2, name: 'Hair Systems', item: 'https://hairurbane.com/products/' },
+      { '@type': 'ListItem', position: 3, name: 'Hair System Size Calculator', item: 'https://hairurbane.com/hair-system-size-calculator/' },
+    ],
+  },
+];
+---
+
+<Layout title="Hair System Size Calculator" description="Calculate your hair system base area and find the nearest standard base size (6x8, 6x9, 7x9, 8x10) from the length and width of your coverage area." jsonLd={jsonLd}>
+  <section class="border-b border-line bg-cream-dark/60">
+    <div class="container-x py-14 lg:py-16">
+      <nav class="flex flex-wrap items-center gap-2 text-xs text-muted" aria-label="Breadcrumb">
+        <a class="hover:text-copper-dark" href="/">Home</a><span>/</span>
+        <a class="hover:text-copper-dark" href="/products/">Hair Systems</a><span>/</span>
+        <span class="text-ink">Hair System Size Calculator</span>
+      </nav>
+      <p class="eyebrow mt-6">Size Calculator</p>
+      <h1 class="mt-2 max-w-3xl font-display text-5xl leading-[1.05] sm:text-6xl">Hair system size calculator</h1>
+      <p class="mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
+        Measure the length and width of the area you want to cover, enter them below, and we will calculate the base
+        area and suggest the closest standard HAIR URBANE base size. For a custom size, use the
+        <a href="/custom-order-builder/" class="font-semibold text-copper-dark hover:underline">Custom Order Builder</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="container-x py-12">
+    <div class="grid gap-8 lg:grid-cols-[1fr_1fr]">
+      <form id="size-form" class="card p-6 sm:p-8">
+        <h2 class="font-display text-2xl">Your measurements</h2>
+        <div class="mt-4">
+          <span class="text-sm font-semibold">Unit</span>
+          <div class="mt-1.5 flex gap-2">
+            <label class="flex cursor-pointer items-center gap-2 rounded-full border border-line px-4 py-2 text-sm has-[:checked]:border-copper has-[:checked]:bg-cream-dark">
+              <input type="radio" name="unit" value="in" checked class="accent-[#b4794b]" /> Inches
+            </label>
+            <label class="flex cursor-pointer items-center gap-2 rounded-full border border-line px-4 py-2 text-sm has-[:checked]:border-copper has-[:checked]:bg-cream-dark">
+              <input type="radio" name="unit" value="cm" class="accent-[#b4794b]" /> Centimetres
+            </label>
+          </div>
+        </div>
+        <div class="mt-5 grid gap-4 sm:grid-cols-2">
+          <label class="block text-sm">
+            <span class="font-semibold">Length (front to crown/whorl)</span>
+            <input id="size-length" name="length" type="number" min="1" step="0.1" value="9" required class="mt-1.5 w-full rounded-xl border border-line bg-cream/60 px-4 py-3 text-sm outline-none focus:border-copper focus:bg-white" />
+          </label>
+          <label class="block text-sm">
+            <span class="font-semibold">Width (temple to temple)</span>
+            <input id="size-width" name="width" type="number" min="1" step="0.1" value="7" required class="mt-1.5 w-full rounded-xl border border-line bg-cream/60 px-4 py-3 text-sm outline-none focus:border-copper focus:bg-white" />
+          </label>
+        </div>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <button type="button" id="size-calc" class="hair-btn-primary">Calculate size</button>
+          <a href="/guides/how-to-measure-your-head/" class="hair-btn-outline">How to measure</a>
+        </div>
+        <p id="size-status" class="mt-4 text-sm font-medium text-copper-dark" role="status"></p>
+      </form>
+
+      <div class="card p-6 sm:p-8">
+        <p class="eyebrow">Result</p>
+        <h2 class="mt-2 font-display text-3xl">Recommended base size</h2>
+        <div id="size-result" class="mt-5">
+          <div class="rounded-2xl bg-cream-dark/70 p-5">
+            <p class="text-sm text-muted">Enter your measurements and press “Calculate size”.</p>
+          </div>
+        </div>
+        <div class="mt-6">
+          <h3 class="font-display text-xl">Standard base sizes</h3>
+          <ul class="mt-3 grid grid-cols-2 gap-2 text-sm text-ink/85">
+            <li class="rounded-xl border border-line bg-cream/50 px-3 py-2">6" × 8" — 48 in² / 310 cm²</li>
+            <li class="rounded-xl border border-line bg-cream/50 px-3 py-2">6" × 9" — 54 in² / 348 cm²</li>
+            <li class="rounded-xl border border-line bg-cream/50 px-3 py-3">7" × 9" — 63 in² / 406 cm²</li>
+            <li class="rounded-xl border border-line bg-cream/50 px-3 py-2">8" × 10" — 80 in² / 516 cm²</li>
+          </ul>
+          <p class="mt-4 text-xs leading-relaxed text-muted">
+            Standard sizes are a guide — a base that is slightly larger than your thinning area gives a seamless blend.
+            Need something else? Use the <a href="/custom-order-builder/" class="font-semibold text-copper-dark hover:underline">Custom Order Builder</a> or
+            <a href="/contact/" class="font-semibold text-copper-dark hover:underline">contact us</a> with your measurements.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script is:inline>
+  (() => {
+    const form = document.getElementById('size-form');
+    const result = document.getElementById('size-result');
+    const status = document.getElementById('size-status');
+    const calc = document.getElementById('size-calc');
+    if (!form || !result) return;
+    const standards = [
+      { label: '6" × 8"', l: 8, w: 6 },
+      { label: '6" × 9"', l: 9, w: 6 },
+      { label: '7" × 9"', l: 9, w: 7 },
+      { label: '8" × 10"', l: 10, w: 8 },
+    ];
+    function calculate() {
+      const data = new FormData(form);
+      const unit = String(data.get('unit') || 'in');
+      let length = Number(data.get('length'));
+      let width = Number(data.get('width'));
+      if (!Number.isFinite(length) || !Number.isFinite(width) || length <= 0 || width <= 0) {
+        if (status) status.textContent = 'Please enter valid positive measurements.';
+        return;
+      }
+      const lengthIn = unit === 'cm' ? length / 2.54 : length;
+      const widthIn = unit === 'cm' ? width / 2.54 : width;
+      const areaSqIn = lengthIn * widthIn;
+      const areaCm2 = areaSqIn * 6.4516;
+      const matches = standards.map((s) => ({
+        ...s,
+        fits: s.l >= lengthIn - 0.05 && s.w >= widthIn - 0.05 && s.l * 1.25 >= lengthIn && s.w * 1.25 >= widthIn,
+        diff: Math.abs(s.l * s.w - areaSqIn),
+      }));
+      const fitting = matches.filter((s) => s.fits).sort((a, b) => a.l * a.w - b.l * b.w);
+      const recommended = fitting[0] || [...matches].sort((a, b) => a.diff - b.diff)[0];
+      const custom = lengthIn > 10.1 || widthIn > 8.1 || (lengthIn < 6 || widthIn < 6);
+      result.innerHTML = '<div class="rounded-2xl bg-cream-dark/70 p-5">' +
+        '<p class="text-xs font-semibold uppercase tracking-[0.14em] text-muted">Your coverage area</p>' +
+        '<p class="mt-2 font-display text-4xl">' + lengthIn.toFixed(1) + '″ × ' + widthIn.toFixed(1) + '″</p>' +
+        '<p class="mt-1 text-sm text-muted">' + areaSqIn.toFixed(1) + ' in² · ' + areaCm2.toFixed(0) + ' cm²</p></div>' +
+        '<div class="mt-4 rounded-2xl border border-copper/30 bg-white p-5">' +
+        '<p class="text-xs font-semibold uppercase tracking-[0.14em] text-copper-dark">' + (custom ? 'Custom size recommended' : 'Closest standard base size') + '</p>' +
+        '<p class="mt-1 font-display text-3xl">' + (custom ? 'Custom base' : recommended.label) + '</p>' +
+        '<p class="mt-2 text-sm leading-relaxed text-muted">' + (custom
+          ? 'Your measurements fall outside the standard 6×8–8×10 range. HAIR URBANE can make a custom base size to your measurements.'
+          : 'This standard size covers your measured area with a small margin for a natural blend. Confirm the final shape with our team before ordering.') + '</p>' +
+        '<div class="mt-4 flex flex-wrap gap-3"><a class="hair-btn-primary !px-4 !py-2 text-sm" href="/custom-order-builder/?size=' + encodeURIComponent(custom ? 'Custom size' : recommended.label) + '">Build this specification</a>' +
+        '<a class="hair-btn-outline !px-4 !py-2 text-sm" href="/find-your-hair-system/">Find a hair system</a></div></div>';
+      if (status) status.textContent = 'Calculated from ' + length + ' × ' + width + ' ' + unit + '.';
+    }
+    calc?.addEventListener('click', calculate);
+    form.addEventListener('submit', (e) => { e.preventDefault(); calculate(); });
+    calculate();
+  })();
+</script>

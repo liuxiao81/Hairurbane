@@ -67,6 +67,8 @@ src/
     shipping-returns/privacy/terms/disclaimer/search/404
     products/index.astro, products/[slug].astro, products/compare.astro, products/specs.astro
     find-your-hair-system.astro        Hair System Finder 交互式推荐（调用 /api/ai/recommend）
+    custom-order-builder.astro         定制规格构建器（基材/尺寸/64 色/密度/长度/波浪/数量 -> Contact 预填/WhatsApp）
+    hair-system-size-calculator.astro  头围覆盖面积/标准底网尺寸计算器
     collections/[slug].astro
     guides/index.astro + 4 篇静态指南
     [lang]/...                      37 语言包装路由（import 英文页面组件）
@@ -117,7 +119,7 @@ public/
 - `scripts/seed-vectorize.mjs` (`npm run ai:seed`, `--force`) — 读取 `dist/ai-corpus.json`，批嵌入并 upsert 到 Vectorize `ai-index-v2`；使用 R2 `hairurbane-data/ai/seed-meta.json` 记录语料哈希，未变化自动跳过；Workers AI 配额耗尽时警告并 exit 0。
 - `scripts/deploy-workers.mjs` — 6 个 Worker 并行 `wrangler deploy -c workers/<name>/wrangler.toml`。
 - `scripts/run-geo-audit.ts` (`npm run geo:audit [url]`) — 本地运行 GEO 审计（26 targets / 226 checks）。
-- `scripts/prod-smoke.mjs` (`npm run smoke`) — 线上冒烟测试：页面/多语言/LLM/sitemap/robots/CDN 图片/health/cart/contact/automation/ask/search。
+- `scripts/prod-smoke.mjs` (`npm run smoke`) — 线上冒烟测试：页面/多语言/LLM/sitemap/robots/CDN 图片/health/cart/contact/automation/ask/search（含新功能页、超时重试）。
 - `scripts/seed-news.sql` — 4 篇初始假发指南/新闻文章（idempotent `INSERT OR IGNORE`）。
 
 ## 5. 多语言（37 语言）

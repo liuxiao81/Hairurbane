@@ -114,6 +114,9 @@ const jsonLd = [
     const select = document.getElementById('product-select');
     const form = document.getElementById('inquiry-form');
     const status = document.getElementById('form-status');
+    const messageParam = params.get('message') || params.get('custom');
+    const messageField = form ? form.querySelector('textarea[name="message"]') : null;
+    if (messageField && messageParam) messageField.value = messageParam;
     if (select && productParam) {
       for (const opt of select.options) {
         if (opt.value === productParam || opt.textContent.trim() === productParam) {

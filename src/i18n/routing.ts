@@ -9,6 +9,8 @@ export const LOCALIZED_ROUTES = new Set([
   '/collections',
   '/hair-colors',
   '/custom-order',
+  '/custom-order-builder',
+  '/hair-system-size-calculator',
   '/salon-wholesale',
   '/shipping-returns',
   '/faq',

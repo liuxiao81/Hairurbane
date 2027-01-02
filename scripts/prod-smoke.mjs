@@ -43,6 +43,8 @@ const pages = [
   '/products/compare/',
   '/products/specs/',
   '/find-your-hair-system/',
+  '/custom-order-builder/',
+  '/hair-system-size-calculator/',
   '/hair-colors/',
   '/guides/',
   '/custom-order/',

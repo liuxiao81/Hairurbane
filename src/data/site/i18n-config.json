@@ -206,7 +206,9 @@
     "ai.hint4q": "How do I place a custom hair system order?",
     "nav.findYourHairSystem": "Hair System Finder",
     "nav.compareHairSystems": "Compare Hair Systems",
-    "nav.systemSpecs": "Specs & Sizes"
+    "nav.systemSpecs": "Specs & Sizes",
+    "nav.customOrderBuilder": "Custom Order Builder",
+    "nav.sizeCalculator": "Size Calculator"
   },
   "de": {
     "v2.problem": "Das Problem",
@@ -415,7 +417,9 @@
     "ai.hint4q": "Wie gebe ich eine Bestellung für ein individuelles Haarsystem auf?",
     "nav.findYourHairSystem": "Haarsystem-Finder",
     "nav.compareHairSystems": "Vergleichen Sie Haarsysteme",
-    "nav.systemSpecs": "Spezifikationen und Größen"
+    "nav.systemSpecs": "Spezifikationen und Größen",
+    "nav.customOrderBuilder": "Custom Order Builder",
+    "nav.sizeCalculator": "Größenrechner"
   },
   "pt": {
     "nav.products": "Produtos",
@@ -624,7 +628,9 @@
     "ai.hint4q": "Como faço um pedido de sistema capilar personalizado?",
     "nav.findYourHairSystem": "Localizador de sistema capilar",
     "nav.compareHairSystems": "Compare sistemas capilares",
-    "nav.systemSpecs": "Especificações e tamanhos"
+    "nav.systemSpecs": "Especificações e tamanhos",
+    "nav.customOrderBuilder": "Criador de pedidos personalizados",
+    "nav.sizeCalculator": "Calculadora de tamanho"
   },
   "fr": {
     "v2.problem": "Le problème",
@@ -833,7 +839,9 @@
     "ai.hint4q": "Comment puis-je passer une commande de système capillaire personnalisé ?",
     "nav.findYourHairSystem": "Recherche de système capillaire",
     "nav.compareHairSystems": "Comparez les systèmes capillaires",
-    "nav.systemSpecs": "Spécifications et tailles"
+    "nav.systemSpecs": "Spécifications et tailles",
+    "nav.customOrderBuilder": "Générateur de commandes personnalisées",
+    "nav.sizeCalculator": "Calculateur de taille"
   },
   "es": {
     "nav.products": "Productos",
@@ -1042,7 +1050,9 @@
     "ai.hint4q": "¿Cómo hago un pedido de sistema capilar personalizado?",
     "nav.findYourHairSystem": "Buscador de sistemas capilares",
     "nav.compareHairSystems": "Comparar sistemas capilares",
-    "nav.systemSpecs": "Especificaciones y tamaños"
+    "nav.systemSpecs": "Especificaciones y tamaños",
+    "nav.customOrderBuilder": "Generador de pedidos personalizados",
+    "nav.sizeCalculator": "Calculadora de tallas"
   },
   "it": {
     "nav.products": "Prodotti",
@@ -1251,7 +1261,9 @@
     "ai.hint4q": "Come posso effettuare un ordine di sistema capillare personalizzato?",
     "nav.findYourHairSystem": "Trova sistema capillare",
     "nav.compareHairSystems": "Confronta i sistemi di capelli",
-    "nav.systemSpecs": "Specifiche e dimensioni"
+    "nav.systemSpecs": "Specifiche e dimensioni",
+    "nav.customOrderBuilder": "Generatore di ordini personalizzati",
+    "nav.sizeCalculator": "Calcolatore delle dimensioni"
   },
   "ru": {
     "nav.products": "Товары",
@@ -1460,7 +1472,9 @@
     "ai.hint4q": "Как разместить заказ на индивидуальную систему для волос?",
     "nav.findYourHairSystem": "Поиск системы волос",
     "nav.compareHairSystems": "Сравнить системы волос",
-    "nav.systemSpecs": "Характеристики и размеры"
+    "nav.systemSpecs": "Характеристики и размеры",
+    "nav.customOrderBuilder": "Конструктор индивидуальных заказов",
+    "nav.sizeCalculator": "Калькулятор размеров"
   },
   "pl": {
     "nav.products": "Produkty",
@@ -1669,7 +1683,9 @@
     "ai.hint4q": "Jak złożyć zamówienie na indywidualny system pielęgnacji włosów?",
     "nav.findYourHairSystem": "Wyszukiwarka systemów włosów",
     "nav.compareHairSystems": "Porównaj systemy do włosów",
-    "nav.systemSpecs": "Dane techniczne i rozmiary"
+    "nav.systemSpecs": "Dane techniczne i rozmiary",
+    "nav.customOrderBuilder": "Kreator zamówień niestandardowych",
+    "nav.sizeCalculator": "Kalkulator rozmiaru"
   },
   "ar": {
     "nav.products": "المنتجات",
@@ -1878,7 +1894,9 @@
     "ai.hint4q": "كيف أقوم بطلب نظام شعر مخصص؟",
     "nav.findYourHairSystem": "مكتشف نظام الشعر",
     "nav.compareHairSystems": "قارن أنظمة الشعر",
-    "nav.systemSpecs": "المواصفات والأحجام"
+    "nav.systemSpecs": "المواصفات والأحجام",
+    "nav.customOrderBuilder": "منشئ الطلب المخصص",
+    "nav.sizeCalculator": "حاسبة الحجم"
   },
   "nl": {
     "nav.products": "Producten",
@@ -2087,7 +2105,9 @@
     "ai.hint4q": "Hoe plaats ik een bestelling voor een op maat gemaakt haarsysteem?",
     "nav.findYourHairSystem": "Haarsysteemzoeker",
     "nav.compareHairSystems": "Vergelijk haarsystemen",
-    "nav.systemSpecs": "Specificaties en maten"
+    "nav.systemSpecs": "Specificaties en maten",
+    "nav.customOrderBuilder": "Aangepaste orderbouwer",
+    "nav.sizeCalculator": "Grootte rekenmachine"
   },
   "sv": {
     "nav.products": "Produkter",
@@ -2296,7 +2316,9 @@
     "ai.hint4q": "Hur gör jag en beställning av ett anpassat hårsystem?",
     "nav.findYourHairSystem": "Hårsystemsökare",
     "nav.compareHairSystems": "Jämför hårsystem",
-    "nav.systemSpecs": "Specifikationer & storlekar"
+    "nav.systemSpecs": "Specifikationer & storlekar",
+    "nav.customOrderBuilder": "Custom Order Builder",
+    "nav.sizeCalculator": "Storleksräknare"
   },
   "no": {
     "nav.products": "Produkter",
@@ -2505,7 +2527,9 @@
     "ai.hint4q": "Hvordan legger jeg inn en tilpasset hårsystembestilling?",
     "nav.findYourHairSystem": "Hårsystemsøker",
     "nav.compareHairSystems": "Sammenlign hårsystemer",
-    "nav.systemSpecs": "Spesifikasjoner og størrelser"
+    "nav.systemSpecs": "Spesifikasjoner og størrelser",
+    "nav.customOrderBuilder": "Custom Order Builder",
+    "nav.sizeCalculator": "Størrelseskalkulator"
   },
   "el": {
     "nav.products": "Προϊόντα",
@@ -2714,7 +2738,9 @@
     "ai.hint4q": "Πώς μπορώ να κάνω μια παραγγελία προσαρμοσμένου συστήματος μαλλιών;",
     "nav.findYourHairSystem": "Ανιχνευτής συστήματος μαλλιών",
     "nav.compareHairSystems": "Συγκρίνετε συστήματα μαλλιών",
-    "nav.systemSpecs": "Προδιαγραφές & Μεγέθη"
+    "nav.systemSpecs": "Προδιαγραφές & Μεγέθη",
+    "nav.customOrderBuilder": "Εργαλείο προσαρμογής παραγγελιών",
+    "nav.sizeCalculator": "Υπολογιστής μεγέθους"
   },
   "fi": {
     "nav.products": "Tuotteet",
@@ -2923,7 +2949,9 @@
     "ai.hint4q": "Kuinka teen mukautetun hiusjärjestelmän tilauksen?",
     "nav.findYourHairSystem": "Hair System Finder",
     "nav.compareHairSystems": "Vertaa hiusjärjestelmiä",
-    "nav.systemSpecs": "Tekniset tiedot ja koot"
+    "nav.systemSpecs": "Tekniset tiedot ja koot",
+    "nav.customOrderBuilder": "Mukautetun tilauksen rakentaja",
+    "nav.sizeCalculator": "Koko Laskin"
   },
   "da": {
     "nav.products": "Produkter",
@@ -3132,7 +3160,9 @@
     "ai.hint4q": "Hvordan afgiver jeg en tilpasset hårsystembestilling?",
     "nav.findYourHairSystem": "Hårsystemfinder",
     "nav.compareHairSystems": "Sammenlign hårsystemer",
-    "nav.systemSpecs": "Specifikationer og størrelser"
+    "nav.systemSpecs": "Specifikationer og størrelser",
+    "nav.customOrderBuilder": "Custom Order Builder",
+    "nav.sizeCalculator": "Størrelsesberegner"
   },
   "th": {
     "nav.signIn": "เข้าสู่ระบบ",
@@ -3341,7 +3371,9 @@
     "ai.hint4q": "ฉันจะสั่งซื้อระบบทำผมแบบกำหนดเองได้อย่างไร?",
     "nav.findYourHairSystem": "เครื่องมือค้นหาระบบเส้นผม",
     "nav.compareHairSystems": "เปรียบเทียบระบบเส้นผม",
-    "nav.systemSpecs": "ข้อมูลจำเพาะและขนาด"
+    "nav.systemSpecs": "ข้อมูลจำเพาะและขนาด",
+    "nav.customOrderBuilder": "เครื่องมือสร้างคำสั่งซื้อแบบกำหนดเอง",
+    "nav.sizeCalculator": "เครื่องคิดเลขขนาด"
   },
   "tr": {
     "nav.signIn": "Giriş Yap",
@@ -3550,7 +3582,9 @@
     "ai.hint4q": "Kişiye özel saç sistemi siparişini nasıl verebilirim?",
     "nav.findYourHairSystem": "Saç Sistemi Bulucu",
     "nav.compareHairSystems": "Saç Sistemlerini Karşılaştırın",
-    "nav.systemSpecs": "Özellikler ve Boyutlar"
+    "nav.systemSpecs": "Özellikler ve Boyutlar",
+    "nav.customOrderBuilder": "Özel Sipariş Oluşturucu",
+    "nav.sizeCalculator": "Boyut Hesaplayıcı"
   },
   "id": {
     "nav.signIn": "Masuk",
@@ -3759,7 +3793,9 @@
     "ai.hint4q": "Bagaimana cara melakukan pemesanan sistem rambut khusus?",
     "nav.findYourHairSystem": "Pencari Sistem Rambut",
     "nav.compareHairSystems": "Bandingkan Sistem Rambut",
-    "nav.systemSpecs": "Spesifikasi & Ukuran"
+    "nav.systemSpecs": "Spesifikasi & Ukuran",
+    "nav.customOrderBuilder": "Pembuat Pesanan Kustom",
+    "nav.sizeCalculator": "Kalkulator Ukuran"
   },
   "cs": {
     "nav.signIn": "Přihlásit se",
@@ -3968,7 +4004,9 @@
     "ai.hint4q": "Jak mohu zadat objednávku vlasového systému na míru?",
     "nav.findYourHairSystem": "Hair System Finder",
     "nav.compareHairSystems": "Porovnejte vlasové systémy",
-    "nav.systemSpecs": "Specifikace a velikosti"
+    "nav.systemSpecs": "Specifikace a velikosti",
+    "nav.customOrderBuilder": "Custom Order Builder",
+    "nav.sizeCalculator": "Kalkulačka velikosti"
   },
   "hr": {
     "nav.signIn": "Prijava",
@@ -4177,7 +4215,9 @@
     "ai.hint4q": "Kako mogu naručiti prilagođeni sustav kose?",
     "nav.findYourHairSystem": "Tragač za sustav kose",
     "nav.compareHairSystems": "Usporedite sustave za kosu",
-    "nav.systemSpecs": "Specifikacije i veličine"
+    "nav.systemSpecs": "Specifikacije i veličine",
+    "nav.customOrderBuilder": "Izrada prilagođenih narudžbi",
+    "nav.sizeCalculator": "Kalkulator veličine"
   },
   "hu": {
     "nav.signIn": "Bejelentkezés",
@@ -4386,7 +4426,9 @@
     "ai.hint4q": "Hogyan rendelhetek egyedi hajrendszert?",
     "nav.findYourHairSystem": "Hajrendszer kereső",
     "nav.compareHairSystems": "Hasonlítsa össze a hajrendszereket",
-    "nav.systemSpecs": "Műszaki adatok és méretek"
+    "nav.systemSpecs": "Műszaki adatok és méretek",
+    "nav.customOrderBuilder": "Egyedi rendeléskészítő",
+    "nav.sizeCalculator": "Méret kalkulátor"
   },
   "ro": {
     "nav.signIn": "Autentificare",
@@ -4595,7 +4637,9 @@
     "ai.hint4q": "Cum plasez o comandă de sistem de păr personalizat?",
     "nav.findYourHairSystem": "Găsitorul sistemului de păr",
     "nav.compareHairSystems": "Comparați sistemele de păr",
-    "nav.systemSpecs": "Specificații și dimensiuni"
+    "nav.systemSpecs": "Specificații și dimensiuni",
+    "nav.customOrderBuilder": "Creator de comenzi personalizate",
+    "nav.sizeCalculator": "Calculator de dimensiune"
   },
   "sk": {
     "nav.signIn": "Prihlásiť sa",
@@ -4804,7 +4848,9 @@
     "ai.hint4q": "Ako môžem zadať objednávku vlasového systému na mieru?",
     "nav.findYourHairSystem": "Vyhľadávač vlasového systému",
     "nav.compareHairSystems": "Porovnajte vlasové systémy",
-    "nav.systemSpecs": "Špecifikácie a veľkosti"
+    "nav.systemSpecs": "Špecifikácie a veľkosti",
+    "nav.customOrderBuilder": "Custom Order Builder",
+    "nav.sizeCalculator": "Kalkulačka veľkosti"
   },
   "bg": {
     "nav.signIn": "Вход",
@@ -5013,7 +5059,9 @@
     "ai.hint4q": "Как да направя поръчка на персонализирана система за коса?",
     "nav.findYourHairSystem": "Търсач на система за коса",
     "nav.compareHairSystems": "Сравнете системи за коса",
-    "nav.systemSpecs": "Спецификации и размери"
+    "nav.systemSpecs": "Спецификации и размери",
+    "nav.customOrderBuilder": "Създател на персонализирани поръчки",
+    "nav.sizeCalculator": "Калкулатор за размери"
   },
   "sl": {
     "nav.signIn": "Prijava",
@@ -5222,7 +5270,9 @@
     "ai.hint4q": "Kako oddam naročilo lasnega sistema po meri?",
     "nav.findYourHairSystem": "Iskalnik lasnega sistema",
     "nav.compareHairSystems": "Primerjajte lasne sisteme",
-    "nav.systemSpecs": "Specifikacije in velikosti"
+    "nav.systemSpecs": "Specifikacije in velikosti",
+    "nav.customOrderBuilder": "Graditelj naročil po meri",
+    "nav.sizeCalculator": "Kalkulator velikosti"
   },
   "sr": {
     "nav.signIn": "Prijava",
@@ -5431,7 +5481,9 @@
     "ai.hint4q": "Како да наручим прилагођени систем за косу?",
     "nav.findYourHairSystem": "Финдер система за косу",
     "nav.compareHairSystems": "Упоредите системе за косу",
-    "nav.systemSpecs": "Спецификације и величине"
+    "nav.systemSpecs": "Спецификације и величине",
+    "nav.customOrderBuilder": "Цустом Ордер Буилдер",
+    "nav.sizeCalculator": "Калкулатор величине"
   },
   "lt": {
     "nav.signIn": "Prisijungti",
@@ -5640,7 +5692,9 @@
     "ai.hint4q": "Kaip pateikti individualų plaukų sistemos užsakymą?",
     "nav.findYourHairSystem": "Plaukų sistemos ieškiklis",
     "nav.compareHairSystems": "Palyginkite plaukų sistemas",
-    "nav.systemSpecs": "Specifikacijos ir dydžiai"
+    "nav.systemSpecs": "Specifikacijos ir dydžiai",
+    "nav.customOrderBuilder": "Individualių užsakymų kūrėjas",
+    "nav.sizeCalculator": "Dydžių skaičiuoklė"
   },
   "lv": {
     "nav.signIn": "Pieteikties",
@@ -5849,7 +5903,9 @@
     "ai.hint4q": "Kā es varu veikt pielāgotu matu sistēmas pasūtījumu?",
     "nav.findYourHairSystem": "Matu sistēmas meklētājs",
     "nav.compareHairSystems": "Salīdziniet matu sistēmas",
-    "nav.systemSpecs": "Specifikācijas un izmēri"
+    "nav.systemSpecs": "Specifikācijas un izmēri",
+    "nav.customOrderBuilder": "Pielāgotu pasūtījumu veidotājs",
+    "nav.sizeCalculator": "Izmēru kalkulators"
   },
   "et": {
     "nav.signIn": "Logi sisse",
@@ -6058,7 +6114,9 @@
     "ai.hint4q": "Kuidas teha kohandatud juuksesüsteemi tellimust?",
     "nav.findYourHairSystem": "Juuksesüsteemi leidja",
     "nav.compareHairSystems": "Võrrelge juuksesüsteeme",
-    "nav.systemSpecs": "Tehnilised andmed ja suurused"
+    "nav.systemSpecs": "Tehnilised andmed ja suurused",
+    "nav.customOrderBuilder": "Kohandatud tellimuste koostaja",
+    "nav.sizeCalculator": "Suuruse kalkulaator"
   },
   "he": {
     "nav.signIn": "התחברות",
@@ -6267,7 +6325,9 @@
     "ai.hint4q": "כיצד אוכל לבצע הזמנה של מערכת שיער מותאמת אישית?",
     "nav.findYourHairSystem": "מאתר מערכת שיער",
     "nav.compareHairSystems": "השווה בין מערכות שיער",
-    "nav.systemSpecs": "מפרט וגדלים"
+    "nav.systemSpecs": "מפרט וגדלים",
+    "nav.customOrderBuilder": "בונה הזמנות מותאמות אישית",
+    "nav.sizeCalculator": "מחשבון גודל"
   },
   "ms": {
     "nav.signIn": "Log Masuk",
@@ -6474,9 +6534,11 @@
     "ai.hint2q": "Bagaimanakah saya memilih sistem rambut yang sesuai untuk saya?",
     "ai.hint3q": "Bagaimanakah saya membasuh dan menjaga sistem rambut saya?",
     "ai.hint4q": "Bagaimanakah cara saya membuat pesanan sistem rambut tersuai?",
-    "nav.findYourHairSystem": "Hair System Finder",
+    "nav.findYourHairSystem": "Pencari Sistem Rambut",
     "nav.compareHairSystems": "Bandingkan Sistem Rambut",
-    "nav.systemSpecs": "Spesifikasi & Saiz"
+    "nav.systemSpecs": "Spesifikasi & Saiz",
+    "nav.customOrderBuilder": "Pembina Pesanan Tersuai",
+    "nav.sizeCalculator": "Kalkulator Saiz"
   },
   "tl": {
     "nav.signIn": "Mag-sign In",
@@ -6685,7 +6747,9 @@
     "ai.hint4q": "Paano ako maglalagay ng custom na hair system order?",
     "nav.findYourHairSystem": "Tagahanap ng Sistema ng Buhok",
     "nav.compareHairSystems": "Paghambingin ang Mga Sistema ng Buhok",
-    "nav.systemSpecs": "Mga Detalye at Sukat"
+    "nav.systemSpecs": "Mga Detalye at Sukat",
+    "nav.customOrderBuilder": "Tagabuo ng Custom na Order",
+    "nav.sizeCalculator": "Sukat ng Calculator"
   },
   "kk": {
     "nav.products": "Өнімдер",
@@ -6894,7 +6958,9 @@
     "ai.hint4q": "Арнайы шаш жүйесіне қалай тапсырыс беруге болады?",
     "nav.findYourHairSystem": "Шаш жүйесін іздеу құралы",
     "nav.compareHairSystems": "Шаш жүйелерін салыстырыңыз",
-    "nav.systemSpecs": "Ерекшеліктер мен өлшемдер"
+    "nav.systemSpecs": "Ерекшеліктер мен өлшемдер",
+    "nav.customOrderBuilder": "Арнайы тапсырыс құрастырушы",
+    "nav.sizeCalculator": "Өлшем калькуляторы"
   },
   "uz": {
     "nav.products": "Mahsulotlar",
@@ -7103,7 +7169,9 @@
     "ai.hint4q": "Maxsus soch tizimiga qanday buyurtma berishim mumkin?",
     "nav.findYourHairSystem": "Soch tizimini topuvchi",
     "nav.compareHairSystems": "Soch tizimlarini solishtiring",
-    "nav.systemSpecs": "Xususiyatlari va o'lchamlari"
+    "nav.systemSpecs": "Xususiyatlari va o'lchamlari",
+    "nav.customOrderBuilder": "Maxsus buyurtma yaratuvchisi",
+    "nav.sizeCalculator": "O'lcham kalkulyatori"
   },
   "uk": {
     "nav.products": "Продукти",
@@ -7312,7 +7380,9 @@
     "ai.hint4q": "Як розмістити індивідуальне замовлення системи волосся?",
     "nav.findYourHairSystem": "Пошук системи волосся",
     "nav.compareHairSystems": "Порівняти системи волосся",
-    "nav.systemSpecs": "Характеристики та розміри"
+    "nav.systemSpecs": "Характеристики та розміри",
+    "nav.customOrderBuilder": "Конструктор індивідуальних замовлень",
+    "nav.sizeCalculator": "Калькулятор розміру"
   },
   "az": {
     "nav.products": "Məhsullar",
@@ -7521,7 +7591,9 @@
     "ai.hint4q": "Fərdi saç sistemi sifarişini necə yerləşdirə bilərəm?",
     "nav.findYourHairSystem": "Saç Sistemi Axtarıcı",
     "nav.compareHairSystems": "Saç sistemlərini müqayisə edin",
-    "nav.systemSpecs": "Xüsusiyyətlər və Ölçülər"
+    "nav.systemSpecs": "Xüsusiyyətlər və Ölçülər",
+    "nav.customOrderBuilder": "Xüsusi Sifariş Qurucusu",
+    "nav.sizeCalculator": "Ölçü kalkulyatoru"
   },
   "fa": {
     "nav.products": "محصولات",
@@ -7730,6 +7802,8 @@
     "ai.hint4q": "چگونه می توانم یک سفارش سفارشی سیستم مو انجام دهم؟",
     "nav.findYourHairSystem": "سیستم یاب مو",
     "nav.compareHairSystems": "مقایسه سیستم های مو",
-    "nav.systemSpecs": "مشخصات و اندازه ها"
+    "nav.systemSpecs": "مشخصات و اندازه ها",
+    "nav.customOrderBuilder": "سفارشی ساز",
+    "nav.sizeCalculator": "ماشین حساب اندازه"
   }
 }

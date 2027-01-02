@@ -5,6 +5,8 @@ const LOCALIZED_ROUTE_STEMS = new Set([
   '/faq',
   '/hair-colors',
   '/custom-order',
+  '/custom-order-builder',
+  '/hair-system-size-calculator',
   '/salon-wholesale',
   '/shipping-returns',
   '/privacy',

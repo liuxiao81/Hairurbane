@@ -52,7 +52,7 @@ public/             源图片、favicon、robots.txt、sitemap-index.xml、_head
 - **Hair systems:** `src/data/hair/products.ts` — 17 products, 4 collections (Hybrid, Mono, Lace, Skin/Poly), 64 color chart in `colors.ts`, FAQ in `faq.ts`, 4 guides in `guides.ts`, brand/contact in `site.ts`.
 - **Images:** `public/images/products/**` + `public/images/colors/**`; uploaded to R2 `hairurbane-assets` and served from `https://assets.hairurbane.com/images/...`.
 - **Navigation:** 5 top-level categories — Hair Systems (with Hair System Finder / Compare Hair Systems / Specs & Sizes), Hair Colors, Guides, Custom & Wholesale, Company (About / News / Contact / Shipping & Returns).
-- **Shopping tools:** `/find-your-hair-system/` interactive advisor (ranked matches from `/api/ai/recommend`), `/products/compare/` side-by-side selector (up to 4 systems), `/products/specs/` full 17-model specification matrix.
+- **Shopping tools:** `/find-your-hair-system/` interactive advisor (ranked matches from `/api/ai/recommend`), `/products/compare/` side-by-side selector (up to 4 systems), `/products/specs/` full 17-model specification matrix, `/custom-order-builder/` interactive custom specification builder, `/hair-system-size-calculator/` base-area and standard-size calculator.
 - **i18n:** all 37 languages have UI dictionaries (`src/data/site/i18n-config.json`) and long-form content dictionaries (`src/i18n/hair-content/<lang>.json`); brand name and `{year}` placeholder are protected from translation.
 
 ## Deployment

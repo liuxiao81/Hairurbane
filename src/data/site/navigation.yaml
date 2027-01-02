@@ -35,12 +35,16 @@ header:
           href: /guides/how-to-measure-your-head/
         - text: Care & Maintenance
           href: /guides/hair-system-care/
+        - text: Size Calculator
+          href: /hair-system-size-calculator/
         - text: FAQ
           href: /faq/
     - text: Custom & Wholesale
       links:
         - text: Custom Order
           href: /custom-order/
+        - text: Custom Order Builder
+          href: /custom-order-builder/
         - text: Salon Wholesale
           href: /salon-wholesale/
     - text: Company
