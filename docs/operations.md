@@ -27,8 +27,11 @@
 ## 3. 多语言翻译流程
 
 ### UI 文案（`src/data/site/i18n-config.json`）
-1. 在 `en` 中添加/修改键值。
-2. 运行 `node scripts/translate-i18n-keys.mjs`（Google 批量接口，带 `.cache/i18n-translate-cache.json` 缓存；重复键自动跳过；若接口限流可稍后重试，缺失键构建时回退 EN）。
+1. 在 `en` 中添加/修改键值（当前仅保留源码引用的 80 个键；已清理全部泳池时代遗留键）。
+2. 运行 `node scripts/translate-i18n-keys.mjs`：
+   - 记录 `en` 每个键的源文哈希到 `.cache/i18n-source-hashes.json`；英文源文变化的键会自动强制重译全部 36 种语言，避免沿用旧译文。
+   - 翻译缓存 `.cache/i18n-translate-cache.json`；优先 `clients5.google.com`（`dict-chrome-ex`），失败回退 `translate.googleapis.com`；`HAIR URBANE` 使用 `[[[0]]]` 占位符保护；标题式短语直译返回原文时尝试小写重译；`WhatsApp`/`FAQ`/`Contact` 等同形词保留。
+   - 若接口限流可稍后重试，缺失键构建时回退 EN。
 3. 如新增导航标签，同步更新 `Header.astro`/`Footer.astro` 的 `navTextMap`。
 
 ### 长文正文（`src/i18n/hair-content/<lang>.json`）

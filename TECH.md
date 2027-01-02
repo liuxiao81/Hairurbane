@@ -128,7 +128,7 @@ public/
 ## 5. 多语言（37 语言）
 
 - 语言列表：en, de, pt, fr, es, it, ru, pl, ar, nl, sv, no, el, fi, da, th, tr, id, cs, hr, hu, ro, sk, bg, sl, sr, lt, lv, et, he, ms, tl, kk, uz, uk, az, fa。
-- **UI 词典**：`src/data/site/i18n-config.json`，全部 37 语言；新增/修改 EN 键后运行 `node scripts/translate-i18n-keys.mjs` 批量补齐，缺失键在 `_gen-uiall.cjs` 合并时回退 EN。
+- **UI 词典**：`src/data/site/i18n-config.json`，37 语言、仅保留源码引用的 80 个键（泳池时代遗留键已清理）；新增/修改 EN 键后运行 `node scripts/translate-i18n-keys.mjs` 批量补齐，脚本通过 `.cache/i18n-source-hashes.json` 识别英文源文变更并强制重译全部语言；`HAIR URBANE` 占位符保护；缺失键在 `_gen-uiall.cjs` 合并时回退 EN。
 - **路由**：`src/i18n/config.ts`、`routing.ts`、`root-only.ts`；`LOCALIZED_ROUTES` 定义可语言前缀的路径（products/collections/guides/hair-colors/custom-order/salon-wholesale/shipping-returns/about/contact/faq/privacy/terms/disclaimer/search/find-your-hair-system）。`/news/` 由 News Worker 处理 15 种语言前缀（其余回退 EN）。
 - **本地化页面**：`src/pages/[lang]/` 下的包装页 import 英文页面组件，渲染时 `Astro.url` 驱动当前 locale 的 Header/Footer/语言切换器与 canonical/hreflang。
 - **长文内容词典**：`src/i18n/hair-content/<lang>.json`（36 个非英语，每份约 1,360 条），构建后处理应用到本地化页面文本/标题/meta/alt。品牌名 `HAIR URBANE` 通过占位符保护并强制译文保留品牌名；`nav.footNote` 的 `{year}` 占位符跨语言统一修复。审计后仅剩型号/材料术语（Hybrid/Mono/Hollywood）、`Australia`、公司地址等专有名词保留英文。
