@@ -6,7 +6,7 @@ const RATE_LIMIT_RETENTION_SECONDS = 30 * 24 * 3600;
 // next request — rows untouched for 24h are pure cruft. last_request is epoch ms.
 const AUTH_RATE_LIMIT_STALE_MS = 24 * 60 * 60 * 1000;
 
-// Pool Advisor anonymous selection events (migration 0005): coarse, PII-free
+// Hair advisor anonymous selection events (migration 0005): coarse, PII-free
 // buckets kept for GEO KPI trending; 180 days is plenty for monthly reviews.
 const ADVISOR_EVENT_RETENTION_MS = 180 * 24 * 60 * 60 * 1000;
 

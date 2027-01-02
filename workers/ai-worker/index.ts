@@ -1077,8 +1077,8 @@ async function runReindexSlice(env: Env, opts: { force?: boolean; reset?: boolea
   };
 }
 
-// --- Pool Advisor anonymous event tracking (GEO KPI) --------------------------
-// Collects coarse, anonymous selection events from /find-your-pool: quiz
+// --- Hair advisor anonymous event tracking (GEO KPI) --------------------------
+// Collects coarse, anonymous selection events from the hair-system advisor: quiz
 // filter sessions, result-card clicks and no-match outcomes (migration 0005).
 // No PII: answer values are whitelisted coarse bucket ids; free-text inputs
 // (e.g. delivery country) are never sent by the client and never stored here.

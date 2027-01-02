@@ -14,7 +14,7 @@ const RATE_MS = 300;
 const DRY_RUN = process.argv.includes('--dry-run');
 
 const SKIP_PATTERNS = [
-  /^(ISO|CE|OEM|ODM|PVC|Drop-Stitch|UV|RFID|SLA|MOQ|FOB|CIF|BSCI|REACH|UKCA|EVA|TLDR|FAQ)[\s/]|^(ISO|CE|OEM|ODM|PVC|Drop-Stitch|UV|RFID|SLA|MOQ|FOB|CIF|BSCI|REACH|UKCA|EVA|TLDR|FAQ)$/,
+  /^(ISO|CE|FAQ|TLDR|PVC|OEM|ODM)[\s/]|^(ISO|CE|FAQ|TLDR|PVC|OEM|ODM)$/,
 ];
 
 let cache = {};
@@ -72,7 +72,7 @@ async function translateText(text, lang) {
   }
 
   try {
-    const mUrl = `${MYMEMORY_URL}?q=${encodeURIComponent(text)}&langpair=en|${lang}&de=translate@felizbay.com`;
+    const mUrl = `${MYMEMORY_URL}?q=${encodeURIComponent(text)}&langpair=en|${lang}&de=translate@hairurbane.com`;
     const mRes = await fetch(mUrl, { signal: AbortSignal.timeout(10000) });
     const mData = await mRes.json();
     if (mData.responseStatus === 200 && mData.responseData?.translatedText) {

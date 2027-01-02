@@ -10,7 +10,7 @@ const scripts = [];
 
 if (scripts.length === 0) {
   console.log('=== GEO v4 Build Pipeline ===');
-  console.log('(skipped — no GEO v4 scripts configured for the pool site)');
+  console.log('(skipped — GEO audit now runs in automation-worker)');
 } else {
   console.log('=== GEO v4 Build Pipeline ===');
   for (const script of scripts) {

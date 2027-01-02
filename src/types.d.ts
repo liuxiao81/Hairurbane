@@ -42,7 +42,7 @@ export interface Taxonomy {
   title: string;
 }
 
-export type ProductCategory = 'pool';
+export type ProductCategory = 'hair-system';
 
 export interface ProductSpec {
   label: string;

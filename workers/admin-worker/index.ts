@@ -346,7 +346,7 @@ async function handleAdmin(request: Request, env: Env, path: string, admin: Admi
     return await exportLeadsCsv(db);
   }
 
-  // ---- Pool Advisor GEO KPI (advisor_event, migration 0005) ----
+  // ---- Hair Advisor GEO KPI (advisor_event, migration 0005) ----
   if (path === '/api/admin/advisor-stats' && request.method === 'GET') {
     const days = Math.min(180, Math.max(1, Number(urlParam(request, 'days') || 30) || 30));
     const since = new Date(Date.now() - days * 86400000);

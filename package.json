@@ -16,7 +16,6 @@
     "check:astro": "node scripts/generate-data-json.mjs && node scripts/_gen-uiall.cjs && node scripts/_gen-pages.cjs && astro check",
     "check": "npm run check:astro",
     "geo:build": "node scripts/geo-build.mjs",
-    "geo:audit": "npx tsx scripts/run-geo-audit.ts",
     "deploy": "npm run build && npx wrangler pages deploy dist/ --project-name hairurbane",
     "deploy:pages": "npx wrangler pages deploy dist/ --project-name hairurbane",
     "deploy:workers": "node scripts/deploy-workers.mjs",
@@ -26,7 +25,6 @@
     "deploy:worker-admin": "npx wrangler deploy -c workers/admin-worker/wrangler.toml",
     "deploy:worker-news": "npx wrangler deploy -c workers/news-worker/wrangler.toml",
     "deploy:worker-automation": "npx wrangler deploy -c workers/automation-worker/wrangler.toml",
-    "indexnow": "node scripts/indexnow.mjs",
     "upload:assets": "node scripts/upload-assets-r2.mjs",
     "ai:seed": "node scripts/seed-vectorize.mjs",
     "i18n:hair-content": "node scripts/translate-hair-content.mjs"

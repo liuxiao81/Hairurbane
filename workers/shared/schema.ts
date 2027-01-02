@@ -273,7 +273,7 @@ export const newPost = sqliteTable(
 
 export type News = typeof newPost.$inferSelect;
 
-// Anonymous Pool Advisor (find-your-pool) selection events — the GEO KPI
+// Anonymous hair-system advisor selection events — the GEO KPI
 // source (filter sessions, result clicks, no-match reasons). No PII: coarse
 // answer buckets only; purged 180 days after insert by the automation
 // worker's daily cleanup.
