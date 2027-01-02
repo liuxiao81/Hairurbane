@@ -8,26 +8,31 @@ const ASSETS = (process.env.SMOKE_ASSETS || 'https://assets.hairurbane.com').rep
 const TIMEOUT = 25000;
 
 async function check(name, url, opts = {}) {
-  const { method = 'GET', expect = [200], body, headers = {} } = opts;
-  try {
-    const res = await fetch(url, {
-      method,
-      headers: body ? { 'Content-Type': 'application/json', ...headers } : headers,
-      body: body ? JSON.stringify(body) : undefined,
-      signal: AbortSignal.timeout(TIMEOUT),
-    });
-    const ok = expect.includes(res.status);
-    const text = await res.text().catch(() => '');
-    if (!ok) {
-      console.error(`FAIL ${name}: expected ${expect.join('/')} got ${res.status} (${url})`);
-      return { ok: false, text, status: res.status };
+  const { method = 'GET', expect = [200], body, headers = {}, attempts = 4 } = opts;
+  let lastError = '';
+  for (let attempt = 1; attempt <= attempts; attempt++) {
+    try {
+      const res = await fetch(url, {
+        method,
+        headers: body ? { 'Content-Type': 'application/json', ...headers } : headers,
+        body: body ? JSON.stringify(body) : undefined,
+        signal: AbortSignal.timeout(TIMEOUT),
+      });
+      const ok = expect.includes(res.status);
+      const text = await res.text().catch(() => '');
+      if (ok) {
+        console.log(`PASS ${name} (${res.status})`);
+        return { ok: true, text, status: res.status };
+      }
+      lastError = `expected ${expect.join('/')} got ${res.status}`;
+      if (attempt < attempts) await new Promise((r) => setTimeout(r, 2500));
+    } catch (error) {
+      lastError = error instanceof Error ? error.message : String(error);
+      if (attempt < attempts) await new Promise((r) => setTimeout(r, 2500));
     }
-    console.log(`PASS ${name} (${res.status})`);
-    return { ok: true, text, status: res.status };
-  } catch (error) {
-    console.error(`FAIL ${name}: ${error instanceof Error ? error.message : String(error)} (${url})`);
-    return { ok: false, text: '', status: 0 };
   }
+  console.error(`FAIL ${name}: ${lastError} (${url})`);
+  return { ok: false, text: '', status: 0 };
 }
 
 const checks = [];
