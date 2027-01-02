@@ -164,6 +164,7 @@ const isRootOnlyRoute = isRootOnlyRouteFn(pathWithoutLang);
       hreflang="x-default"
       href={`${siteUrlTrimmed}${localizeUseCasePath(pathWithoutLang, defaultLang)}`}
     />
+    <link rel="alternate" type="application/rss+xml" title="HAIR URBANE News" href={`${siteUrlTrimmed}/rss.xml`} />
 
     {!disableGlobalLd && (
       <>
