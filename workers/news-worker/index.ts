@@ -68,44 +68,44 @@ function langRoot(lang: string): string {
 
 const CSS = `
 *{box-sizing:border-box;margin:0}
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:#fafaf8;color:#1a1a1a;line-height:1.6}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:#f7f1e8;color:#171310;line-height:1.6}
 .wrap{max-width:860px;margin:0 auto;padding:0 20px}
-.top{display:flex;align-items:center;justify-content:space-between;padding:18px 0;border-bottom:1px solid #e8e8e4;flex-wrap:wrap;gap:8px}
-.logo{font-size:20px;font-weight:700;text-decoration:none;color:#0b3a5b}
-.logo .dot{color:#c0392b}
-.top nav a{color:#0a3a5b;text-decoration:none;margin-left:16px;font-size:14px}
+.top{display:flex;align-items:center;justify-content:space-between;padding:18px 0;border-bottom:1px solid #e2d6c7;flex-wrap:wrap;gap:8px}
+.logo{font-size:20px;font-weight:700;text-decoration:none;color:#171310}
+.logo .dot{color:#b4794b}
+.top nav a{color:#8e5a31;text-decoration:none;margin-left:16px;font-size:14px}
 .top nav a:hover{text-decoration:underline}
 .hero{padding:44px 0 26px}
-.hero h1{font-size:34px;line-height:1.2;color:#0b3260}
-.hero p{margin-top:8px;color:#666;font-size:16px}
+.hero h1{font-size:34px;line-height:1.2;color:#171310}
+.hero p{margin-top:8px;color:#6c5f53;font-size:16px}
 .list{list-style:none;padding:0;margin:0}
-.card{display:block;text-decoration:none;color:inherit;padding:22px 0;border-bottom:1px solid #eee}
+.card{display:block;text-decoration:none;color:inherit;padding:22px 0;border-bottom:1px solid #e2d6c7}
 .card:last-child{border-bottom:none}
-.card h3{font-size:20px;color:#0b3260;line-height:1.3}
+.card h3{font-size:20px;color:#171310;line-height:1.3}
 .card:hover h3{text-decoration:underline}
-.meta{font-size:13px;color:#8a8a8a;margin-top:6px}
-.card p{margin-top:8px;color:#444}
+.meta{font-size:13px;color:#8a7c6e;margin-top:6px}
+.card p{margin-top:8px;color:#4a3f36}
 .pagination{display:flex;justify-content:space-between;padding:30px 0 40px;font-size:15px}
-.pagination a{color:#0b3a5b;text-decoration:none}
+.pagination a{color:#171310;text-decoration:none}
 .pagination a:hover{text-decoration:underline}
-.article h1{font-size:30px;line-height:1.25;color:#0b3260}
-.post-meta{color:#8a8a8a;font-size:14px;margin:12px 0 8px}
+.article h1{font-size:30px;line-height:1.25;color:#171310}
+.post-meta{color:#8a7c6e;font-size:14px;margin:12px 0 8px}
 .article img{max-width:100%;height:auto;border-radius:8px;margin:14px 0}
-.body{font-size:17px;color:#2b2b2b}
-.body h2{font-size:23px;margin:26px 0 10px;color:#0b3260}
-.body h3{font-size:19px;margin:22px 0 8px;color:#0b3260}
+.body{font-size:17px;color:#2c231c}
+.body h2{font-size:23px;margin:26px 0 10px;color:#171310}
+.body h3{font-size:19px;margin:22px 0 8px;color:#171310}
 .body p{margin:12px 0}
-.body a{color:#0a58a0}
-.body pre{background:#111;color:#eee;padding:14px;border-radius:6px;overflow:auto;font-size:13px;margin:14px 0}
-.body code{background:#eef0f0;padding:2px 5px;border-radius:4px;font-size:13px}
-.body blockquote{border-left:4px solid #c0392c;padding-left:14px;color:#555;margin:14px 0}
+.body a{color:#8e5a31}
+.body pre{background:#171310;color:#f7f1e8;padding:14px;border-radius:6px;overflow:auto;font-size:13px;margin:14px 0}
+.body code{background:#efe4d6;padding:2px 5px;border-radius:4px;font-size:13px}
+.body blockquote{border-left:4px solid #b4794b;padding-left:14px;color:#6c5f53;margin:14px 0}
 .body ul,.body ol{margin:12px 0 12px 20px}
 .back{margin:34px 0 12px}
-.back a{color:#0a3a5b;text-decoration:none}
+.back a{color:#8e5a31;text-decoration:none}
 .back a:hover{text-decoration:underline}
 .chips{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 4px}
-.chip{background:#eef4f8;color:#0a4a7a;border-radius:14px;padding:3px 10px;font-size:12px;text-decoration:none}
-footer{border-top:1px solid #eee;padding:26px 0 40px;color:#8a8a8a;font-size:13px;text-align:center}
+.chip{background:#efe4d6;color:#8e5a31;border-radius:14px;padding:3px 10px;font-size:12px;text-decoration:none}
+footer{border-top:1px solid #e2d6c7;padding:26px 0 40px;color:#8a7c6e;font-size:13px;text-align:center}
 `;
 
 function pageShell(lang: string, body: string, title: string, canonical: string, description: string, extraHead = '') {
@@ -268,7 +268,7 @@ function postPage(lang: string, post: News, related: News[], canonical: string) 
     .map((t) => `<a class="chip" href="${langPrefix(lang)}/news/tag/${toSlug(t)}/">${escapeHtml(t)}</a>`)
     .join('');
   const relatedHtml = related.length
-    ? `<div class="hero" style="padding:28px 0 0"><h2 style="font-size:22px;color:#0b3260">${escapeHtml('Related')}</h2><ul class="list">${related
+    ? `<div class="hero" style="padding:28px 0 0"><h2 style="font-size:22px;color:#171310">${escapeHtml('Related')}</h2><ul class="list">${related
         .map(
           (r) =>
             `<a class="card" href="${postHref(lang, r.slug)}"><h3>${escapeHtml(r.title)}</h3><div class="meta">${fmtDate(r.publishDate, lang)}</div></a>`
