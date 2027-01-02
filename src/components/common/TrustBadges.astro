@@ -39,8 +39,8 @@ const yamlBadges: Badge[] = ((trustData as any)?.badges || []).map((b: any) => (
 const fallbackBadges: Badge[] = [
   {
     icon: '\u2B50',
-    title: 'Safety Certified',
-    desc: 'Designed with reference to EN 16582-1 and ASTM F2666; model-specific safety information ships in the product documentation.',
+    title: 'Quality Certified',
+    desc: 'Every hair system is hand-tied and quality-inspected before it is packed and shipped.',
     variant: 'cert',
   },
   {
@@ -51,13 +51,13 @@ const fallbackBadges: Badge[] = [
   },
   {
     icon: '\u2B50',
-    title: 'Rigorous Testing',
-    desc: 'Every pool is 100% pressure-tested and holds 1.25x rated pressure before shipment.',
+    title: 'Rigorous Inspection',
+    desc: 'Base material, hair color, density and hairline are checked against the confirmed specification.',
     variant: 'standard',
   },
   {
     icon: '\u2B50',
-    title: '2-Year Warranty',
+    title: 'After-Sales Support',
     desc: 'Quality-checked hair systems with after-sales support',
     variant: 'warranty',
   },
@@ -82,7 +82,7 @@ const { badges = defaultBadges, layout = 'grid', bg, title, subtitle } = Astro.p
   <div class:list={['flex flex-wrap gap-4', bg]}>
     {badges.map((b) => (
       <div class="flex items-center gap-3 px-4 py-3 rounded-xl border border-gray-200 dark:border-slate-700 bg-gray-50 dark:bg-slate-800/50 flex-1 min-w-[200px]">
-        <div class="w-10 h-10 rounded-lg bg-sky-50 dark:bg-sky-900/30 flex items-center justify-center flex-shrink-0 text-sky-600 dark:text-sky-400 text-sm font-bold">
+        <div class="w-10 h-10 rounded-lg bg-cream-dark flex items-center justify-center flex-shrink-0 text-copper-dark text-sm font-bold">
           {b.icon || b.variant?.[0]?.toUpperCase() || '\u2B50'}
         </div>
         <div>
@@ -104,7 +104,7 @@ const { badges = defaultBadges, layout = 'grid', bg, title, subtitle } = Astro.p
       <div class="grid md:grid-cols-4 gap-6">
         {badges.map((b) => (
           <div class="bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-2xl p-6 text-center hover:shadow-md transition-shadow">
-            <div class="w-12 h-12 bg-sky-50 dark:bg-sky-900/30 rounded-xl flex items-center justify-center mx-auto text-sky-600 dark:text-sky-400 text-lg font-bold">
+            <div class="w-12 h-12 bg-cream-dark rounded-xl flex items-center justify-center mx-auto text-copper-dark text-lg font-bold">
               {b.icon || '\u2B50'}
             </div>
             <h3 class="mt-4 font-semibold text-gray-900 dark:text-slate-100">{b.title}</h3>
