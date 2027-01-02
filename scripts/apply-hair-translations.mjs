@@ -110,15 +110,81 @@ function translateHead(html, dict) {
       return tag;
     }
   );
-  html = html.replace(/\balt="([^"]*)"/g, (all, val) => {
+  let outHtml = '';
+  let last = 0;
+  const blockRe = /<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi;
+  let bm;
+  const applySegment = (seg) => {
+    const r = translateAttrs(seg, dict);
+    count += r.count;
+    return r.html;
+  };
+  while ((bm = blockRe.exec(html))) {
+    outHtml += applySegment(html.slice(last, bm.index));
+    outHtml += bm[0];
+    last = bm.index + bm[0].length;
+  }
+  outHtml += applySegment(html.slice(last));
+  html = outHtml;
+  return { html, count };
+}
+function translateAttrs(html, dict) {
+  let c = 0;
+  html = html.replace(/\b(alt|placeholder|aria-label|title)="([^"]*)"/g, (all, attr, val) => {
     const norm = normalize(val);
-    if (norm && trLookup(dict, norm)) {
-      count++;
-      return `alt="${escapeAttr(trLookup(dict, norm))}"`;
+    if (norm) {
+      const tr = trLookup(dict, norm);
+      if (tr) {
+        c++;
+        return `${attr}="${escapeAttr(tr)}"`;
+      }
     }
     return all;
   });
-  return { html, count };
+  return { html, count: c };
+}
+function injectHtMap(html, dict) {
+  const keys = new Set();
+  const re = /\bht\(\s*(['"])((?:\\.|(?!\1)[^\\])*)\1\s*\)/g;
+  let m;
+  while ((m = re.exec(html))) {
+    const key = normalize(m[2].replace(/\\(['"\\])/g, '$1'));
+    if (key) keys.add(key);
+  }
+  if (!keys.size) return { html, injected: 0 };
+  const map = {};
+  for (const k of keys) {
+    const tr = trLookup(dict, k);
+    if (tr) map[k] = tr;
+  }
+  const jsonRe = /<script\b[^>]*type="application\/json"[^>]*>([\s\S]*?)<\/script>/gi;
+  let jm;
+  const addString = (value) => {
+    if (typeof value !== 'string') return;
+    const k = normalize(value);
+    if (!k || Object.prototype.hasOwnProperty.call(map, k)) return;
+    const tr = trLookup(dict, k);
+    if (tr) map[k] = tr;
+  };
+  const visit = (v) => {
+    if (typeof v === 'string') addString(v);
+    else if (Array.isArray(v)) v.forEach(visit);
+    else if (v && typeof v === 'object') Object.values(v).forEach(visit);
+  };
+  while ((jm = jsonRe.exec(html))) {
+    try {
+      visit(JSON.parse(jm[1]));
+    } catch {
+      /* ignore malformed JSON block */
+    }
+  }
+  const n = Object.keys(map).length;
+  if (!n) return { html, injected: 0 };
+  const json = JSON.stringify(map).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
+  const script = `<script>window.__hairT=(function(){var m=${json};return function(s){return Object.prototype.hasOwnProperty.call(m,s)?m[s]:s};})();</script>`;
+  if (/<\/head>/i.test(html)) html = html.replace(/<\/head>/i, script + '</head>');
+  else html = script + html;
+  return { html, injected: n };
 }
 function walkHtml(dir) {
   let out = [];
@@ -159,10 +225,12 @@ for (const file of langFiles) {
     html = head.html;
     const main = translateMain(html, dict);
     html = main.html;
-    if (head.count + main.count > 0) {
+    const jsMap = injectHtMap(html, dict);
+    html = jsMap.html;
+    if (head.count + main.count + jsMap.injected > 0) {
       fs.writeFileSync(f, html);
       pages++;
-      strings += head.count + main.count;
+      strings += head.count + main.count + jsMap.injected;
     }
   }
   totalPages += pages;

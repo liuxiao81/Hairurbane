@@ -103,6 +103,9 @@ const jsonLd = [
     const status = document.getElementById('size-status');
     const calc = document.getElementById('size-calc');
     if (!form || !result) return;
+    const lang = (document.documentElement.lang || 'en').toLowerCase();
+    const ht = (s) => (window.__hairT ? window.__hairT(s) : s);
+    const LP = (u) => (lang && lang !== 'en' && typeof u === 'string' && u.charAt(0) === '/' ? '/' + lang + u : u);
     const standards = [
       { label: '6" × 8"', l: 8, w: 6 },
       { label: '6" × 9"', l: 9, w: 6 },
@@ -115,7 +118,7 @@ const jsonLd = [
       let length = Number(data.get('length'));
       let width = Number(data.get('width'));
       if (!Number.isFinite(length) || !Number.isFinite(width) || length <= 0 || width <= 0) {
-        if (status) status.textContent = 'Please enter valid positive measurements.';
+        if (status) status.textContent = ht('Please enter valid positive measurements.');
         return;
       }
       const lengthIn = unit === 'cm' ? length / 2.54 : length;
@@ -131,18 +134,18 @@ const jsonLd = [
       const recommended = fitting[0] || [...matches].sort((a, b) => a.diff - b.diff)[0];
       const custom = lengthIn > 10.1 || widthIn > 8.1 || (lengthIn < 6 || widthIn < 6);
       result.innerHTML = '<div class="rounded-2xl bg-cream-dark/70 p-5">' +
-        '<p class="text-xs font-semibold uppercase tracking-[0.14em] text-muted">Your coverage area</p>' +
+        '<p class="text-xs font-semibold uppercase tracking-[0.14em] text-muted">' + ht('Your coverage area') + '</p>' +
         '<p class="mt-2 font-display text-4xl">' + lengthIn.toFixed(1) + '″ × ' + widthIn.toFixed(1) + '″</p>' +
         '<p class="mt-1 text-sm text-muted">' + areaSqIn.toFixed(1) + ' in² · ' + areaCm2.toFixed(0) + ' cm²</p></div>' +
         '<div class="mt-4 rounded-2xl border border-copper/30 bg-white p-5">' +
-        '<p class="text-xs font-semibold uppercase tracking-[0.14em] text-copper-dark">' + (custom ? 'Custom size recommended' : 'Closest standard base size') + '</p>' +
-        '<p class="mt-1 font-display text-3xl">' + (custom ? 'Custom base' : recommended.label) + '</p>' +
+        '<p class="text-xs font-semibold uppercase tracking-[0.14em] text-copper-dark">' + (custom ? ht('Custom size recommended') : ht('Closest standard base size')) + '</p>' +
+        '<p class="mt-1 font-display text-3xl">' + (custom ? ht('Custom base') : recommended.label) + '</p>' +
         '<p class="mt-2 text-sm leading-relaxed text-muted">' + (custom
-          ? 'Your measurements fall outside the standard 6×8–8×10 range. HAIR URBANE can make a custom base size to your measurements.'
-          : 'This standard size covers your measured area with a small margin for a natural blend. Confirm the final shape with our team before ordering.') + '</p>' +
-        '<div class="mt-4 flex flex-wrap gap-3"><a class="hair-btn-primary !px-4 !py-2 text-sm" href="/custom-order-builder/?size=' + encodeURIComponent(custom ? 'Custom size' : recommended.label) + '">Build this specification</a>' +
-        '<a class="hair-btn-outline !px-4 !py-2 text-sm" href="/find-your-hair-system/">Find a hair system</a></div></div>';
-      if (status) status.textContent = 'Calculated from ' + length + ' × ' + width + ' ' + unit + '.';
+          ? ht('Your measurements fall outside the standard 6×8–8×10 range. HAIR URBANE can make a custom base size to your measurements.')
+          : ht('This standard size covers your measured area with a small margin for a natural blend. Confirm the final shape with our team before ordering.')) + '</p>' +
+        '<div class="mt-4 flex flex-wrap gap-3"><a class="hair-btn-primary !px-4 !py-2 text-sm" href="' + LP('/custom-order-builder/?size=' + encodeURIComponent(custom ? ht('Custom size') : recommended.label)) + '">' + ht('Build this specification') + '</a>' +
+        '<a class="hair-btn-outline !px-4 !py-2 text-sm" href="' + LP('/find-your-hair-system/') + '">' + ht('Find a hair system') + '</a></div></div>';
+      if (status) status.textContent = ht('Calculated from {l} × {w} {unit}.').replace('{l}', String(length)).replace('{w}', String(width)).replace('{unit}', unit);
     }
     calc?.addEventListener('click', calculate);
     form.addEventListener('submit', (e) => { e.preventDefault(); calculate(); });

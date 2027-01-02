@@ -37,11 +37,13 @@
 ### 长文正文（`src/i18n/hair-content/<lang>.json`）
 1. 修改英文页面文案并构建一次生成最新 `dist/`。
 2. 运行 `npm run i18n:hair-content`（`scripts/translate-hair-content.mjs`）：
-   - 从英文根页面抽取 `<main>` 可见文本（跳过 `<script>`/`<style>`/`<svg>`/JSON-LD）、`<title>`、meta description；按 3,400 字符/40 条批量发送 Google 翻译，分隔符 `@@@` 切分。
-   - 已有词典条目经校验后复用；未翻译（译文与源文相同）、丢失品牌名（源文含 `HAIR URBANE` 而译文不含）的条目会重新翻译。翻译时先把品牌名替换为占位符 `[[[0]]]`，译回后恢复为 `HAIR URBANE`，避免品牌名被意译/转写。
+   - 从英文根页面抽取 `<main>` 可见文本（跳过 `<script>`/`<style>`/`<svg>`/`<template>`/textarea 内容）、`<title>`、meta description、`alt`/`placeholder`/`aria-label`/`title` 属性、脚本中的 `ht('…')` 动态文案，以及 `type="application/json"` 数据块中的字符串（跳过脚本/样式/URL/邮箱/slug）；按 3,400 字符/40 条批量发送 Google 翻译，分隔符 `@@@` 切分。
+   - 已有词典条目经校验后复用；未翻译（译文与源文相同）、丢失品牌名（源文含 `HAIR URBANE` 而译文不含）、丢失 `{占位符}`（如 `{n}`/`{ref}`/`{l}`/`{w}`/`{unit}`）的条目会重新翻译。翻译前把品牌名和 `{占位符}` 统一替换为 `[[[n]]]` 占位符，译回后按序恢复，避免品牌名被意译/转写、避免占位符被翻译。
    - 优先使用 `clients5.google.com/translate_a/t`（`dict-chrome-ex`），失败后回退 `translate.googleapis.com`；标题式短语直译返回原文时尝试小写重译；`TRANSLATE_CONCURRENCY` 可调，默认 4；遇到 429 可降低并发或稍后重跑。
-   - 结果写入 36 个非英语词典（约 1,360 条/语言）；型号/材料术语、尺寸、邮箱、公司名与地址等专有名词保留原文。
-3. 构建时 `apply-hair-translations.mjs` 将词典应用于 `dist/<lang>/`：文本节点/标题/描述/OG/alt；品牌名 `HAIR URBANE` 保护（译文中丢失品牌名的条目回退英文）；description 自动裁剪至 ≤160 字符；`<script>`/`<style>`/JSON-LD 不改写。
+   - 结果写入 36 个非英语词典（约 1,750 条/语言）；型号/材料术语、尺寸、邮箱、公司名与地址等专有名词保留原文。
+3. 构建时 `apply-hair-translations.mjs` 将词典应用于 `dist/<lang>/`：文本节点/标题/描述/OG/`alt`/`placeholder`/`aria-label`/`title` 属性（跳过 `<script>`/`<style>` 块）；品牌名 `HAIR URBANE` 保护（译文中丢失品牌名的条目回退英文）；description 自动裁剪至 ≤160 字符。
+   - **动态脚本文案**：页面内联脚本用 `ht('English')` 包裹动态文案（`window.__hairT` 在 `<head>` 注入当前语言词典映射）；静态/动态链接用 `LP('/path/')` 自动补语言前缀；`type="application/json"` 数据块里的产品名、标签、推荐理由等也会进入映射，供 `ht(r.name)`/`ht(why)` 等变量查询。
+   - `<script>`/`<style>`/JSON-LD 内容不改写；`/search/` 脚本始终输出并在无 `q` 时提前返回，避免静态构建时因条件渲染丢失。
 4. 提交词典与页面改动，推送部署。
 
 ### News 多语言 chrome

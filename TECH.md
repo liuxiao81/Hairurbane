@@ -111,13 +111,13 @@ public/
 4. `node scripts/gen-icon-svgs.cjs` — 生成内联图标集。
 5. `node scripts/generate-image-dimensions.mjs` — 扫描 `public/images` 生成 `src/data/site/image-dimensions.json`（152 张）。
 6. `astro build` — 静态生成（约 1,500+ 页面：EN + 37 语言 + LLM/地图/sitemap 等端点）。
-7. `node scripts/apply-hair-translations.mjs` — 对 `dist/<lang>/**.html` 的 `<main>` 文本、`<title>`、description/OG meta、alt 应用 `src/i18n/hair-content/<lang>.json`；保护品牌名 `HAIR URBANE` 不被误译；description 裁剪至 ≤160 字符。
+7. `node scripts/apply-hair-translations.mjs` — 对 `dist/<lang>/**.html` 的 `<main>` 文本、`<title>`、description/OG meta、`alt`/`placeholder`/`aria-label`/`title` 属性应用 `src/i18n/hair-content/<lang>.json`；保护品牌名 `HAIR URBANE` 不被误译；description 裁剪至 ≤160 字符；向含 `ht('…')` 的本地化页面注入 `<head>` 级 `window.__hairT` 词典映射（包含 `type="application/json"` 数据块中的产品/推荐理由等动态值）。
 8. `node scripts/rewrite-assets-cdn.mjs` — 将所有 `/images/`、`/files/` 及 `https://hairurbane.com/images/` 重写为 `https://assets.hairurbane.com/...`。
 9. `node scripts/generate-ai-corpus.mjs` — 从 `dist/` 抽取可索引页面文本，生成 `dist/ai-corpus.json` 与 `dist/ai-corpus/<locale>.json`（37 语言，约 2,600 chunks），同时作为 AI Worker 关键词兜底语料与 `/ai-corpus.json` 运行时数据。
 
 其他关键脚本：
 
-- `scripts/translate-hair-content.mjs` (`npm run i18n:hair-content`) — 英文正文/元数据 → 36 语言词典（Google 批量分隔符翻译，可续跑；校验缓存，自动重译译文与源文相同或丢失品牌名的条目；品牌名占位符保护；clients5 优先、translate.googleapis 回退）。
+- `scripts/translate-hair-content.mjs` (`npm run i18n:hair-content`) — 英文正文/元数据/属性/`ht('…')` 动态文案/JSON 数据字符串 → 36 语言词典（Google 批量分隔符翻译，可续跑；校验缓存，自动重译译文与源文相同、丢失品牌名或丢失 `{占位符}` 的条目；品牌名与占位符统一编号占位保护；clients5 优先、translate.googleapis 回退）。
 - `scripts/upload-assets-r2.mjs` — 并发 5、重试 4 次上传 `public/images|files` 到 R2 `hairurbane-assets`，immutable cache-control。
 - `scripts/seed-vectorize.mjs` (`npm run ai:seed`, `--force`) — 读取 `dist/ai-corpus.json`，批嵌入并 upsert 到 Vectorize `ai-index-v2`；使用 R2 `hairurbane-data/ai/seed-meta.json` 记录语料哈希，未变化自动跳过；Workers AI 配额耗尽时警告并 exit 0。
 - `scripts/deploy-workers.mjs` — 6 个 Worker 并行 `wrangler deploy -c workers/<name>/wrangler.toml`。
@@ -131,7 +131,8 @@ public/
 - **UI 词典**：`src/data/site/i18n-config.json`，37 语言、仅保留源码引用的 80 个键（泳池时代遗留键已清理）；新增/修改 EN 键后运行 `node scripts/translate-i18n-keys.mjs` 批量补齐，脚本通过 `.cache/i18n-source-hashes.json` 识别英文源文变更并强制重译全部语言；`HAIR URBANE` 占位符保护；缺失键在 `_gen-uiall.cjs` 合并时回退 EN。
 - **路由**：`src/i18n/config.ts`、`routing.ts`、`root-only.ts`；`LOCALIZED_ROUTES` 定义可语言前缀的路径（products/collections/guides/hair-colors/custom-order/salon-wholesale/shipping-returns/about/contact/faq/privacy/terms/disclaimer/search/find-your-hair-system）。`/news/` 由 News Worker 处理 15 种语言前缀（其余回退 EN）。
 - **本地化页面**：`src/pages/[lang]/` 下的包装页 import 英文页面组件，渲染时 `Astro.url` 驱动当前 locale 的 Header/Footer/语言切换器与 canonical/hreflang。
-- **长文内容词典**：`src/i18n/hair-content/<lang>.json`（36 个非英语，每份约 1,360 条），构建后处理应用到本地化页面文本/标题/meta/alt。品牌名 `HAIR URBANE` 通过占位符保护并强制译文保留品牌名；`nav.footNote` 的 `{year}` 占位符跨语言统一修复。审计后仅剩型号/材料术语（Hybrid/Mono/Hollywood）、`Australia`、公司地址等专有名词保留英文。
+- **长文内容词典**：`src/i18n/hair-content/<lang>.json`（36 个非英语，每份约 1,750 条），构建后处理应用到本地化页面文本/标题/meta/`alt`/`placeholder`/`aria-label`/`title`。品牌名 `HAIR URBANE` 与 `{占位符}`（`{n}`/`{ref}`/`{l}`/`{w}`/`{unit}`）通过编号占位符保护并强制译文保留；`nav.footNote` 的 `{year}` 占位符跨语言统一修复。审计后仅剩型号/材料术语（Hybrid/Mono/Hollywood）、`Australia`、公司地址等专有名词保留英文。
+- **动态脚本文案**：find-your-hair-system、hair-system-size-calculator、custom-order-builder、contact、hair-colors、search、products/compare 与 Header 搜索脚本用 `ht('…')` 取当前语言翻译、用 `LP('/path/')` 为动态链接补语言前缀；`apply-hair-translations.mjs` 在 `<head>` 注入 `window.__hairT`（仅当前页面用到的词条 + JSON 数据块中的产品名/标签/推荐理由）；未匹配时回退英文。
 - **hreflang**：`Layout.astro` 为可本地化路由输出 37 语言 + x-default 链接；根 only 路由（admin/api/cart 等）不输出语言/alternate 链接。
 - **语言切换**：`Header.astro` 读取 `languages.yaml`，`localizeUsePath()` 生成目标 locale URL；404 页特判跳语言首页。
 
@@ -236,7 +237,7 @@ public/
 
 ## 16. 已知限制与边界
 
-- 长文翻译为机器翻译（Google 批量分隔符），所有 37 语言可用；新增/改写英文正文后需要重跑 `npm run i18n:hair-content` 并提交更新后的 `src/i18n/hair-content/<lang>.json`。品牌名由占位符与后处理双重保护；型号/材料术语、尺寸、邮箱、公司名与地址为合理保留项，若新增含品牌名的长句建议抽查翻译结果。
+- 长文翻译为机器翻译（Google 批量分隔符），所有 37 语言可用；新增/改写英文正文、属性或 `ht('…')` 动态文案后需要先构建再重跑 `npm run i18n:hair-content`，提交更新后的 `src/i18n/hair-content/<lang>.json` 后再构建部署。品牌名与 `{占位符}` 由占位符与后处理双重保护；型号/材料术语、尺寸、邮箱、公司名与地址为合理保留项，若新增含品牌名的长句建议抽查翻译结果。
 - Workers AI 免费额度每日 10k neurons；额度耗尽时 `/api/ask`、`/api/chat`、`/api/search` 返回关键词/FAQ 兜底模式（`mode: keyword/faq`），部署继续但不会阻塞 Pages/Workers。
 - 在线零售结账（Stripe）未启用；产品价格与定制/批发需通过 Contact Worker / 邮件 / WhatsApp 报价。
 - Keystatic 产品编辑页仍读取 `src/content/products/` MDX（历史架构保留），Hairurbane 产品目录以 `src/data/hair/products.ts` 为准。

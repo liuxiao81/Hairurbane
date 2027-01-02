@@ -495,6 +495,9 @@ const languageDialogTitle = headerUi?.['header.language'] || 'Language';
     if (triggers.length === 0 || !dialog || !input || !list) return;
 
     const lang = document.querySelector('meta[name="x-locale"]')?.getAttribute('content') || 'en';
+    const ht = function (s) {
+      return window.__hairT ? window.__hairT(s) : s;
+    };
     // News is worker-routed for a fixed locale set: a non-worker locale must
     // link to the EN root instead of building a 404 /xx/news/ prefix.
     const NEWS_LOCALES_SET = JSON.parse(document.getElementById('search-news-locales')?.textContent || '[]');
@@ -555,12 +558,18 @@ const languageDialogTitle = headerUi?.['header.language'] || 'Language';
         guide: 'bg-cream-dark text-copper-dark',
         page: 'bg-cream-dark text-muted',
       };
+      const labels = {
+        product: ht('Product'),
+        article: ht('Article'),
+        guide: ht('Guide'),
+        page: ht('Page'),
+      };
       const c = colors[type] || colors.page;
       return (
         '<span class="text-[9px] font-medium uppercase tracking-wider px-1.5 py-0.5 rounded-full ' +
         c +
         '">' +
-        escapeHtml(type) +
+        escapeHtml(labels[type] || type) +
         '</span>'
       );
     }

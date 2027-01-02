@@ -159,30 +159,39 @@ const jsonLd = [
     const copyBtn = document.getElementById('builder-copy');
     const resetBtn = document.getElementById('builder-reset');
     if (!form || !summary) return;
+    const lang = (document.documentElement.lang || 'en').toLowerCase();
+    const ht = (s) => (window.__hairT ? window.__hairT(s) : s);
+    const LP = (u) => (lang && lang !== 'en' && typeof u === 'string' && u.charAt(0) === '/' ? '/' + lang + u : u);
+    function selectedText(name) {
+      const field = form.elements.namedItem(name);
+      if (!field || !field.options || field.selectedIndex < 0) return '';
+      const opt = field.options[field.selectedIndex];
+      return opt ? String(opt.textContent || '').trim() : '';
+    }
     function buildSummary() {
       const data = new FormData(form);
       const lines = [
-        'Custom hair system inquiry',
-        'Base family: ' + (data.get('collection') || 'Advise me'),
-        'Model: ' + (data.get('product') || 'Recommend for me'),
-        'Base size: ' + (data.get('size') || 'Advise me'),
-        'Hair color: ' + (data.get('color') || 'Match my natural hair'),
-        'Density: ' + (data.get('density') || 'Advise me'),
-        'Hair length: ' + (data.get('length') || 'Advise me'),
-        'Wave / texture: ' + (data.get('wave') || 'Advise me'),
-        'Quantity: ' + (data.get('quantity') || '1'),
+        ht('Custom hair system inquiry'),
+        ht('Base family:') + ' ' + (selectedText('collection') || ht('Advise me')),
+        ht('Model:') + ' ' + (selectedText('product') || ht('Recommend for me')),
+        ht('Base size:') + ' ' + (selectedText('size') || ht('Advise me')),
+        ht('Hair color:') + ' ' + (selectedText('color') || ht('Match my natural hair')),
+        ht('Density:') + ' ' + (selectedText('density') || ht('Advise me')),
+        ht('Hair length:') + ' ' + (selectedText('length') || ht('Advise me')),
+        ht('Wave / texture:') + ' ' + (selectedText('wave') || ht('Advise me')),
+        ht('Quantity:') + ' ' + (data.get('quantity') || '1'),
       ];
       const notes = String(data.get('notes') || '').trim();
-      if (notes) lines.push('Notes: ' + notes);
+      if (notes) lines.push(ht('Notes:') + ' ' + notes);
       return lines.join('\n');
     }
     function update() {
       const text = buildSummary();
       summary.textContent = text;
       const params = new URLSearchParams({ subject: 'Custom order', message: text });
-      const productName = new FormData(form).get('product');
+      const productName = selectedText('product');
       if (productName) params.set('product', String(productName));
-      if (contact) contact.href = '/contact/?' + params.toString();
+      if (contact) contact.href = LP('/contact/?' + params.toString());
       if (whatsapp) whatsapp.href = 'https://wa.me/8618605323016?text=' + encodeURIComponent(text);
     }
     collection?.addEventListener('change', () => {
@@ -201,9 +210,9 @@ const jsonLd = [
     copyBtn?.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(buildSummary());
-        if (status) status.textContent = 'Specification copied to clipboard.';
+        if (status) status.textContent = ht('Specification copied to clipboard.');
       } catch {
-        if (status) status.textContent = 'Could not copy — please select the summary text manually.';
+        if (status) status.textContent = ht('Could not copy — please select the summary text manually.');
       }
     });
     resetBtn?.addEventListener('click', () => {

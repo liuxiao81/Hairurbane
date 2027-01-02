@@ -115,6 +115,7 @@ const jsonLd = [
     const form = document.getElementById('inquiry-form');
     const status = document.getElementById('form-status');
     const messageParam = params.get('message') || params.get('custom');
+    const ht = (s) => (window.__hairT ? window.__hairT(s) : s);
     const messageField = form ? form.querySelector('textarea[name="message"]') : null;
     if (messageField && messageParam) messageField.value = messageParam;
     if (select && productParam) {
@@ -170,24 +171,24 @@ const jsonLd = [
 
       const submitBtn = form.querySelector('button[type="submit"]');
       if (submitBtn) submitBtn.disabled = true;
-      if (status) status.textContent = 'Sending your inquiry…';
+      if (status) status.textContent = ht('Sending your inquiry…');
       try {
         const res = await fetch('/api/contact', { method: 'POST', body: data });
         const result = await res.json().catch(() => ({}));
         if (res.ok && result.success) {
           if (status) {
             status.textContent = result.rfqNumber
-              ? `Thank you — your inquiry has been received (Reference ${result.rfqNumber}). We will reply by email soon.`
-              : 'Thank you — your inquiry has been received. We will reply by email soon.';
+              ? ht('Thank you — your inquiry has been received (Reference {ref}). We will reply by email soon.').replace('{ref}', String(result.rfqNumber))
+              : ht('Thank you — your inquiry has been received. We will reply by email soon.');
           }
           form.reset();
           if (window.turnstile) window.turnstile.reset();
         } else {
-          if (status) status.textContent = result.error || 'Could not send your inquiry. Please email info@hairurbane.com or use WhatsApp.';
+          if (status) status.textContent = result.error ? ht(result.error) : ht('Could not send your inquiry. Please email info@hairurbane.com or use WhatsApp.');
           if (window.turnstile) window.turnstile.reset();
         }
       } catch {
-        if (status) status.textContent = 'Network error — please email info@hairurbane.com or use WhatsApp.';
+        if (status) status.textContent = ht('Network error — please email info@hairurbane.com or use WhatsApp.');
       } finally {
         if (submitBtn) submitBtn.disabled = false;
       }

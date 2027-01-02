@@ -99,6 +99,7 @@ const jsonLd = [
     const buttons = document.querySelectorAll('[data-color-filter]');
     const cards = document.querySelectorAll('[data-color-grid] [data-color-family]');
     const count = document.getElementById('color-count');
+    const ht = (s) => (window.__hairT ? window.__hairT(s) : s);
     buttons.forEach((btn) => {
       btn.addEventListener('click', () => {
         const filter = btn.getAttribute('data-color-filter');
@@ -114,7 +115,9 @@ const jsonLd = [
           card.classList.toggle('hidden', !show);
           if (show) visible++;
         });
-        if (count) count.textContent = filter === 'all' ? `Showing all ${visible} individual color swatches` : `Showing ${visible} colors in this family`;
+        if (count) count.textContent = filter === 'all'
+          ? ht('Showing all {n} individual color swatches').replace('{n}', String(visible))
+          : ht('Showing {n} colors in this family').replace('{n}', String(visible));
       });
     });
   })();

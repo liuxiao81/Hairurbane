@@ -27,7 +27,6 @@ const GOOGLE_URLS = [
   'https://clients5.google.com/translate_a/t?client=dict-chrome-ex',
   'https://translate.googleapis.com/translate_a/single?client=gtx&dt=t',
 ];
-const BRAND_TOKEN = '[[[0]]]';
 const BRAND_NAME = 'HAIR URBANE';
 const LATIN_LANGS = new Set([
   'de', 'es', 'fr', 'it', 'pt', 'nl', 'sv', 'no', 'da', 'fi', 'pl', 'cs', 'sk', 'sl', 'hr', 'ro', 'hu', 'lt', 'lv', 'et',
@@ -48,11 +47,23 @@ function decode(s) {
 function normalize(s) {
   return decode(s).replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim();
 }
-function protectBrand(s) {
-  return s.replace(/HAIR URBANE/gi, BRAND_TOKEN);
+function protectText(s) {
+  const tokens = [];
+  let out = s.replace(/HAIR URBANE/gi, () => {
+    tokens.push(BRAND_NAME);
+    return `[[[${tokens.length}]]]`;
+  });
+  out = out.replace(/\{[A-Za-z0-9_]+\}/g, (token) => {
+    tokens.push(token);
+    return `[[[${tokens.length}]]]`;
+  });
+  return { text: out, tokens };
 }
-function restoreBrand(s) {
-  return s.replace(/\[\[\[0\]\]\]/g, BRAND_NAME);
+function restoreTokens(s, tokens) {
+  return s.replace(/\[+\s*(\d+)\s*\]+/g, (all, n) => {
+    const idx = Number(n) - 1;
+    return idx >= 0 && idx < tokens.length ? tokens[idx] : all;
+  });
 }
 function parseTranslation(data) {
   if (!Array.isArray(data) || !data.length) return '';
@@ -86,6 +97,8 @@ function isUntranslatable(src) {
 function isBadTranslation(src, tr) {
   if (typeof tr !== 'string' || !tr.trim()) return true;
   if (/HAIR URBANE/i.test(src) && !/HAIR URBANE/i.test(tr)) return true;
+  const tokens = src.match(/\{[A-Za-z0-9_]+\}/g) || [];
+  if (tokens.some((token) => !tr.includes(token))) return true;
   if (normalize(tr) === normalize(src) && !isUntranslatable(src)) return true;
   return false;
 }
@@ -98,6 +111,18 @@ function walkRootPages(dir) {
     else if (entry.name === 'index.html' || entry.name === '404.html') out.push(p);
   }
   return out;
+}
+function isTranslatableText(t) {
+  if (t.length < 2 || !/[A-Za-z]{2}/.test(t)) return false;
+  if (/^[\d\s.,%#\-/]+$/.test(t)) return false;
+  if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(t)) return false;
+  if (/^\[/.test(t)) return false;
+  if (/^\{\s*"/.test(t)) return false;
+  if (/^(?:https?:|mailto:|tel:)/i.test(t)) return false;
+  if (/^\/(?:products|collections|guides|news|about|contact|faq|en|[a-z]{2})\//.test(t)) return false;
+  if (/^[a-z]{2}$/.test(t)) return false;
+  if (/^[a-z0-9]+(?:-[a-z0-9]+)+$/.test(t)) return false;
+  return true;
 }
 function extractStrings() {
   const strings = new Set();
@@ -121,11 +146,7 @@ function extractStrings() {
       }
       if (skipTag) continue;
       const t = normalize(part);
-      if (t.length < 2 || !/[A-Za-z]{2}/.test(t)) continue;
-      if (/^[\d\s.,%#\-/]+$/.test(t)) continue;
-      if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(t)) continue;
-      if (/^[\[{]/.test(t)) continue;
-      strings.add(t);
+      if (isTranslatableText(t)) strings.add(t);
     }
     const title = (html.match(/<title>([\s\S]*?)<\/title>/i) || [])[1];
     if (title) {
@@ -137,6 +158,35 @@ function extractStrings() {
       const t = normalize(desc);
       if (t) strings.add(t);
     }
+    const stripped = html.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, '');
+    const attrRe = /\b(alt|placeholder|aria-label|title)="([^"]*)"/g;
+    let am;
+    while ((am = attrRe.exec(stripped))) {
+      const t = normalize(am[2]);
+      if (isTranslatableText(t)) strings.add(t);
+    }
+    const htRe = /\bht\(\s*(['"])((?:\\.|(?!\1)[^\\])*)\1\s*\)/g;
+    let hm;
+    while ((hm = htRe.exec(html))) {
+      const t = normalize(hm[2].replace(/\\(['"\\])/g, '$1'));
+      if (isTranslatableText(t)) strings.add(t);
+    }
+    const jsonRe = /<script\b[^>]*type="application\/json"[^>]*>([\s\S]*?)<\/script>/gi;
+    let jm;
+    const addJson = (v) => {
+      if (typeof v === 'string') {
+        const t = normalize(v);
+        if (isTranslatableText(t)) strings.add(t);
+      } else if (Array.isArray(v)) v.forEach(addJson);
+      else if (v && typeof v === 'object') Object.values(v).forEach(addJson);
+    };
+    while ((jm = jsonRe.exec(html))) {
+      try {
+        addJson(JSON.parse(jm[1]));
+      } catch {
+        /* ignore malformed JSON */
+      }
+    }
   }
   return [...strings];
 }
@@ -144,7 +194,7 @@ function sleep(ms) {
   return new Promise((r) => setTimeout(r, ms));
 }
 async function fetchTranslate(text, lang) {
-  const protectedText = protectBrand(text);
+  const { text: protectedText, tokens } = protectText(text);
   for (let attempt = 1; attempt <= 3; attempt++) {
     for (const base of GOOGLE_URLS) {
       try {
@@ -153,7 +203,7 @@ async function fetchTranslate(text, lang) {
         });
         if (res.ok) {
           const raw = parseTranslation(await res.json());
-          if (raw) return normalize(capitalizeFor(lang, text, restoreBrand(raw)));
+          if (raw) return normalize(capitalizeFor(lang, text, restoreTokens(raw, tokens)));
         }
       } catch {
         /* try next endpoint / retry */
@@ -169,15 +219,14 @@ async function translateOne(text, lang) {
 async function translateWithFallback(text, lang) {
   let value = await translateOne(text, lang);
   if (isBadTranslation(text, value)) {
-    const lower = protectBrand(text).toLowerCase();
-    const alt = await translateOne(lower, lang);
+    const alt = await translateOne(text.toLowerCase(), lang);
     if (!isBadTranslation(text, alt)) return alt;
   }
   return value;
 }
 async function translateBatch(texts, lang) {
-  const protectedTexts = texts.map(protectBrand);
-  const joined = protectedTexts.join(DELIM);
+  const protectedTexts = texts.map((t) => protectText(t));
+  const joined = protectedTexts.map((p) => p.text).join(DELIM);
   for (let attempt = 1; attempt <= 3; attempt++) {
     for (const base of GOOGLE_URLS) {
       try {
@@ -188,7 +237,9 @@ async function translateBatch(texts, lang) {
           const translated = parseTranslation(await res.json());
           const parts = translated.split(/\s*@@@\s*/);
           if (parts.length === texts.length) {
-            return parts.map((p, i) => normalize(capitalizeFor(lang, texts[i], restoreBrand(p))));
+            return parts.map((p, i) =>
+              normalize(capitalizeFor(lang, texts[i], restoreTokens(p, protectedTexts[i].tokens)))
+            );
           }
         }
       } catch {
