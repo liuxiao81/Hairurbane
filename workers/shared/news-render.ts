@@ -8,86 +8,86 @@ export const LANGS = ['en', 'fr', 'de', 'es', 'pt', 'ar', 'it', 'ru', 'pl', 'nl'
 export const NEWS_UI: Record<string, { title: string; subtitle: string }> = {
   en: {
     title: 'News',
-    subtitle: 'The latest from HAIR URBANE — product launches, company updates, guides, and stories from the water',
+    subtitle: "The latest from HAIR URBANE — product launches, company updates, and men's hair system guides",
   },
   fr: {
     title: 'Actualités',
     subtitle:
-      'Les dernières nouvelles de HAIR URBANE — lancements de produits, actualités, guides et histoires du terrain',
+      "Les dernières nouveautés de HAIR URBANE — lancements de produits, mises à jour de l'entreprise et guides du système capillaire pour hommes",
   },
   de: {
     title: 'Neuigkeiten',
-    subtitle: 'Aktuelles von HAIR URBANE – Produkteinführungen, Unternehmensupdates, Ratgeber und Geschichten vom Wasser',
+    subtitle: "Das Neueste von HAIR URBANE – Produkteinführungen, Unternehmensaktualisierungen und Ratgeber zum Haarsystem für Männer",
   },
   es: {
     title: 'Noticias',
-    subtitle: 'Las últimas novedades de HAIR URBANE — lanzamientos, actualizaciones, guías e historias del agua',
+    subtitle: "Lo último de HAIR URBANE: lanzamientos de productos, actualizaciones de la empresa y guías de sistemas capilares para hombres",
   },
   pt: {
     title: 'Notícias',
     subtitle:
-      'O mais recente da HAIR URBANE — lançamentos de produtos, atualizações da empresa, guias e histórias do mar',
+      "Novidades da HAIR URBANE — lançamentos de produtos, atualizações da empresa e guias de sistemas capilares masculinos",
   },
   ar: {
     title: 'الأخبار',
-    subtitle: 'آخر المستجدات من HAIR URBANE — إطلاق المنتجات، تحديثات الشركة، الأدلة، وقصص من الماء',
+    subtitle: "الأحدث من HAIR URBANE - إطلاق المنتجات وتحديثات الشركة وأدلة نظام الشعر للرجال",
   },
   it: {
     title: 'Novità',
-    subtitle: 'Ultime notizie da HAIR URBANE – lanci prodotti, aggiornamenti aziendali, guide e storie dal mare',
+    subtitle: "Le ultime novità da HAIR URBANE: lanci di prodotti, aggiornamenti aziendali e guide sui sistemi capillari maschili",
   },
   ru: {
     title: 'Новости',
-    subtitle: 'Последние новости HAIR URBANE — запуски продуктов, обновления компании, руководства и истории с воды',
+    subtitle: "Последние новости от HAIR URBANE — презентации продуктов, новости компании и руководства по системам мужских волос.",
   },
   pl: {
     title: 'Aktualności',
-    subtitle: 'Najnowsze wiadomości od HAIR URBANE – premiery produktów, aktualizacje firmy, poradniki i historie z wody',
+    subtitle: "Najnowsze informacje od HAIR URBANE — premiery produktów, aktualizacje firmy i przewodniki po systemach pielęgnacji włosów dla mężczyzn",
   },
   nl: {
     title: 'Nieuws',
     subtitle:
-      'Het laatste nieuws van HAIR URBANE – productlanceringen, bedrijfsupdates, handleidingen en verhalen van het water',
+      "Het laatste nieuws van HAIR URBANE: productlanceringen, bedrijfsupdates en handleidingen voor haarsystemen voor mannen",
   },
   sv: {
     title: 'Nyheter',
     subtitle:
-      'Senaste nyheterna från HAIR URBANE – produktlanseringar, företagsuppdateringar, guider och berättelser från vattnet',
+      "Det senaste från HAIR URBANE — produktlanseringar, företagsuppdateringar och guider för mäns hårsystem",
   },
   no: {
     title: 'Nyheter',
     subtitle:
-      'Siste nytt fra HAIR URBANE – produktlanseringer, bedriftsoppdateringer, veiledninger og historier fra vannet',
+      "Det siste fra HAIR URBANE — produktlanseringer, firmaoppdateringer og veiledninger for menns hårsystem",
   },
   el: {
     title: 'Νέα',
     subtitle:
-      'Τα τελευταία νέα από την HAIR URBANE – κυκλοφορίες προϊόντων, εταιρικές ενημερώσεις, οδηγοί και ιστορίες από το νερό',
+      "Το πιο πρόσφατο από το HAIR URBANE — λανσάρισμα προϊόντων, ενημερώσεις εταιρείας και οδηγοί συστήματος ανδρικών μαλλιών",
   },
   tr: {
     title: 'Haberler',
-    subtitle: "HAIR URBANE'dan en son haberler – ürün lansmanları, şirket güncellemeleri, rehberler ve sudan hikayeler",
+    subtitle: "HAIR URBANE'den en son haberler — ürün lansmanları, şirket güncellemeleri ve erkek saç sistemi kılavuzları",
   },
   fi: {
     title: 'Uutiset',
-    subtitle: 'Uusimmat HAIR URBANEilta — tuotelanseeraukset, yrityspäivitykset, oppaat ja tarinoita vesiltä',
+    subtitle: "Uusimmat HAIR URBANE -tuotelanseeraukset, yrityspäivitykset ja miesten hiusjärjestelmäoppaat",
   },
   cs: {
     title: 'Novinky',
-    subtitle: 'Nejnovější z HAIR URBANE — uvedení produktů, aktualizace společnosti, průvodci a příběhy z vody',
+    subtitle: "Nejnovější od HAIR URBANE – uvádění produktů na trh, aktualizace společnosti a průvodce systémem pro pánské vlasy",
   },
   da: {
     title: 'Nyheder',
-    subtitle: 'Det seneste fra HAIR URBANE — produktlanceringer, virksomhedsopdateringer, guides og historier fra vandet',
+    subtitle: "Det seneste fra HAIR URBANE — produktlanceringer, virksomhedsopdateringer og guider til mænds hårsystem",
   },
   ro: {
     title: 'Noutăți',
     subtitle:
-      'Cele mai recente de la HAIR URBANE — lansări de produse, actualizări ale companiei, ghiduri și povești de pe apă',
+      "Cele mai recente de la HAIR URBANE — lansări de produse, actualizări ale companiei și ghiduri pentru sistemul de păr pentru bărbați",
   },
   th: {
     title: 'ข่าวสาร',
-    subtitle: 'ข่าวสารล่าสุดจาก HAIR URBANE — การเปิดตัวสินค้า อัปเดตบริษัท คำแนะนำ และเรื่องราวจากบนน้ำ',
+    subtitle: "ข้อมูลล่าสุดจาก HAIR URBANE — การเปิดตัวผลิตภัณฑ์ ข้อมูลอัปเดตของบริษัท และระบบคำแนะนำเกี่ยวกับระบบเส้นผมของผู้ชาย",
   },
 };
 
