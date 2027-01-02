@@ -57,6 +57,7 @@ const {
 } = Astro.props;
 
 const cleanPath = removeLang(new URL(Astro.url).pathname);
+const isNotFoundPage = cleanPath === '/404' || cleanPath === '/404/' || cleanPath === '/404.html';
 
 // Root-only routes have no localized versions — the language dialog must not
 // offer (dead) per-locale links for them. Keep in sync with Layout.astro.
@@ -348,7 +349,7 @@ const languageDialogTitle = headerUi?.['header.language'] || 'Language';
           <li>
             <a
               href={
-                isRootOnlyRoute && l.locale !== currentLocale
+                isNotFoundPage || (isRootOnlyRoute && l.locale !== currentLocale)
                   ? l.locale === defaultLang
                     ? '/'
                     : `/${l.locale}/`
