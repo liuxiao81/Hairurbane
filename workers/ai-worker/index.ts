@@ -807,18 +807,27 @@ async function handleAsk(request: Request, env: Env, ctx: ExecutionContext): Pro
     if (cached) return json(cached);
   }
 
-  const retrieved = await retrieve(question, locale, env, TOP_K, REL_SCORE_MIN);
+  let retrieved: RetrievedChunk[] = [];
+  try {
+    retrieved = await retrieve(question, locale, env, TOP_K, REL_SCORE_MIN);
+  } catch (error) {
+    console.warn('[ask] vector retrieval unavailable, using keyword fallback:', error);
+  }
   if (retrieved.length > 0) {
-    const answer = await generateAnswer(question, history, retrieved, env);
-    const payload: AskResponse = {
-      answer,
-      matches: toMatches(retrieved),
-      sources: toSources(retrieved),
-      mode: 'ai',
-    };
-    if (history.length === 0) cachePut(env, ctx, 'ask', locale, question, payload);
-    quotaAdd(env, ctx, { asks: 1 });
-    return json(payload);
+    try {
+      const answer = await generateAnswer(question, history, retrieved, env);
+      const payload: AskResponse = {
+        answer,
+        matches: toMatches(retrieved),
+        sources: toSources(retrieved),
+        mode: 'ai',
+      };
+      if (history.length === 0) cachePut(env, ctx, 'ask', locale, question, payload);
+      quotaAdd(env, ctx, { asks: 1 });
+      return json(payload);
+    } catch (error) {
+      console.warn('[ask] Workers AI unavailable, using keyword fallback:', error);
+    }
   }
   return json(await keywordFallback(question, locale, env));
 }
@@ -838,20 +847,29 @@ async function handleChat(request: Request, env: Env, ctx: ExecutionContext): Pr
     if (cached) return json({ ...cached, context: cached.context || cached.answer });
   }
 
-  const retrieved = await retrieve(question, locale, env, TOP_K, REL_SCORE_MIN);
+  let retrieved: RetrievedChunk[] = [];
+  try {
+    retrieved = await retrieve(question, locale, env, TOP_K, REL_SCORE_MIN);
+  } catch (error) {
+    console.warn('[chat] vector retrieval unavailable, using keyword fallback:', error);
+  }
   if (retrieved.length > 0) {
-    const answer = await generateAnswer(question, history, retrieved, env);
-    const context = retrieved.map((r) => `[${r.metadata.title}](${r.metadata.url}): ${r.metadata.text}`).join('\n\n');
-    const payload: AskResponse = {
-      answer,
-      context,
-      matches: toMatches(retrieved),
-      sources: toSources(retrieved),
-      mode: 'ai',
-    };
-    if (history.length === 0) cachePut(env, ctx, 'chat', locale, question, payload);
-    quotaAdd(env, ctx, { asks: 1 });
-    return json(payload);
+    try {
+      const answer = await generateAnswer(question, history, retrieved, env);
+      const context = retrieved.map((r) => `[${r.metadata.title}](${r.metadata.url}): ${r.metadata.text}`).join('\n\n');
+      const payload: AskResponse = {
+        answer,
+        context,
+        matches: toMatches(retrieved),
+        sources: toSources(retrieved),
+        mode: 'ai',
+      };
+      if (history.length === 0) cachePut(env, ctx, 'chat', locale, question, payload);
+      quotaAdd(env, ctx, { asks: 1 });
+      return json(payload);
+    } catch (error) {
+      console.warn('[chat] Workers AI unavailable, using keyword fallback:', error);
+    }
   }
   const fallback = await keywordFallback(question, locale, env);
   return json({ ...fallback, context: fallback.answer });
@@ -865,15 +883,27 @@ async function handleSearch(request: Request, env: Env, ctx: ExecutionContext): 
   const query = typeof body.query === 'string' ? body.query.trim() : '';
   if (!query) return json({ error: 'Query required' }, 400);
   const locale = normalizeLocale(body.locale);
-  const vector = await embedOne(query, env);
-  const matches = sortLocaleFirst(await vectorQuery(env, vector, SEARCH_K, locale), locale);
-  const results = matches.map((m) => ({
-    score: m.score,
-    title: m.metadata?.title || '',
-    url: m.metadata?.url || '',
-    snippet: m.metadata?.text?.slice(0, 300) || '',
-  }));
-  return json({ results });
+  try {
+    const vector = await embedOne(query, env);
+    const matches = sortLocaleFirst(await vectorQuery(env, vector, SEARCH_K, locale), locale);
+    const results = matches.map((m) => ({
+      score: m.score,
+      title: m.metadata?.title || '',
+      url: m.metadata?.url || '',
+      snippet: m.metadata?.text?.slice(0, 300) || '',
+    }));
+    return json({ results });
+  } catch (error) {
+    console.warn('[search] vector search unavailable, using keyword fallback:', error);
+    const fallback = await keywordFallback(query, locale, env);
+    const results = fallback.sources.map((source, index) => ({
+      score: Math.max(0.1, 1 - index * 0.1),
+      title: source.title,
+      url: source.url,
+      snippet: fallback.answer.slice(0, 300),
+    }));
+    return json({ results, mode: fallback.mode });
+  }
 }
 
 async function handleEmbed(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
