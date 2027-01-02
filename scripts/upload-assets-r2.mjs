@@ -41,7 +41,7 @@ function walk(dir) {
 const files = [];
 for (const sub of ['images', 'files']) {
   for (const file of walk(path.join(ROOT, 'public', sub))) {
-    const rel = path.relative(path.join(ROOT, 'public', file)).split(path.sep).join('/');
+    const rel = path.relative(path.join(ROOT, 'public'), file).split(path.sep).join('/');
     files.push({ file, key: rel });
   }
 }
