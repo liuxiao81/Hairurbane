@@ -51,6 +51,9 @@ const items = PRODUCTS.map((p) => ({
     if (!dataEl || !listEl) return;
     const products = JSON.parse(dataEl.textContent || '[]');
     const bySlug = Object.fromEntries(products.map((p) => [p.slug, p]));
+    const lang = (document.documentElement.lang || 'en').toLowerCase();
+    const ht = (s) => (window.__hairT ? window.__hairT(s) : s);
+    const LP = (u) => (lang && lang !== 'en' && typeof u === 'string' && u.charAt(0) === '/' ? '/' + lang + u : u);
     const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     function read() {
       try {
@@ -66,7 +69,7 @@ const items = PRODUCTS.map((p) => ({
     function render() {
       const items = read();
       if (!items.length) {
-        listEl.innerHTML = '<div class="card p-8 text-center"><p class="font-display text-2xl">Your quote list is empty</p><p class="mx-auto mt-2 max-w-lg text-sm leading-relaxed text-muted">Browse our 17 hair systems and click “Add to quote” on any model you would like us to price.</p><div class="mt-5 flex flex-wrap justify-center gap-3"><a href="/products/" class="hair-btn-primary !px-4 !py-2 text-sm">Browse hair systems</a><a href="/find-your-hair-system/" class="hair-btn-outline !px-4 !py-2 text-sm">Hair System Finder</a></div></div>';
+        listEl.innerHTML = '<div class="card p-8 text-center"><p class="font-display text-2xl">' + ht('Your quote list is empty') + '</p><p class="mx-auto mt-2 max-w-lg text-sm leading-relaxed text-muted">' + ht('Browse our 17 hair systems and click “Add to quote” on any model you would like us to price.') + '</p><div class="mt-5 flex flex-wrap justify-center gap-3"><a href="' + LP('/products/') + '" class="hair-btn-primary !px-4 !py-2 text-sm">' + ht('Browse hair systems') + '</a><a href="' + LP('/find-your-hair-system/') + '" class="hair-btn-outline !px-4 !py-2 text-sm">' + ht('Hair System Finder') + '</a></div></div>';
         actions?.classList.add('hidden');
         actions?.classList.remove('flex');
         return;
@@ -75,25 +78,27 @@ const items = PRODUCTS.map((p) => ({
       actions?.classList.add('flex');
       listEl.innerHTML = '<div class="space-y-3">' + items.map((item) => {
         const p = bySlug[item.slug];
+        const url = esc(LP(p.url));
+        const name = esc(ht(p.name));
         return '<article class="card flex flex-col gap-4 p-4 sm:flex-row sm:items-center">' +
-          '<a href="' + esc(p.url) + '" class="block w-full overflow-hidden rounded-xl bg-white sm:w-28"><img src="' + esc(p.image) + '" alt="' + esc(p.name) + '" loading="lazy" class="aspect-square w-full object-cover" /></a>' +
-          '<div class="min-w-0 flex-1"><p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">' + esc(p.collection) + ' · ' + esc(p.code) + '</p>' +
-          '<h2 class="mt-1 font-display text-xl leading-snug"><a href="' + esc(p.url) + '" class="hover:text-copper-dark">' + esc(p.name) + '</a></h2>' +
-          '<p class="mt-1 text-sm text-muted">' + esc(p.tagline) + '</p>' +
-          '<p class="mt-1 text-xs text-muted">Sizes: ' + esc(p.sizes.join(', ')) + '</p></div>' +
-          '<div class="flex items-center gap-2"><label class="text-xs font-semibold text-muted" for="qty-' + esc(p.slug) + '">Qty</label><input id="qty-' + esc(p.slug) + '" data-qty="' + esc(p.slug) + '" type="number" min="1" max="500" value="' + esc(item.quantity) + '" class="w-20 rounded-xl border border-line bg-cream/60 px-3 py-2 text-sm outline-none focus:border-copper focus:bg-white" />' +
-          '<button type="button" data-remove="' + esc(p.slug) + '" class="rounded-full border border-line px-3 py-2 text-xs font-semibold text-muted transition hover:border-copper hover:text-copper-dark">Remove</button></div></article>';
+          '<a href="' + url + '" class="block w-full overflow-hidden rounded-xl bg-white sm:w-28"><img src="' + esc(p.image) + '" alt="' + name + '" loading="lazy" class="aspect-square w-full object-cover" /></a>' +
+          '<div class="min-w-0 flex-1"><p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">' + esc(ht(p.collection)) + ' · ' + esc(p.code) + '</p>' +
+          '<h2 class="mt-1 font-display text-xl leading-snug"><a href="' + url + '" class="hover:text-copper-dark">' + name + '</a></h2>' +
+          '<p class="mt-1 text-sm text-muted">' + esc(ht(p.tagline)) + '</p>' +
+          '<p class="mt-1 text-xs text-muted">' + ht('Sizes:') + ' ' + esc(p.sizes.join(', ')) + '</p></div>' +
+          '<div class="flex items-center gap-2"><label class="text-xs font-semibold text-muted" for="qty-' + esc(p.slug) + '">' + ht('Qty') + '</label><input id="qty-' + esc(p.slug) + '" data-qty="' + esc(p.slug) + '" type="number" min="1" max="500" value="' + esc(item.quantity) + '" class="w-20 rounded-xl border border-line bg-cream/60 px-3 py-2 text-sm outline-none focus:border-copper focus:bg-white" />' +
+          '<button type="button" data-remove="' + esc(p.slug) + '" class="rounded-full border border-line px-3 py-2 text-xs font-semibold text-muted transition hover:border-copper hover:text-copper-dark">' + ht('Remove') + '</button></div></article>';
       }).join('') + '</div>';
-      const lines = ['Hair system quote request', ''];
+      const lines = [ht('Hair system quote request'), ''];
       items.forEach((item, i) => {
         const p = bySlug[item.slug];
-        lines.push((i + 1) + '. ' + p.name + ' (' + p.code + ') — Qty: ' + item.quantity);
+        lines.push((i + 1) + '. ' + ht(p.name) + ' (' + p.code + ') — ' + ht('Qty:') + ' ' + item.quantity);
       });
-      lines.push('', 'Please confirm price, available base sizes, hair color matching, shipping and lead time.');
+      lines.push('', ht('Please confirm price, available base sizes, hair color matching, shipping and lead time.'));
       const msg = lines.join('\n');
-      if (sendLink) sendLink.href = '/contact/?subject=' + encodeURIComponent('Product advice & quote') + '&message=' + encodeURIComponent(msg);
+      if (sendLink) sendLink.href = LP('/contact/?subject=' + encodeURIComponent('Product advice & quote') + '&message=' + encodeURIComponent(msg));
       const totalQty = items.reduce((sum, item) => sum + item.quantity, 0);
-      if (status) status.textContent = items.length + ' model' + (items.length > 1 ? 's' : '') + ' · ' + totalQty + ' unit' + (totalQty > 1 ? 's' : '') + ' in your quote list.';
+      if (status) status.textContent = ht('{n} models · {m} units in your quote list.').replace('{n}', String(items.length)).replace('{m}', String(totalQty));
     }
     listEl.addEventListener('change', (e) => {
       const input = e.target;
@@ -110,7 +115,7 @@ const items = PRODUCTS.map((p) => ({
       const slug = btn.getAttribute('data-remove');
       write(read().filter((x) => x.slug !== slug));
     });
-    clearBtn?.addEventListener('click', () => { write([]); if (status) status.textContent = 'Quote list cleared.'; });
+    clearBtn?.addEventListener('click', () => { write([]); if (status) status.textContent = ht('Quote list cleared.'); });
     window.addEventListener('storage', (e) => { if (e.key === KEY) render(); });
     render();
   })();

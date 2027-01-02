@@ -18,7 +18,7 @@ const LANGS = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/site/i18n-con
 const TARGET_LANGS = Object.keys(LANGS).filter((l) => l !== 'en');
 const SKIP_DIRS = new Set([
   ...Object.keys(LANGS),
-  'keystatic', 'admin', 'login', 'register', 'cart', 'checkout', 'order-confirmation', 'account', 'api', 'internal',
+  'keystatic', 'admin', 'login', 'register', 'checkout', 'order-confirmation', 'account', 'api', 'internal',
 ]);
 const BATCH_CHARS = 3400;
 const BATCH_ITEMS = 40;
@@ -185,6 +185,27 @@ function extractStrings() {
         addJson(JSON.parse(jm[1]));
       } catch {
         /* ignore malformed JSON */
+      }
+    }
+    const ldRe = /<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi;
+    let lm;
+    const ldFields = new Set(['name', 'description', 'headline', 'text']);
+    const addLd = (v) => {
+      if (Array.isArray(v)) v.forEach(addLd);
+      else if (v && typeof v === 'object') {
+        for (const [k, val] of Object.entries(v)) {
+          if (typeof val === 'string' && ldFields.has(k)) {
+            const t = normalize(val);
+            if (isTranslatableText(t)) strings.add(t);
+          } else if (val && typeof val === 'object') addLd(val);
+        }
+      }
+    };
+    while ((lm = ldRe.exec(html))) {
+      try {
+        addLd(JSON.parse(lm[1]));
+      } catch {
+        /* ignore malformed JSON-LD */
       }
     }
   }

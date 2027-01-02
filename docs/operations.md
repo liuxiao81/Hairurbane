@@ -43,8 +43,10 @@
    - 结果写入 36 个非英语词典（约 1,750 条/语言）；型号/材料术语、尺寸、邮箱、公司名与地址等专有名词保留原文。
 3. 构建时 `apply-hair-translations.mjs` 将词典应用于 `dist/<lang>/`：文本节点/标题/描述/OG/`alt`/`placeholder`/`aria-label`/`title` 属性（跳过 `<script>`/`<style>` 块）；品牌名 `HAIR URBANE` 保护（译文中丢失品牌名的条目回退英文）；description 自动裁剪至 ≤160 字符。
    - **动态脚本文案**：页面内联脚本用 `ht('English')` 包裹动态文案（`window.__hairT` 在 `<head>` 注入当前语言词典映射）；静态/动态链接用 `LP('/path/')` 自动补语言前缀；`type="application/json"` 数据块里的产品名、标签、推荐理由等也会进入映射，供 `ht(r.name)`/`ht(why)` 等变量查询。
-   - `<script>`/`<style>`/JSON-LD 内容不改写；`/search/` 脚本始终输出并在无 `q` 时提前返回，避免静态构建时因条件渲染丢失。
-4. 提交词典与页面改动，推送部署。
+   - `<script>`/`<style>` 内容不改写；JSON-LD 块保持合法 JSON，仅翻译 `name`/`description`/`headline`/`text` 字段（其余字段如 `@type`/`url`/`sku` 原样保留）；JSON-LD 专属文案也会进入 `hair-content` 词典一起翻译。
+   - `/search/` 脚本始终输出并在无 `q` 时提前返回，避免静态构建时因条件渲染丢失。
+4. 构建流水线随后执行 `scripts/localize-internal-links.mjs`（`node scripts/localize-internal-links.mjs`）：将 `dist/<lang>/**.html` 中正文/表单的根相对链接（`href`/`action`）补当前语言前缀（含 `/cart/` 本地化 Quote List 与 NEWS_LOCALES 的 `/news/` 路由）；保留语言切换链接、资源、API 与根 only 路由（`/login/`、`/account/`、`/checkout/` 等）。
+5. 提交词典与页面改动，推送部署。
 
 ### News 多语言 chrome
 - `workers/shared/news-render.ts` 的 `NEWS_UI` 含 19 种语言标题/副标题；News 文章正文为英文 canonical，15 语言页面 chrome 本地化；其余语言回退英文。

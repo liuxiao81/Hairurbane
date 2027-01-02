@@ -5,6 +5,7 @@ export const LOCALIZED_ROUTES = new Set([
   '/disclaimer',
   '/privacy',
   '/terms',
+  '/cart',
   '/products',
   '/collections',
   '/hair-colors',

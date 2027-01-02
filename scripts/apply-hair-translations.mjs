@@ -143,6 +143,40 @@ function translateAttrs(html, dict) {
   });
   return { html, count: c };
 }
+const LD_TEXT_FIELDS = new Set(['name', 'description', 'headline', 'text']);
+function translateJsonLd(html, dict) {
+  let count = 0;
+  html = html.replace(/(<script\b[^>]*type="application\/ld\+json"[^>]*>)([\s\S]*?)(<\/script>)/gi, (all, open, body, close) => {
+    let data;
+    try {
+      data = JSON.parse(body);
+    } catch {
+      return all;
+    }
+    const walk = (v) => {
+      if (Array.isArray(v)) return v.map(walk);
+      if (v && typeof v === 'object') {
+        for (const [k, val] of Object.entries(v)) {
+          if (typeof val === 'string' && LD_TEXT_FIELDS.has(k)) {
+            const norm = normalize(val);
+            const tr = norm ? trLookup(dict, norm) : '';
+            if (tr) {
+              v[k] = tr;
+              count++;
+            }
+          } else if (val && typeof val === 'object') {
+            v[k] = walk(val);
+          }
+        }
+      }
+      return v;
+    };
+    const next = walk(data);
+    const json = JSON.stringify(next).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
+    return open + json + close;
+  });
+  return { html, count };
+}
 function injectHtMap(html, dict) {
   const keys = new Set();
   const re = /\bht\(\s*(['"])((?:\\.|(?!\1)[^\\])*)\1\s*\)/g;
@@ -225,12 +259,14 @@ for (const file of langFiles) {
     html = head.html;
     const main = translateMain(html, dict);
     html = main.html;
+    const ld = translateJsonLd(html, dict);
+    html = ld.html;
     const jsMap = injectHtMap(html, dict);
     html = jsMap.html;
-    if (head.count + main.count + jsMap.injected > 0) {
+    if (head.count + main.count + ld.count + jsMap.injected > 0) {
       fs.writeFileSync(f, html);
       pages++;
-      strings += head.count + main.count + jsMap.injected;
+      strings += head.count + main.count + ld.count + jsMap.injected;
     }
   }
   totalPages += pages;

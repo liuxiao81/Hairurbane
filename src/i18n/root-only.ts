@@ -16,6 +16,7 @@ const LOCALIZED_ROUTE_STEMS = new Set([
   '/find-your-hair-system',
   '/search',
   '/terms',
+  '/cart',
 ]);
 
 export function isLocalizedRoute(pathWithoutLang: string): boolean {

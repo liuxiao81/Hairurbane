@@ -77,7 +77,7 @@ src/
     [lang]/...                      37 语言包装路由（import 英文页面组件）
     llms*.ts, llms/products/[slug].ts, llms/guides/[slug].ts
     sitemap.xml.ts, sitemap-products.xml.ts, manifest.json.ts, search-index.json.ts
-    admin.astro, login/register/cart/checkout/order-confirmation/account/orders
+    admin.astro, login/register/checkout/order-confirmation/account/orders（cart.astro 为 Quote List，已随 37 语言本地化）
     keystatic/*                     后台管理工具页
     ai-answer-center/index.astro
   layouts/
@@ -112,8 +112,9 @@ public/
 5. `node scripts/generate-image-dimensions.mjs` — 扫描 `public/images` 生成 `src/data/site/image-dimensions.json`（152 张）。
 6. `astro build` — 静态生成（约 1,500+ 页面：EN + 37 语言 + LLM/地图/sitemap 等端点）。
 7. `node scripts/apply-hair-translations.mjs` — 对 `dist/<lang>/**.html` 的 `<main>` 文本、`<title>`、description/OG meta、`alt`/`placeholder`/`aria-label`/`title` 属性应用 `src/i18n/hair-content/<lang>.json`；保护品牌名 `HAIR URBANE` 不被误译；description 裁剪至 ≤160 字符；向含 `ht('…')` 的本地化页面注入 `<head>` 级 `window.__hairT` 词典映射（包含 `type="application/json"` 数据块中的产品/推荐理由等动态值）。
-8. `node scripts/rewrite-assets-cdn.mjs` — 将所有 `/images/`、`/files/` 及 `https://hairurbane.com/images/` 重写为 `https://assets.hairurbane.com/...`。
-9. `node scripts/generate-ai-corpus.mjs` — 从 `dist/` 抽取可索引页面文本，生成 `dist/ai-corpus.json` 与 `dist/ai-corpus/<locale>.json`（37 语言，约 2,600 chunks），同时作为 AI Worker 关键词兜底语料与 `/ai-corpus.json` 运行时数据。
+8. `node scripts/localize-internal-links.mjs` — 将 `dist/<lang>/**.html` 中正文与表单的根相对 `href`/`action` 补当前语言前缀（本地化路由、`/cart/` Quote List、NEWS_LOCALES 的 `/news/`）；跳过语言切换链接、资源/API、根 only 路由（login/account/checkout 等）。
+9. `node scripts/rewrite-assets-cdn.mjs` — 将所有 `/images/`、`/files/` 及 `https://hairurbane.com/images/` 重写为 `https://assets.hairurbane.com/...`。
+10. `node scripts/generate-ai-corpus.mjs` — 从 `dist/` 抽取可索引页面文本，生成 `dist/ai-corpus.json` 与 `dist/ai-corpus/<locale>.json`（37 语言，约 2,600 chunks），同时作为 AI Worker 关键词兜底语料与 `/ai-corpus.json` 运行时数据。
 
 其他关键脚本：
 
@@ -129,11 +130,11 @@ public/
 
 - 语言列表：en, de, pt, fr, es, it, ru, pl, ar, nl, sv, no, el, fi, da, th, tr, id, cs, hr, hu, ro, sk, bg, sl, sr, lt, lv, et, he, ms, tl, kk, uz, uk, az, fa。
 - **UI 词典**：`src/data/site/i18n-config.json`，37 语言、仅保留源码引用的 80 个键（泳池时代遗留键已清理）；新增/修改 EN 键后运行 `node scripts/translate-i18n-keys.mjs` 批量补齐，脚本通过 `.cache/i18n-source-hashes.json` 识别英文源文变更并强制重译全部语言；`HAIR URBANE` 占位符保护；缺失键在 `_gen-uiall.cjs` 合并时回退 EN。
-- **路由**：`src/i18n/config.ts`、`routing.ts`、`root-only.ts`；`LOCALIZED_ROUTES` 定义可语言前缀的路径（products/collections/guides/hair-colors/custom-order/salon-wholesale/shipping-returns/about/contact/faq/privacy/terms/disclaimer/search/find-your-hair-system）。`/news/` 由 News Worker 处理 15 种语言前缀（其余回退 EN）。
+- **路由**：`src/i18n/config.ts`、`routing.ts`、`root-only.ts`；`LOCALIZED_ROUTES` 定义可语言前缀的路径（products/collections/guides/hair-colors/custom-order/custom-order-builder/hair-system-size-calculator/salon-wholesale/oem-odm/manufacturing-quality/support/shipping-returns/about/contact/faq/privacy/terms/disclaimer/search/find-your-hair-system/cart）。`/news/` 由 News Worker 处理 15 种语言前缀（其余回退 EN）。
 - **本地化页面**：`src/pages/[lang]/` 下的包装页 import 英文页面组件，渲染时 `Astro.url` 驱动当前 locale 的 Header/Footer/语言切换器与 canonical/hreflang。
-- **长文内容词典**：`src/i18n/hair-content/<lang>.json`（36 个非英语，每份约 1,750 条），构建后处理应用到本地化页面文本/标题/meta/`alt`/`placeholder`/`aria-label`/`title`。品牌名 `HAIR URBANE` 与 `{占位符}`（`{n}`/`{ref}`/`{l}`/`{w}`/`{unit}`）通过编号占位符保护并强制译文保留；`nav.footNote` 的 `{year}` 占位符跨语言统一修复。审计后仅剩型号/材料术语（Hybrid/Mono/Hollywood）、`Australia`、公司地址等专有名词保留英文。
-- **动态脚本文案**：find-your-hair-system、hair-system-size-calculator、custom-order-builder、contact、hair-colors、search、products/compare 与 Header 搜索脚本用 `ht('…')` 取当前语言翻译、用 `LP('/path/')` 为动态链接补语言前缀；`apply-hair-translations.mjs` 在 `<head>` 注入 `window.__hairT`（仅当前页面用到的词条 + JSON 数据块中的产品名/标签/推荐理由）；未匹配时回退英文。
-- **hreflang**：`Layout.astro` 为可本地化路由输出 37 语言 + x-default 链接；根 only 路由（admin/api/cart 等）不输出语言/alternate 链接。
+- **长文内容词典**：`src/i18n/hair-content/<lang>.json`（36 个非英语，每份约 1,800 条），构建后处理应用到本地化页面文本/标题/meta/`alt`/`placeholder`/`aria-label`/`title` 及 JSON-LD 的 `name`/`description`/`headline`/`text` 字段。品牌名 `HAIR URBANE` 与 `{占位符}`（`{n}`/`{ref}`/`{l}`/`{w}`/`{unit}`）通过编号占位符保护并强制译文保留；`nav.footNote` 的 `{year}` 占位符跨语言统一修复。审计后仅剩型号/材料术语（Hybrid/Mono/Hollywood）、`Australia`、公司地址等专有名词保留英文。
+- **动态脚本文案**：find-your-hair-system、hair-system-size-calculator、custom-order-builder、contact、hair-colors、search、products/compare、cart（Quote List）与 Header 搜索脚本用 `ht('…')` 取当前语言翻译、用 `LP('/path/')` 为动态链接补语言前缀；`apply-hair-translations.mjs` 在 `<head>` 注入 `window.__hairT`（仅当前页面用到的词条 + JSON 数据块中的产品名/标签/推荐理由）；未匹配时回退英文。构建后 `scripts/localize-internal-links.mjs` 统一为正文/表单的根相对 `href`/`action` 补语言前缀（含本地化 Quote List 与 NEWS_LOCALES 的 `/news/`），跳过语言切换、资源/API 与根 only 路由；JSON-LD 仅翻译白名单字段并保持合法 JSON。
+- **hreflang**：`Layout.astro` 为可本地化路由输出 37 语言 + x-default 链接；根 only 路由（admin/api/checkout/account/login 等）不输出语言/alternate 链接。Quote List（`/cart/` 与 `/<lang>/cart/`）已纳入本地化路由并在 37 语言中输出。
 - **语言切换**：`Header.astro` 读取 `languages.yaml`，`localizeUsePath()` 生成目标 locale URL；404 页特判跳语言首页。
 
 ## 6. 内容与图片

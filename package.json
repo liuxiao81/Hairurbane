@@ -10,7 +10,7 @@
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
-    "build": "node scripts/generate-data-json.mjs && node scripts/_gen-uiall.cjs && node scripts/_gen-pages.cjs && node scripts/gen-icon-svgs.cjs && node scripts/generate-image-dimensions.mjs && astro build && node scripts/apply-hair-translations.mjs && node scripts/rewrite-assets-cdn.mjs && node scripts/generate-ai-corpus.mjs",
+    "build": "node scripts/generate-data-json.mjs && node scripts/_gen-uiall.cjs && node scripts/_gen-pages.cjs && node scripts/gen-icon-svgs.cjs && node scripts/generate-image-dimensions.mjs && astro build && node scripts/apply-hair-translations.mjs && node scripts/localize-internal-links.mjs && node scripts/rewrite-assets-cdn.mjs && node scripts/generate-ai-corpus.mjs",
     "preview": "astro preview",
     "astro": "astro",
     "check:astro": "node scripts/generate-data-json.mjs && node scripts/_gen-uiall.cjs && node scripts/_gen-pages.cjs && astro check",
