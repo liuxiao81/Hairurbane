@@ -44,11 +44,11 @@ const metadata = {
           Continue to Checkout
         </a>
       ) : (
-        <p class="mt-5 rounded-lg bg-gray-50 px-4 py-3 text-sm text-gray-600 dark:bg-slate-800/60 dark:text-slate-300">
+        <p class="mt-5 rounded-lg bg-cream/60 px-4 py-3 text-sm text-gray-600 dark:bg-slate-800/60 dark:text-slate-300">
           Online checkout is not enabled yet. Your cart is saved in this browser.
         </p>
       )}
-      <a href="/products/" class="mt-4 block text-center text-sm text-sky-600 hover:underline dark:text-sky-400">
+      <a href="/products/" class="mt-4 block text-center text-sm text-copper-dark hover:underline dark:text-copper-light">
         Continue shopping
       </a>
     </div>
@@ -124,7 +124,7 @@ const metadata = {
       itemsRoot.innerHTML =
         '<div class="rounded-xl border border-dashed border-gray-300 dark:border-slate-700 p-10 text-center">' +
         '<p class="text-gray-600 dark:text-slate-400">Your cart is empty.</p>' +
-        '<a href="/products/" class="mt-4 inline-block text-sm font-semibold text-sky-600 hover:underline dark:text-sky-400">Browse retail sets</a>' +
+        '<a href="/products/" class="mt-4 inline-block text-sm font-semibold text-copper-dark hover:underline dark:text-copper-light">Browse retail sets</a>' +
         '</div>';
       summary.classList.add('hidden');
       return;

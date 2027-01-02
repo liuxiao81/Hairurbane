@@ -159,7 +159,7 @@ const languageDialogTitle = headerUi?.['header.language'] || 'Language';
           type="button"
           data-search-trigger
           aria-label="Search"
-          class="text-muted dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 rounded-lg text-sm p-2.5 inline-flex items-center"
+          class="text-muted dark:text-gray-400 hover:bg-cream-dark dark:hover:bg-gray-700 focus:outline-none focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 rounded-lg text-sm p-2.5 inline-flex items-center"
         >
           <Icon name="tabler:search" class="w-5 h-5" />
         </button>
@@ -168,7 +168,7 @@ const languageDialogTitle = headerUi?.['header.language'] || 'Language';
           data-lang-button
           data-lang-trigger
           aria-label="Choose language"
-          class="inline-flex items-center justify-center w-9 h-9 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+          class="inline-flex items-center justify-center w-9 h-9 rounded-full hover:bg-cream-dark dark:hover:bg-cream-dark transition-colors"
         >
           <Icon name="tabler:world" class="w-5 h-5" />
         </button>
@@ -185,17 +185,17 @@ const languageDialogTitle = headerUi?.['header.language'] || 'Language';
               <>
                 <button
                   type="button"
-                  class="hover:text-link dark:hover:text-white px-4 py-3 flex items-center whitespace-nowrap"
+                  class="hover:text-copper-dark dark:hover:text-white px-4 py-3 flex items-center whitespace-nowrap"
                 >
                   {t(text, currentLocale)}{' '}
                   <Icon name="tabler:chevron-down" class="w-3.5 h-3.5 ml-0.5 rtl:ml-0 rtl:mr-0.5 hidden md:inline" />
                 </button>
-                <ul class="dropdown-menu md:backdrop-blur-md dark:md:bg-dark rounded md:absolute pl-4 md:pl-0 md:hidden font-medium md:bg-white/90 md:min-w-[200px] drop-shadow-xl">
+                <ul class="dropdown-menu md:backdrop-blur-md dark:md:bg-dark rounded md:absolute pl-4 md:pl-0 md:hidden font-medium md:bg-cream/95 md:border md:border-line md:min-w-[200px] drop-shadow-xl">
                   {links.map(({ text: text2, href: href2 }) => (
                     <li>
                       <a
                         class:list={[
-                          'first:rounded-t last:rounded-b md:hover:bg-gray-100 hover:text-link dark:hover:text-white dark:hover:bg-gray-700 py-2 px-5 block whitespace-no-wrap',
+                          'first:rounded-t last:rounded-b md:hover:bg-cream-dark hover:text-copper-dark dark:hover:text-white dark:hover:bg-gray-700 py-2 px-5 block whitespace-no-wrap',
                           { 'aw-link-active': href2 === cleanPath },
                         ]}
                         href={localizeHref(href2, currentLocale)}
@@ -210,7 +210,7 @@ const languageDialogTitle = headerUi?.['header.language'] || 'Language';
             ) : (
               <a
                 class:list={[
-                  'hover:text-link dark:hover:text-white px-4 py-3 flex items-center whitespace-nowrap',
+                  'hover:text-copper-dark dark:hover:text-white px-4 py-3 flex items-center whitespace-nowrap',
                   { 'aw-link-active': href === cleanPath },
                 ]}
                 href={localizeHref(href, currentLocale)}
@@ -234,14 +234,14 @@ const languageDialogTitle = headerUi?.['header.language'] || 'Language';
           <a
             href="/account/orders/"
             aria-label="Account orders"
-            class="text-muted dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 rounded-lg text-sm p-2.5 inline-flex items-center"
+            class="text-muted dark:text-gray-400 hover:bg-cream-dark dark:hover:bg-gray-700 focus:outline-none focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 rounded-lg text-sm p-2.5 inline-flex items-center"
           >
             <Icon name="tabler:user" class="w-5 h-5" />
           </a>
           <a
             href="/cart/"
             aria-label="Shopping cart"
-            class="text-muted dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 rounded-lg text-sm p-2.5 inline-flex items-center"
+            class="text-muted dark:text-gray-400 hover:bg-cream-dark dark:hover:bg-gray-700 focus:outline-none focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 rounded-lg text-sm p-2.5 inline-flex items-center"
           >
             <Icon name="tabler:shopping-cart" class="w-5 h-5" />
           </a>
@@ -251,14 +251,14 @@ const languageDialogTitle = headerUi?.['header.language'] || 'Language';
               type="button"
               data-search-trigger
               aria-label="Search"
-              class="text-muted dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 rounded-lg text-sm p-2.5 inline-flex items-center"
+              class="text-muted dark:text-gray-400 hover:bg-cream-dark dark:hover:bg-gray-700 focus:outline-none focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 rounded-lg text-sm p-2.5 inline-flex items-center"
             >
               <Icon name="tabler:search" class="w-5 h-5" />
             </button>
           )}
           {showRssFeed && (
             <a
-              class="text-muted dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 rounded-lg text-sm p-2.5 inline-flex items-center"
+              class="text-muted dark:text-gray-400 hover:bg-cream-dark dark:hover:bg-gray-700 focus:outline-none focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 rounded-lg text-sm p-2.5 inline-flex items-center"
               aria-label="RSS Feed"
               href={getAsset('/rss.xml')}
             >
@@ -271,7 +271,7 @@ const languageDialogTitle = headerUi?.['header.language'] || 'Language';
           data-lang-button-desktop
           data-lang-trigger
           aria-label="Choose language"
-          class="hidden md:inline-flex items-center justify-center w-9 h-9 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+          class="hidden md:inline-flex items-center justify-center w-9 h-9 rounded-full hover:bg-cream-dark dark:hover:bg-cream-dark transition-colors"
         >
           <Icon name="tabler:world" class="w-5 h-5" />
         </button>
@@ -301,18 +301,18 @@ const languageDialogTitle = headerUi?.['header.language'] || 'Language';
   aria-hidden="true"
 >
   <div class="max-w-2xl mx-auto mt-20 px-4">
-    <div class="bg-white dark:bg-gray-950 rounded-xl shadow-2xl border border-gray-200 dark:border-gray-800 overflow-hidden">
-      <div class="flex items-center gap-3 px-4 py-3 border-b border-gray-200 dark:border-gray-800">
+    <div class="bg-cream dark:bg-gray-950 rounded-xl shadow-2xl border border-line dark:border-gray-800 overflow-hidden">
+      <div class="flex items-center gap-3 px-4 py-3 border-b border-line dark:border-gray-800">
         <Icon name="tabler:search" class="w-5 h-5 text-gray-400 shrink-0" />
         <input
           type="text"
           data-search-input
           placeholder={searchPlaceholder}
           aria-label={searchPlaceholder}
-          class="flex-1 bg-transparent outline-none text-base text-gray-900 dark:text-gray-100 placeholder-gray-400"
+          class="flex-1 bg-transparent outline-none text-base text-ink dark:text-gray-100 placeholder-gray-400"
           autocomplete="off"
         />
-        <kbd class="text-xs text-gray-400 border border-gray-300 dark:border-gray-700 rounded px-1.5 py-0.5">Esc</kbd>
+        <kbd class="text-xs text-gray-400 border border-line dark:border-gray-700 rounded px-1.5 py-0.5">Esc</kbd>
       </div>
       <div data-search-results class="max-h-[60vh] overflow-y-auto p-2">
         <div
@@ -331,13 +331,13 @@ const languageDialogTitle = headerUi?.['header.language'] || 'Language';
 
 <div id="lang-dialog" data-lang-dialog class="hidden fixed inset-0 z-[70] bg-black/50" aria-hidden="true">
   <div class="flex items-start justify-center min-h-full pt-[12vh] px-4 pb-8">
-    <div class="bg-white dark:bg-gray-950 rounded-2xl shadow-2xl w-full max-w-2xl overflow-hidden">
+    <div class="bg-cream dark:bg-gray-950 rounded-2xl shadow-2xl w-full max-w-2xl overflow-hidden">
       <div class="flex items-center justify-between px-5 pt-5 pb-2">
-        <h2 class="text-base font-semibold text-gray-900 dark:text-gray-100">{languageDialogTitle}</h2>
+        <h2 class="text-base font-semibold text-ink dark:text-gray-100">{languageDialogTitle}</h2>
         <button
           type="button"
           data-lang-close
-          class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors -mr-2 -mt-1"
+          class="p-2 rounded-full hover:bg-cream-dark dark:hover:bg-cream-dark transition-colors -mr-2 -mt-1"
         >
           <Icon name="tabler:x" class="w-4 h-4" />
         </button>
@@ -357,14 +357,14 @@ const languageDialogTitle = headerUi?.['header.language'] || 'Language';
               data-lang-code={l.code}
               data-lang-name={l.name}
               class:list={[
-                'flex items-center justify-center px-2 py-2 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors text-sm font-medium text-center',
+                'flex items-center justify-center px-2 py-2 rounded-xl hover:bg-cream-dark dark:hover:bg-cream-dark transition-colors text-sm font-medium text-center',
                 l.locale === currentLocale
-                  ? 'bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-gray-100'
+                  ? 'bg-gray-100 dark:bg-gray-800 text-ink dark:text-gray-100'
                   : 'text-gray-700 dark:text-gray-300',
               ]}
             >
               <span>{l.name}</span>
-              {l.locale === currentLocale && <Icon name="tabler:check" class="w-4 h-4 ml-1 text-blue-600 shrink-0" />}
+              {l.locale === currentLocale && <Icon name="tabler:check" class="w-4 h-4 ml-1 text-copper-dark shrink-0" />}
             </a>
           </li>
         ))}
@@ -539,10 +539,10 @@ const languageDialogTitle = headerUi?.['header.language'] || 'Language';
     }
     function typeBadge(type) {
       const colors = {
-        product: 'bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300',
-        article: 'bg-green-100 text-green-700 dark:bg-green-900/50 dark:text-green-300',
-        guide: 'bg-purple-100 text-purple-700 dark:bg-purple-900/50 dark:text-purple-300',
-        page: 'bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-400',
+        product: 'bg-cream-dark text-copper-dark',
+        article: 'bg-cream-dark text-copper-dark',
+        guide: 'bg-cream-dark text-copper-dark',
+        page: 'bg-cream-dark text-muted',
       };
       const c = colors[type] || colors.page;
       return (
@@ -610,11 +610,11 @@ const languageDialogTitle = headerUi?.['header.language'] || 'Language';
           return (
             '<li><a href="' +
             escapeAttr(localizedHref(m)) +
-            '" class="flex items-center gap-2 px-3 py-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-800">' +
+            '" class="flex items-center gap-2 px-3 py-2 rounded-md hover:bg-cream-dark dark:hover:bg-cream-dark">' +
             img +
             '<div class="flex items-center gap-1.5 min-w-0 flex-1">' +
             typeBadge(m.type) +
-            '<span class="text-sm font-medium text-gray-900 dark:text-gray-100 truncate">' +
+            '<span class="text-sm font-medium text-ink dark:text-gray-100 truncate">' +
             escapeHtml(m.title) +
             '</span></div>' +
             '</a></li>'

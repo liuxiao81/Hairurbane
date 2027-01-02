@@ -51,7 +51,7 @@ const { id = 'hero-carousel', slides = [], autoplayInterval = 5000, isDark = fal
             <div class="max-w-3xl text-white">
               {s.tagline && (
                 <p
-                  class="text-sm md:text-base font-semibold uppercase tracking-widest text-sky-300 mb-3"
+                  class="text-sm md:text-base font-semibold uppercase tracking-widest text-copper-light mb-3"
                   set:html={s.tagline}
                 />
               )}
@@ -70,7 +70,7 @@ const { id = 'hero-carousel', slides = [], autoplayInterval = 5000, isDark = fal
                       class:list={[
                         'inline-flex items-center font-semibold px-5 py-2.5 rounded-md text-sm transition',
                         a.variant === 'primary' || !a.variant
-                          ? 'bg-sky-600 hover:bg-sky-700 text-white'
+                          ? 'bg-copper hover:bg-copper-dark text-cream'
                           : a.variant === 'secondary'
                             ? 'bg-white text-slate-900 hover:bg-slate-100'
                             : 'border border-white/40 text-white hover:bg-white/10',

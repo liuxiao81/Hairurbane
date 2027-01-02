@@ -75,7 +75,7 @@ if (token) {
       <CsvToolbar dir="src/content/news/" label="Posts" />
       <a
         href="/keystatic/posts/new/"
-        class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium rounded-md"
+        class="px-4 py-2 bg-copper hover:bg-copper-dark text-white text-sm font-medium rounded-md"
       >
         + New Post
       </a>
@@ -117,7 +117,7 @@ if (token) {
             <td class="px-4 py-3">
               <a
                 href={`/keystatic/posts/${encodeURIComponent(row.name)}/`}
-                class="text-blue-600 dark:text-blue-400 hover:underline font-medium"
+                class="text-copper-dark dark:text-copper-light hover:underline font-medium"
               >
                 {row.title}
               </a>
@@ -125,7 +125,7 @@ if (token) {
             </td>
             <td class="px-4 py-3">
               {row.category ? (
-                <span class="inline-block px-2 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300 text-xs">
+                <span class="inline-block px-2 py-0.5 rounded-full bg-cream-dark dark:bg-ink text-copper-dark dark:text-copper-light text-xs">
                   {row.category}
                 </span>
               ) : (

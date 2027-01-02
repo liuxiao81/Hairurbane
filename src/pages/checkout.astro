@@ -141,7 +141,7 @@ const metadata = {
               />
             </div>
 
-            <p class="rounded-lg bg-gray-50 px-4 py-3 text-xs text-gray-500 dark:bg-slate-800/60 dark:text-slate-400">
+            <p class="rounded-lg bg-cream/60 px-4 py-3 text-xs text-gray-500 dark:bg-slate-800/60 dark:text-slate-400">
               Shipping is calculated from your delivery address before payment. Taxes are added according to your
               destination where required.
             </p>
@@ -155,13 +155,13 @@ const metadata = {
             </button>
           </form>
         ) : (
-          <div class="rounded-xl border border-gray-200 bg-gray-50 p-6 dark:border-slate-800 dark:bg-slate-900/50">
+          <div class="rounded-xl border border-gray-200 bg-cream/60 p-6 dark:border-slate-800 dark:bg-slate-900/50">
             <p class="text-sm text-gray-600 dark:text-slate-300">
               Online checkout is not enabled yet. Please contact us to order this product.
             </p>
             <a
               href="/contact/"
-              class="mt-4 inline-block text-sm font-semibold text-sky-600 hover:underline dark:text-sky-400"
+              class="mt-4 inline-block text-sm font-semibold text-copper-dark hover:underline dark:text-copper-light"
             >
               Contact HAIR URBANE
             </a>
@@ -188,7 +188,7 @@ const metadata = {
             <span id="checkout-total" class="text-lg font-semibold text-gray-900 dark:text-slate-100"></span>
           </div>
         </div>
-        <a href="/cart/" class="mt-4 block text-center text-xs text-sky-600 hover:underline dark:text-sky-400">
+        <a href="/cart/" class="mt-4 block text-center text-xs text-copper-dark hover:underline dark:text-copper-light">
           Edit cart
         </a>
       </aside>
@@ -299,7 +299,7 @@ const metadata = {
       subtotalCents = cart.subtotalCents;
       if (cart.items.length === 0) {
         itemsBox.innerHTML =
-          '<p>Your cart is empty. <a class="text-sky-600 hover:underline" href="/products/">Browse pools</a></p>';
+          '<p>Your cart is empty. <a class="text-copper-dark hover:underline" href="/products/">Browse pools</a></p>';
         subtotalCents = 0;
         if (subtotalBox) subtotalBox.textContent = money(0, cart.currency);
         totalBox.textContent = money(0, cart.currency);

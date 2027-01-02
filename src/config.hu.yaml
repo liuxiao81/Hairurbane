@@ -49,3 +49,6 @@ apps:
       robots:
         index: true
         follow: true
+
+ui:
+  theme: 'light:only'

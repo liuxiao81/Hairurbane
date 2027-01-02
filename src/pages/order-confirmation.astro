@@ -19,7 +19,7 @@ const metadata = {
     <div id="confirmation-body" class="mt-8 hidden">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <p class="text-xs font-semibold uppercase tracking-wider text-sky-600 dark:text-sky-400">Order</p>
+          <p class="text-xs font-semibold uppercase tracking-wider text-copper-dark dark:text-copper-light">Order</p>
           <p id="order-number" class="text-xl font-bold text-gray-900 dark:text-slate-100"></p>
         </div>
         <span
@@ -37,14 +37,14 @@ const metadata = {
 
       <p class="mt-6 text-sm text-gray-600 dark:text-slate-400">
         A receipt is sent to the email used at checkout. Questions about this order?
-        <a href="/contact/" class="text-sky-600 hover:underline dark:text-sky-400">
+        <a href="/contact/" class="text-copper-dark hover:underline dark:text-copper-light">
           Contact us
         </a>
         .
       </p>
       <a
         href="/products/"
-        class="mt-6 inline-block text-sm font-semibold text-sky-600 hover:underline dark:text-sky-400"
+        class="mt-6 inline-block text-sm font-semibold text-copper-dark hover:underline dark:text-copper-light"
       >
         Continue shopping
       </a>
@@ -96,7 +96,7 @@ const metadata = {
       statusBox.innerHTML =
         '<h1 class="text-2xl font-bold text-gray-900 dark:text-slate-100">Order not found</h1>' +
         `<p class="mt-2 text-sm text-gray-600 dark:text-slate-400">${escapeHtml(message)}</p>` +
-        '<a href="/contact/" class="mt-4 inline-block text-sm font-semibold text-sky-600 hover:underline dark:text-sky-400">Contact support</a>';
+        '<a href="/contact/" class="mt-4 inline-block text-sm font-semibold text-copper-dark hover:underline dark:text-copper-light">Contact support</a>';
     }
   }
 

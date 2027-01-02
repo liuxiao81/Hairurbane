@@ -158,7 +158,7 @@ const activeLabel = activeGroup?.label ?? '';
             return (
               <div>
                 <button
-                  class={`group-toggle flex items-center justify-between w-full px-2 py-1.5 text-xs font-semibold uppercase tracking-wider rounded-md ${activeLabel === g.label ? 'text-blue-700 dark:text-blue-300' : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200'}`}
+                  class={`group-toggle flex items-center justify-between w-full px-2 py-1.5 text-xs font-semibold uppercase tracking-wider rounded-md ${activeLabel === g.label ? 'text-copper-dark dark:text-copper-light' : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200'}`}
                 >
                   {g.label}
                   <svg
@@ -174,7 +174,7 @@ const activeLabel = activeGroup?.label ?? '';
                   {g.children.map((c) => (
                     <a
                       href={c.href}
-                      class={`block px-3 py-1.5 text-sm rounded-md ${active === c.id ? 'bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300 font-medium' : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800'}`}
+                      class={`block px-3 py-1.5 text-sm rounded-md ${active === c.id ? 'bg-cream-dark text-copper-dark font-medium' : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800'}`}
                     >
                       {c.label}
                     </a>

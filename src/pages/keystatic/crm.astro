@@ -147,7 +147,7 @@ const statuses = LEAD_STATUSES as readonly string[];
                 <td class="px-4 py-3"><select class="lead-status text-xs rounded-md border px-2 py-1 capitalize" data-id="${row.id}">${statusOptions(row.status)}</select></td>
                 <td class="px-4 py-3">${escapeHtml(row.ownerEmail || '—')}</td>
                 <td class="px-4 py-3 whitespace-nowrap text-gray-500">${escapeHtml(created)}</td>
-                <td class="px-4 py-3"><button class="lead-view text-blue-600 dark:text-blue-400 hover:underline text-xs" data-id="${row.id}">Open</button></td>
+                <td class="px-4 py-3"><button class="lead-view text-copper-dark dark:text-copper-light hover:underline text-xs" data-id="${row.id}">Open</button></td>
               </tr>`;
             })
             .join('');

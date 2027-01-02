@@ -17,11 +17,11 @@ const contactEmail = (branding?.contact_email_to || '').toString().trim();
 <div data-chat-widget class="fixed bottom-4 right-4 z-50 flex flex-col items-end gap-2">
   <div
     data-chat-panel
-    class="hidden w-80 max-w-[calc(100vw-2rem)] bg-white dark:bg-gray-950 rounded-2xl shadow-2xl border border-gray-200 dark:border-gray-800 overflow-hidden"
+    class="hidden w-80 max-w-[calc(100vw-2rem)] bg-white dark:bg-gray-950 rounded-2xl shadow-2xl border border-line dark:border-gray-800 overflow-hidden"
     role="dialog"
     aria-label={t('chat.ariaLabel')}
   >
-    <div class="bg-blue-600 text-white px-4 py-3 flex items-center gap-3">
+    <div class="bg-copper text-cream px-4 py-3 flex items-center gap-3">
       <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center shrink-0">
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -39,9 +39,9 @@ const contactEmail = (branding?.contact_email_to || '').toString().trim();
       </div>
       <div class="flex-1 min-w-0">
         <div class="font-semibold text-sm">{t('chat.title')}</div>
-        <div class="text-xs text-white/80">{siteName}</div>
+        <div class="text-xs text-cream/80">{siteName}</div>
       </div>
-      <button type="button" data-chat-close aria-label={t('chat.close')} class="text-white/80 hover:text-white">
+      <button type="button" data-chat-close aria-label={t('chat.close')} class="text-cream/80 hover:text-cream">
         <svg
           xmlns="http://www.w3.org/2000/svg"
           class="w-5 h-5"
@@ -64,11 +64,11 @@ const contactEmail = (branding?.contact_email_to || '').toString().trim();
       <div class="grid gap-2">
         <a
           href="/contact/"
-          class="flex items-center gap-3 px-3 py-2.5 rounded-lg border border-gray-200 dark:border-gray-700 hover:border-blue-400 dark:hover:border-blue-500 hover:bg-blue-50 dark:hover:bg-blue-950/30 transition text-sm"
+          class="flex items-center gap-3 px-3 py-2.5 rounded-lg border border-line dark:border-gray-700 hover:border-copper hover:bg-cream-dark/30 transition text-sm"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
-            class="w-5 h-5 text-blue-600 dark:text-blue-400 shrink-0"
+            class="w-5 h-5 text-copper-dark dark:text-copper-light shrink-0"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -88,11 +88,11 @@ const contactEmail = (branding?.contact_email_to || '').toString().trim();
         {contactEmail && (
           <a
             href={`mailto:${contactEmail}`}
-            class="flex items-center gap-3 px-3 py-2.5 rounded-lg border border-gray-200 dark:border-gray-700 hover:border-blue-400 dark:hover:border-blue-500 hover:bg-blue-50 dark:hover:bg-blue-950/30 transition text-sm"
+            class="flex items-center gap-3 px-3 py-2.5 rounded-lg border border-line dark:border-gray-700 hover:border-copper hover:bg-cream-dark/30 transition text-sm"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
-              class="w-5 h-5 text-blue-600 dark:text-blue-400 shrink-0"
+              class="w-5 h-5 text-copper-dark dark:text-copper-light shrink-0"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
@@ -115,7 +115,7 @@ const contactEmail = (branding?.contact_email_to || '').toString().trim();
             href={`https://wa.me/${encodeURIComponent(phoneRaw)}${defaultMessage ? `?text=${encodeURIComponent(defaultMessage)}` : ''}`}
             target="_blank"
             rel="noopener noreferrer"
-            class="flex items-center gap-3 px-3 py-2.5 rounded-lg border border-gray-200 dark:border-gray-700 hover:border-green-400 dark:hover:border-green-500 hover:bg-green-50 dark:hover:bg-green-950/30 transition text-sm"
+            class="flex items-center gap-3 px-3 py-2.5 rounded-lg border border-line dark:border-gray-700 hover:border-green-400 dark:hover:border-green-500 hover:bg-green-50 dark:hover:bg-green-950/30 transition text-sm"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -142,7 +142,7 @@ const contactEmail = (branding?.contact_email_to || '').toString().trim();
       <button
         type="button"
         data-chat-send
-        class="w-full bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium py-2 rounded-md"
+        class="w-full bg-copper hover:bg-copper-dark text-cream text-sm font-medium py-2 rounded-md"
       >
         {t('chat.sendMessage')}
       </button>
@@ -153,7 +153,7 @@ const contactEmail = (branding?.contact_email_to || '').toString().trim();
     type="button"
     data-chat-toggle
     aria-label={t('chat.openChat')}
-    class="w-14 h-14 rounded-full bg-blue-600 hover:bg-blue-700 text-white shadow-lg flex items-center justify-center transition-transform hover:scale-105"
+    class="w-14 h-14 rounded-full bg-copper hover:bg-copper-dark text-cream shadow-lg flex items-center justify-center transition-transform hover:scale-105"
   >
     <svg
       xmlns="http://www.w3.org/2000/svg"

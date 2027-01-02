@@ -13,7 +13,7 @@ export const prerender = true;
     </div>
     <button
       id="new-post-btn"
-      class="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium rounded-md bg-blue-600 hover:bg-blue-700 text-white"
+      class="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium rounded-md bg-copper hover:bg-copper-dark text-white"
     >
       + New Post
     </button>
@@ -192,7 +192,7 @@ Paragraph text…"
       <div class="flex items-center gap-2 pt-2">
         <button
           type="submit"
-          class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium rounded-md disabled:opacity-50"
+          class="px-4 py-2 bg-copper hover:bg-copper-dark text-white text-sm font-medium rounded-md disabled:opacity-50"
           id="save-btn"
         >
           Save
@@ -269,12 +269,12 @@ Paragraph text…"
                 ? '<span class="text-xs px-2 py-0.5 rounded bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300">Draft</span>'
                 : '<span class="text-xs text-green-600 dark:text-green-400">Published</span>';
               return `<tr>
-                <td class="px-4 py-3 max-w-xs truncate"><a class="text-blue-600 dark:text-blue-400 hover:underline font-medium edit-row" data-id="${r.id}" href="#">${escapeHtml(r.title)}</a><div class="text-xs text-gray-400 font-mono mt-0.5">${escapeHtml(r.slug)}</div></td>
+                <td class="px-4 py-3 max-w-xs truncate"><a class="text-copper-dark dark:text-copper-light hover:underline font-medium edit-row" data-id="${r.id}" href="#">${escapeHtml(r.title)}</a><div class="text-xs text-gray-400 font-mono mt-0.5">${escapeHtml(r.slug)}</div></td>
                 <td class="px-4 py-3">${r.category ? escapeHtml(r.category) : '<span class="text-gray-400">—</span>'}</td>
                 <td class="px-4 py-3 whitespace-nowrap text-gray-500 dark:text-gray-400">${date.toLocaleDateString()}</td>
                 <td class="px-4 py-3">${statusBadge}</td>
                 <td class="px-4 py-3 text-right whitespace-nowrap">
-                  <button class="edit-row text-blue-600 dark:text-blue-400 hover:underline text-xs" data-id="${r.id}">Edit</button>
+                  <button class="edit-row text-copper-dark dark:text-copper-light hover:underline text-xs" data-id="${r.id}">Edit</button>
                   <a class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 text-xs mx-1" target="_blank" href="/news/${encodeURIComponent(r.slug)}/">View ↗</a>
                   <button class="delete-row text-red-600 dark:text-red-400 hover:underline text-xs" data-id="${r.id}" data-title="${escapeHtml(r.title)}">Delete</button>
                 </td>
@@ -399,7 +399,7 @@ Paragraph text…"
           status = btn.dataset.status || '';
           page = 0;
           document.querySelectorAll('.status-tab').forEach((b) => {
-            b.classList.toggle('bg-blue-600', b === btn);
+            b.classList.toggle('bg-copper', b === btn);
             b.classList.toggle('text-white', b === btn);
             b.classList.toggle('border-blue-600', b === btn);
           });

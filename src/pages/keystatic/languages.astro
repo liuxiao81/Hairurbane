@@ -47,7 +47,7 @@ if (token) {
       {initialLangs.map((l) => (
         <div class="flex items-center justify-between rounded-lg border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-950 px-5 py-3">
           <div class="flex items-center gap-4">
-            <span class="w-8 h-8 flex items-center justify-center rounded-full bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300 text-sm font-bold">
+            <span class="w-8 h-8 flex items-center justify-center rounded-full bg-cream-dark dark:bg-ink text-copper-dark dark:text-copper-light text-sm font-bold">
               {l.code.toUpperCase()}
             </span>
             <div>
@@ -71,7 +71,7 @@ if (token) {
                   checked={l.enabled !== false}
                   class="sr-only peer"
                 />
-                <div class="w-9 h-5 bg-gray-200 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all dark:border-gray-600 peer-checked:bg-blue-600" />
+                <div class="w-9 h-5 bg-gray-200 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all dark:border-gray-600 peer-checked:bg-copper" />
                 <span class="ml-3 text-sm font-medium text-gray-700 dark:text-gray-300">
                   {l.enabled !== false ? 'Enabled' : 'Disabled'}
                 </span>
@@ -86,7 +86,7 @@ if (token) {
       <button
         id="save-draft-btn"
         type="button"
-        class="px-5 py-2.5 text-sm font-medium rounded-lg bg-blue-600 text-white hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed"
+        class="px-5 py-2.5 text-sm font-medium rounded-lg bg-copper text-white hover:bg-copper-dark disabled:opacity-50 disabled:cursor-not-allowed"
       >
         Save Draft
       </button>
@@ -127,7 +127,7 @@ if (token) {
             var checked = l.enabled !== false;
             d.innerHTML =
               '<div class="flex items-center gap-4">' +
-              '<span class="w-8 h-8 flex items-center justify-center rounded-full bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300 text-sm font-bold">' +
+              '<span class="w-8 h-8 flex items-center justify-center rounded-full bg-cream-dark dark:bg-ink text-copper-dark dark:text-copper-light text-sm font-bold">' +
               (l.code || '').toUpperCase() +
               '</span>' +
               '<div><div class="text-sm font-medium">' +
@@ -147,7 +147,7 @@ if (token) {
                   '" class="sr-only peer" ' +
                   (checked ? 'checked' : '') +
                   ' />' +
-                  '<div class="w-9 h-5 bg-gray-200 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[\'\'] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all dark:border-gray-600 peer-checked:bg-blue-600"></div>' +
+                  '<div class="w-9 h-5 bg-gray-200 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[\'\'] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all dark:border-gray-600 peer-checked:bg-copper"></div>' +
                   '<span class="ml-3 text-sm font-medium text-gray-700 dark:text-gray-300">' +
                   (checked ? 'Enabled' : 'Disabled') +
                   '</span></label>') +
@@ -216,7 +216,7 @@ if (token) {
       saveBtn.textContent = 'Saving...';
       show(status);
       status.textContent = 'Saving...';
-      status.className = 'text-sm text-blue-600';
+      status.className = 'text-sm text-copper-dark';
       try {
         const data = collectData();
         const res = await fetch('/api/admin/update', {
@@ -256,7 +256,7 @@ if (token) {
       publishBtn.textContent = 'Publishing...';
       show(status);
       status.textContent = 'Publishing...';
-      status.className = 'text-sm text-blue-600';
+      status.className = 'text-sm text-copper-dark';
       try {
         const data = collectData();
         const res = await fetch('/api/admin/publish', {

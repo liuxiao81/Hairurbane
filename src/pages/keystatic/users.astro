@@ -148,7 +148,7 @@ export const prerender = true;
                 <td class="px-4 py-3 whitespace-nowrap text-gray-500 dark:text-gray-400">${date.toLocaleDateString()}</td>
                 <td class="px-4 py-3">${statusBadge}</td>
                 <td class="px-4 py-3 text-right whitespace-nowrap">
-                  <button class="imp-btn text-xs text-blue-600 dark:text-blue-400 hover:underline mr-3" data-id="${r.id}">Impersonate</button>
+                  <button class="imp-btn text-xs text-copper-dark dark:text-copper-light hover:underline mr-3" data-id="${r.id}">Impersonate</button>
                   <button class="ban-btn text-xs ${r.banned ? 'text-green-600 dark:text-green-400 hover:underline' : 'text-red-600 dark:text-red-400 hover:underline'}" data-id="${r.id}" data-banned="${r.banned ? 'true' : 'false'}">${r.banned ? 'Unban' : 'Ban'}</button>
                 </td>
               </tr>`;

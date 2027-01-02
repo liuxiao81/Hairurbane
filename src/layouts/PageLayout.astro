@@ -29,7 +29,7 @@ const { metadata, breadcrumbs, disableGlobalLd } = Astro.props;
     <Announcement />
   </slot>
   <slot name="header">
-    <Header {...headerData} isSticky showSearch showToggleTheme showTopBar />
+    <Header {...headerData} isSticky showSearch showToggleTheme={false} showTopBar />
   </slot>
   <main>
     {breadcrumbs && breadcrumbs.length > 0 && (
